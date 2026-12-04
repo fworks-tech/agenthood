@@ -41,4 +41,13 @@ describe("package deep exports", () => {
     expect(pkg.files).toContain("dist");
     expect(pkg.exports?.["."]).toBe("./dist/opencode-plugin.js");
   });
+
+  it("declares @opencode/plugin for the shipped plugin entrypoint", () => {
+    const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf-8")) as {
+      peerDependencies?: Record<string, string>
+      peerDependenciesMeta?: Record<string, { optional?: boolean }>
+    };
+    expect(manifest.peerDependencies?.["@opencode/plugin"]).toBeTruthy();
+    expect(manifest.peerDependenciesMeta?.["@opencode/plugin"]?.optional).toBe(true);
+  });
 });

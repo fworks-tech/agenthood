@@ -1,3 +1,10 @@
+## [4.5.1](https://github.com/fworks-tech/agenthood/compare/v4.5.0...v4.5.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **input:** bound remote and MCP input sizes ([#1187](https://github.com/fworks-tech/agenthood/issues/1187)) ([6e3ff1b](https://github.com/fworks-tech/agenthood/commit/6e3ff1b110e1a6b8c42f52d094671926a7dcc9f7)), refs #1186
+
 # [4.5.0](https://github.com/fworks-tech/agenthood/compare/v4.4.0...v4.5.0) (2026-11-24)
 
 

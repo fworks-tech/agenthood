@@ -5,6 +5,14 @@
 
 ---
 
+## v4.5.1: December 4, 2026
+
+### 🐛 Bug Fixes
+
+- **Input:** bound remote and MCP input sizes (#1187), refs #1186
+
+---
+
 ## v4.5.0: November 24, 2026
 
 ### 🐛 Bug Fixes

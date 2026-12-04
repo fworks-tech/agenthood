@@ -87,6 +87,27 @@ describe('fetchRemoteText', () => {
     await expect(fetchRemoteText('https://skills.sh/a/SKILL.md')).resolves.toBeUndefined()
   })
 
+  it('stops reading an oversized streamed body without content-length', async () => {
+    let cancelled = false
+    let chunks = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (chunks++ === 2) {
+          controller.close()
+          return
+        }
+        controller.enqueue(new Uint8Array(600_000))
+      },
+      cancel() {
+        cancelled = true
+      },
+    }, { highWaterMark: 0 })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status: 200 })))
+
+    await expect(fetchRemoteText('https://skills.sh/a/SKILL.md')).resolves.toBeUndefined()
+    expect(cancelled).toBe(true)
+  })
+
   it('gives up after the redirect limit without following hop four', async () => {
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(new Response(null, {
       status: 302,

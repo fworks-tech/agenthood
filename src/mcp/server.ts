@@ -14,11 +14,13 @@ import { McpServer } from '@modelcontextprotocol/server'
 import { SkillDiscovery } from '../skills/discovery/SkillDiscovery.ts'
 import { MemberRegistry } from '../members/MemberRegistry.ts'
 import { resolveSkillsDir } from '../members.ts'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Readable, Writable } from 'node:stream'
 
-class StdioTransport {
+export const MAX_MCP_MESSAGE_BYTES = 1_048_576
+
+export class StdioTransport {
   private input: Readable
   private output: Writable
   onmessage?: (message: unknown) => void
@@ -32,11 +34,24 @@ class StdioTransport {
 
   async start(): Promise<void> {
     let buffer = ''
+    let failed = false
+    const rejectOversizedMessage = () => {
+      failed = true
+      buffer = ''
+      this.input.pause()
+      this.onerror?.(new Error('MCP message exceeds the size limit'))
+      this.onclose?.()
+    }
     this.input.on('data', (chunk: Buffer) => {
+      if (failed) return
       buffer += chunk.toString()
       const lines = buffer.split('\n')
       buffer = lines.pop() ?? ''
       for (const line of lines) {
+        if (Buffer.byteLength(line, 'utf8') > MAX_MCP_MESSAGE_BYTES) {
+          rejectOversizedMessage()
+          return
+        }
         if (line.trim()) {
           try {
             const message = JSON.parse(line)
@@ -46,8 +61,13 @@ class StdioTransport {
           }
         }
       }
+      if (Buffer.byteLength(buffer, 'utf8') > MAX_MCP_MESSAGE_BYTES) {
+        rejectOversizedMessage()
+      }
     })
-    this.input.on('end', () => this.onclose?.())
+    this.input.on('end', () => {
+      if (!failed) this.onclose?.()
+    })
     this.input.on('error', (err) => this.onerror?.(err as Error))
   }
 
@@ -145,7 +165,8 @@ async function memberInfo(args: Record<string, unknown>) {
 }
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: 'agenthood', version: '3.46.0' })
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string }
+  const server = new McpServer({ name: 'agenthood', version: pkg.version })
   server.registerTool('list_skills', { description: 'List all available Agenthood skills' }, listSkills)
   server.registerTool('activate_skill', { description: 'Load a skill full instructions by name' }, activateSkill)
   server.registerTool('member_info', { description: 'Get info about a member and its skill file' }, memberInfo)

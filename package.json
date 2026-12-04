@@ -116,6 +116,14 @@
   "engines": {
     "node": ">=22.14.0"
   },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
     "@lancedb/lancedb": "0.30.0",

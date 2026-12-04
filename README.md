@@ -351,8 +351,12 @@ or override per run with `--provider`.
 Install once, then the plugin loads the members in every project:
 
 ```bash
-npm i -g agenthood   # add @<version> to pin, for example agenthood@4.5.0
+npm i -g agenthood @opencode/plugin   # add @<version> to pin, for example agenthood@4.5.0
 ```
+
+The `dist/opencode-plugin.js` entrypoint imports `@opencode/plugin` at
+runtime. It is an optional peer dependency, so install it alongside
+`agenthood` when you use the plugin path.
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc  (global)

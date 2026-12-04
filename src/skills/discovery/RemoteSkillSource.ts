@@ -212,12 +212,36 @@ export async function fetchRemoteText(raw: string, headers?: Record<string, stri
     })
     if (response.ok) {
       const length = Number(response.headers.get('content-length') ?? '0')
-      if (length > MAX_REMOTE_BODY_BYTES) return undefined
-      const text = await response.text()
-      // A missing content-length header skips the header check above,
-      // the decoded body is the enforceable boundary, never trust the header alone.
-      if (text.length > MAX_REMOTE_BODY_BYTES) return undefined
-      return text
+      if (length > MAX_REMOTE_BODY_BYTES) {
+        await response.body?.cancel()
+        return undefined
+      }
+      if (!response.body) return ''
+
+      const reader = response.body.getReader()
+      const chunks: Uint8Array[] = []
+      let bytes = 0
+      try {
+        while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+          bytes += value.byteLength
+          if (bytes > MAX_REMOTE_BODY_BYTES) {
+            await reader.cancel()
+            return undefined
+          }
+          chunks.push(value)
+        }
+      } finally {
+        reader.releaseLock()
+      }
+      const body = new Uint8Array(bytes)
+      let offset = 0
+      for (const chunk of chunks) {
+        body.set(chunk, offset)
+        offset += chunk.byteLength
+      }
+      return new TextDecoder().decode(body)
     }
     const location = response.headers.get('location')
     if (!location || !REDIRECT_STATUSES.includes(response.status)) return undefined

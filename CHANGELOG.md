@@ -1,3 +1,10 @@
+## [4.5.2](https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.5.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **npm:** declare @opencode/plugin as optional peer ([#1191](https://github.com/fworks-tech/agenthood/issues/1191)) ([3e2e53d](https://github.com/fworks-tech/agenthood/commit/3e2e53db7356197267b4642e9c28fca1db2ac5d4))
+
 ## [4.5.1](https://github.com/fworks-tech/agenthood/compare/v4.5.0...v4.5.1) (2026-12-04)
 
 

@@ -5,6 +5,14 @@
 
 ---
 
+## v4.5.2: December 7, 2026
+
+### 🐛 Bug Fixes
+
+- **Npm:** declare @opencode/plugin as optional peer (#1191)
+
+---
+
 ## v4.5.1: December 4, 2026
 
 ### 🐛 Bug Fixes

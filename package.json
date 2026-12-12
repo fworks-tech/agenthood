@@ -125,7 +125,7 @@
     }
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.17.0",
+    "@anthropic-ai/sdk": "1.18.0",
     "@lancedb/lancedb": "0.30.0",
     "@modelcontextprotocol/server": "2.4.0",
     "@sentry/node": "11.23.0",

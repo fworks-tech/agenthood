@@ -1,10 +1,11 @@
 # [Concept Name]
 
-<!-- Society-voice hook: one sentence. Declarative. Stakes-first.
-     Example: "Poor chunking quietly destroys retrieval quality. The Society does not tolerate quiet destruction."
-     Example: "Agents that cannot plan cannot be trusted. Planning is not optional." -->
+<!-- Opening: one plain sentence about what this article covers and who it is for.
+     Write like an engineer explaining it to a colleague: concrete, specific,
+     contractions welcome, sentence length varied. Avoid slogans, "not X but Y",
+     three-item lists used for rhythm, and bold on every other phrase. -->
 
-> [One-line hook here.]
+[One plain sentence about what this covers.]
 
 ---
 
@@ -75,5 +76,3 @@ Or in TypeScript:
 - `docs/adr/ADR-XXX-description.md`: the decision this component implements
 - `src/path/to/File.ts`: source implementation
 - [External reference title](https://example.com): brief note on why this source
-
-

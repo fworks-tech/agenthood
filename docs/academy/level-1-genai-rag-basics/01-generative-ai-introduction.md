@@ -1,9 +1,5 @@
 # Generative AI Introduction
 
-> Generative AI is useful only inside explicit contracts.
-
----
-
 ## What it is
 
 Generative AI refers to algorithms (such as LLMs, image generators, and audio synthesis models) that can create new content based on training data. In the context of the Agenthood, it specifically means Large Language Models (LLMs) that process text to perform reasoning, code generation, and task execution.
@@ -16,13 +12,13 @@ Unlike deterministic software, Generative AI is probabilistic. You do not write 
 
 If you treat a Generative AI model like a deterministic function, your system will fail. You will encounter hallucinations, non-deterministic output, and silent failures where the model returns confident but incorrect results.
 
-In production, Generative AI cannot be deployed naked. It must be wrapped in guardrails, verification loops, and strict contracts. Without these, your agent will confidently corrupt data, break builds, or leak context. The Society prevents this by replacing magic boxes with strict agentic contracts.
+Generative AI cannot be deployed naked. It must be wrapped in guardrails, verification loops, and strict contracts. Without these, your agent will confidently corrupt data, break builds, or leak context. The Society prevents this by putting every model call behind a strict contract.
 
 ---
 
 ## How Agenthood implements it
 
-Agenthood is not another LLM wrapper; it is a framework of conventions. It places Generative AI within the `ILLMProvider` abstraction, ensuring that the model is only a cog in a larger, deterministic machine.
+Agenthood is a framework of conventions, and it treats the model as one part of a larger, deterministic machine rather than as the whole system. Generative AI sits behind the `ILLMProvider` abstraction.
 
 The `ILLMProvider` interface is implemented at `src/llm/ILLMProvider.ts` (shipped in v2.0.0):
 
@@ -49,7 +45,7 @@ The `ILLMProvider` interface is shipped in v2.0.0. You can invoke the Society's 
 npx agenthood run scribe "Write a commit message for the staged changes"
 ```
 
-The agent will strictly follow the Conventional Commits standard, proving that Generative AI can be constrained to produce reliable output.
+The agent follows the Conventional Commits standard, which is a good example of Generative AI constrained to produce reliable output.
 
 ---
 
@@ -58,5 +54,3 @@ The agent will strictly follow the Conventional Commits standard, proving that G
 - [ADR-001: Markdown skills over code agents](../../adr/ADR-001-markdown-skills-over-code-agents.md)
 - [`AGENTS.md`](https://github.com/fworks-tech/agenthood/blob/main/AGENTS.md): Society overview
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762): the transformer paper that started this
-
-

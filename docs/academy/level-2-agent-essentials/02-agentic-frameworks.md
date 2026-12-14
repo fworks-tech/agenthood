@@ -1,14 +1,10 @@
 # Agentic Frameworks
 
-> *LangChain wraps the LLM. Agenthood wraps the engineer.*
-
----
-
 ## What it is
 
 An agentic framework is the scaffolding that holds an agent together: the loop, the tool registry, the memory store, the prompt assembly, the error recovery. You can build all of this from scratch on top of a raw LLM API, or you can adopt a framework that has already made the architectural decisions for you.
 
-The landscape splits into two camps. Wrapper frameworks (LangChain, CrewAI, LangGraph) sit on top of an LLM and offer pre-built chains, agents, and graphs. You compose their abstractions and they handle the plumbing. Native runtimes, like the one Agenthood chose, build the agent loop directly in the host language, calling the LLM provider API without an intermediary abstraction layer.
+There are two camps. Wrapper frameworks (LangChain, CrewAI, LangGraph) sit on top of an LLM and offer pre-built chains, agents, and graphs. You compose their abstractions and they handle the plumbing. Native runtimes, like the one Agenthood chose, build the agent loop directly in the host language, calling the LLM provider API without an intermediary abstraction layer.
 
 The tradeoff is control versus speed-to-prototype. Wrapper frameworks get you to a demo fast. Native runtimes give you ownership of every decision that matters in production: how prompts are assembled, how errors are retried, how memory is structured, how the loop terminates.
 
@@ -66,5 +62,3 @@ The Society member produces a Conventional Commit message with no hidden prompt 
 
 - [ADR-008](../../adr/ADR-008-typescript-runtime-over-python.md): the decision to go TypeScript-native
 - [architecture/agent-system.md](../../architecture/agent-system.md): system design
-
-

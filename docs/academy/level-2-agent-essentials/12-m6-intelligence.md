@@ -1,8 +1,4 @@
-# M6: Intelligence: What Shipped
-
-> *M6 moves planned reasoning into shipped code, so the Society now decides, retrieves and routes.*
-
----
+# M6 Intelligence: What Shipped
 
 ## What shipped
 

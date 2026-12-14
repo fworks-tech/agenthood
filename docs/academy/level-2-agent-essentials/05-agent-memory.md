@@ -1,9 +1,5 @@
 # Agent Memory
 
-> *An agent with no memory repeats its mistakes. An agent with no memory governance accumulates them.*
-
----
-
 ## What it is
 
 Agent memory carries information forward, both across the iterations of one task and across separate tasks. Without it, every step starts from zero. With it, the agent remembers what it tried, what worked, what the codebase looks like and what it learned last time.
@@ -101,5 +97,3 @@ const prior = await episodic.query({ topic: 'billing-service-bug', limit: 3 });
 - [`src/memory/stores/InMemoryStore.ts`](../../../src/memory/stores/InMemoryStore.ts): TTL/LRU in-memory store
 - [`src/memory/VectorStore.ts`](../../../src/memory/VectorStore.ts): LanceDB-backed vector store
 - [The Cognitive Architecture for Language Agents (CoALA)](https://arxiv.org/abs/2309.02427): the memory taxonomy paper this model derives from
-
-

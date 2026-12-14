@@ -1,16 +1,12 @@
 # Deploy to Production
 
-> *An agent that runs on your laptop is a prototype. It becomes a product when other people can rely on it.*
-
----
-
 ## What it is
 
-Deploying an agent to production is the step that turns a working prototype into a service real users depend on. It is not "run the agent on a server." It is the set of concerns that only exist when multiple users, with different permissions, hitting rate limits, expecting uptime, are involved.
+Deploying an agent to production is the step that turns a working prototype into a service real users depend on. It is the set of concerns that only exist once multiple users are involved: different permissions, rate limits, and uptime expectations.
 
 The production layer has three parts. An **API** that exposes the agent as an HTTP endpoint, so users and other systems can call it without a CLI. **Auth middleware** that identifies the caller and scopes what they can access, so one user's agent run cannot read another user's context. **Rate limiting** that bounds how many requests a user can make in a window, so one runaway client does not exhaust the LLM budget for everyone.
 
-These are the same concerns as any production API, plus one that is specific to agents, per-user context isolation. A multi-tenant agent must not share memory between users. User A's episodic memory, project memory, and long-term facts must be scoped to user A. Sharing memory across users is not a performance optimization; it is a security boundary violation. The HTTP API layer enforces this at the memory tier, not at the API edge, so isolation holds even when the API is bypassed.
+These are the same concerns as any production API, plus one that is specific to agents: per-user context isolation. A multi-tenant agent must not share memory between users. User A's episodic memory, project memory, and long-term facts must be scoped to user A. Sharing memory across users is a security boundary violation. The HTTP API layer enforces this at the memory tier, not at the API edge, so isolation holds even when the API is bypassed.
 
 ---
 
@@ -18,11 +14,11 @@ These are the same concerns as any production API, plus one that is specific to 
 
 Most agent demos never ship. The gap is rarely capability, since a demo that writes code already works. The gap is auth, rate limits and a runbook nobody wrote.
 
-Auth is the first failure. An agent with no auth is an open endpoint that can run arbitrary reasoning against your LLM budget. The first user to discover it will not be friendly. Auth is not a feature to add later; it is the boundary between "internal tool" and "product," and it must exist on day one of production.
+Auth is the first failure. An agent with no auth is an open endpoint that can run arbitrary reasoning against your LLM budget. The first user to discover it will not be friendly. Auth is the boundary between an internal tool and a product, and it has to exist on day one of production.
 
 Rate limiting is the second. An agent that can be called without limit will be called without limit: by a buggy client, by a script in a loop, by an attacker. Each call costs tokens. Without rate limiting, one client can spend your entire monthly LLM budget in an afternoon. Rate limiting protects both your budget and the other users who share it.
 
-Teams skip the runbook and regret it. It answers what to do when the agent starts returning errors at 3am, when the LLM provider is down, or when a user reports a wrong answer. Without one, the on-call engineer guesses..
+Teams skip the runbook and regret it. It answers what to do when the agent starts returning errors at 3am, when the LLM provider is down, or when a user reports a wrong answer. Without one, the on-call engineer guesses.
 
 ---
 
@@ -110,5 +106,3 @@ The production runbook for an Agenthood deployment covers the failure modes that
 - [M4: Foundation milestone](https://github.com/fworks-tech/agenthood/milestone/3): the base infrastructure milestone
 - [M12: Platform milestone](https://github.com/fworks-tech/agenthood/milestone/11): the API and multi-tenancy milestone
 - [The Twelve-Factor App](https://12factor.net/): production deployment principles that apply to agent services too
-
-

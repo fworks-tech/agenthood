@@ -1,26 +1,22 @@
 # What Are AI Agents
 
-> *An LLM answers questions. An agent solves problems. The difference is a loop, a memory, and a set of tools.*
-
----
-
 ## What it is
 
 An AI agent is a system that perceives input, reasons about it, takes action and observes the result, then repeats until the problem is solved. The keyword is *repeats*: a single LLM call is one shot, an agent is a loop.
 
 Every agent shares the same skeleton: observe the user's request, reason about what to do next, execute an action (call a tool, write code, query a database), observe the result of that action, and feed it back into the next reasoning step. This is the ReAct pattern, Reason + Act, and it is the architecture that separates agents from chatbots.
 
-The three components that make the loop useful are tools, memory, and termination. Tools let the agent affect the world outside its context window. Memory lets it carry context across iterations and across sessions. Termination logic decides when the problem is solved and the loop can stop. Strip any of these away and you no longer have an agent; you have a stateless function that talks like one.
+The three components that make the loop useful are tools, memory, and termination. Tools let the agent affect the world outside its context window. Memory lets it carry context across iterations and across sessions. Termination logic decides when the problem is solved and the loop can stop. Strip any of these away and what is left is a stateless function that talks like an agent.
 
 ---
 
 ## Why it matters in production
 
-A chatbot answers "how do I fix this bug?" with a plausible paragraph. An agent reads the code, runs the failing test, proposes a fix and verifies it passes. That is the difference between a demo and a system you can deploy.
+A chatbot answers "how do I fix this bug?" with a plausible paragraph. An agent reads the code, runs the failing test, proposes a fix and verifies it passes.
 
 The failure mode of a chatbot is hallucination: it sounds right and is wrong. The failure mode of a badly built agent is worse: it takes real actions based on wrong reasoning. An agent that deletes a file, merges a PR, or sends a message based on a hallucinated plan causes damage a chatbot never could.
 
-That is why the loop has to be observable. Each reasoning step and each action is logged, inspectable and interruptible. The Society treats observability as part of the loop, not a feature added later.
+That is why the loop has to be observable. Each reasoning step and each action is logged, inspectable and interruptible. The Society builds observability into the loop itself.
 
 ---
 
@@ -87,5 +83,3 @@ The `run()` call enters the ReAct loop. The agent reads the file, reasons about 
 - [ADR-004: Specialized members over general agent](../../adr/ADR-004-specialized-members-over-general-agent.md): why specialists beat one generalist
 - [`src/agents/base/BaseAgent.ts`](../../../src/agents/base/BaseAgent.ts): the base agent class (v2.0.0)
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the foundational ReAct paper
-
-

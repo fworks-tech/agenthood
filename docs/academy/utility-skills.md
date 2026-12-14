@@ -1,7 +1,5 @@
 # Utility Skills
 
-> *Specialist skills for the tasks that none of the 20 members owns.*
-
 The [Skills Reference](skills-reference.md) documents the Society members: the 20 roles the runtime can invoke with `npx agenthood run`. This page documents the utility skills: specialist capability files that any agent runtime loads from `skills/`, ported from the GitHub Copilot customization library and the deepagents project. They have no runtime invocation (they are not registered members); they activate when their `description` matches the task at hand.
 
 ---
@@ -281,6 +279,4 @@ The [Skills Reference](skills-reference.md) documents the Society members: the 2
 - [Built-in Tools](../architecture/built-in-tools.md): canonical tool registry with scoping
 - [Getting Started](getting-started.md): install and first workflow
 
----
 
-*One Society. Each member knows its lane, and each skill knows its task.*

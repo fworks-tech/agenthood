@@ -37,7 +37,7 @@ The deploy script in `scripts/deploy.sh` ran `chmod -R 750 .agenthood/` which re
 - **Duration:** 47 minutes (09:42-10:29 UTC)
 - **PRs blocked:** 12 (all with CI required checks)
 - **Engineers blocked:** 4 (unable to merge until CI passed)
-- **Data loss:** None: LanceDB store was intact, only access was broken
+- **Data loss:** None. The LanceDB store was intact; only access was broken
 
 ## Remediation
 

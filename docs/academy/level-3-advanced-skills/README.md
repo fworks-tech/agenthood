@@ -1,8 +1,6 @@
 # Level 3: Advanced Agent Skills
 
-> *You have built agents. Now ship them, and keep them shipped.*
-
-Six articles. For engineers who have reached Level 2 and are ready to move from working to production-grade.
+Six articles for engineers who have finished Level 2 and are ready to move from working agents to production-grade ones.
 
 ---
 
@@ -22,20 +20,14 @@ Six articles. For engineers who have reached Level 2 and are ready to move from 
 
 ## What Level 3 covers
 
-The six capabilities that separate agents you demo from agents you depend on. Real-world integrations, autonomous scheduling, custom skill discovery, performance optimization, production deployment, and skill authoring: each one mapped to the Agenthood component that implements it (or the milestone where it lands).
+The six capabilities that separate agents you demo from agents you depend on: real-world integrations, autonomous scheduling, custom skill discovery, performance optimization, production deployment, and skill authoring. Each one maps to the Agenthood component that implements it, or to the milestone where it lands.
 
 ---
 
 ## You have finished the Academy
 
-You started at Level 1 with "what is a prompt?" You end at Level 3 with "how do I ship this to users and keep it running?" Three levels. Zero filler.
+You started at Level 1 asking "what is a prompt?" and you end at Level 3 asking "how do I ship this and keep it running?"
 
-The Academy does not hand you a certificate. It hands you a standard. The standard is this: an agent you cannot evaluate is an agent you cannot ship. An agent you cannot observe is an agent you cannot trust. An agent without guardrails is a liability. The Society enforces these because the industry does not.
+There is no certificate at the end. What you should have is a standard: an agent you cannot evaluate is an agent you cannot ship, an agent you cannot observe is one you cannot trust, and an agent without guardrails is a liability. The Society enforces these because the industry often does not.
 
-What you build next is the proof.
-
----
-
-*The ones who ship go through all three levels.*
-
-← Back to [Academy Home](../README.md)
+Back to [Academy Home](../README.md)

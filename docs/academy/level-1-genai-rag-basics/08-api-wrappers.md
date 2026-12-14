@@ -1,9 +1,5 @@
 # API Wrappers
 
-> Code that calls one provider's API directly becomes expensive to move later.
-
----
-
 ## What it is
 
 An API Wrapper is a layer of abstraction between your application code and the external LLM provider's API (like OpenAI, Anthropic, or Google Gemini). Instead of calling `fetch('https://api.openai.com/v1/chat/completions')` directly throughout your codebase, you call a standardized internal method.
@@ -14,9 +10,9 @@ The wrapper handles provider-specific SDK logic, authentication, error handling,
 
 ## Why it matters in production
 
-The AI landscape changes weekly. Today's best model is tomorrow's legacy fallback. If your agent's logic is tightly coupled to Anthropic's SDK, migrating to a cheaper, faster local model requires a massive rewrite.
+Providers and models change constantly: today's best model is tomorrow's legacy fallback. If your agent's logic is tightly coupled to Anthropic's SDK, migrating to a cheaper, faster local model requires a massive rewrite.
 
-In production, API Wrappers prevent vendor lock-in. They also provide a central chokepoint to implement critical features like retry logic, telemetry logging, and fallback routing (e.g., if OpenAI goes down, automatically route to Gemini).
+API Wrappers prevent vendor lock-in. They also provide a central chokepoint for retry logic, telemetry logging, and fallback routing (e.g., if OpenAI goes down, automatically route to Gemini).
 
 ---
 
@@ -83,5 +79,3 @@ const response = await chain.complete({ messages: [...] })
 - [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): failover chain
 - [architecture/provider-failover.md](../../architecture/provider-failover.md): architecture doc
 - [Martin Fowler: Gateway Pattern](https://martinfowler.com/articles/gateway-pattern.html): the architectural basis for API wrappers
-
-

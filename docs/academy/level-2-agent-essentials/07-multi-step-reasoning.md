@@ -1,9 +1,5 @@
 # Multi-Step Reasoning
 
-> *Asking an LLM to solve a complex problem in one shot is asking a surgeon to operate without prep. The Society preps.*
-
----
-
 ## What it is
 
 Multi-step reasoning breaks a complex problem into intermediate steps before committing to an answer. Rather than asking the model to "fix this bug" and accepting the first reply, you have it reason about the bug, form a hypothesis, test it, and only then propose a fix.
@@ -80,5 +76,3 @@ Each `[think]` line is a reasoning checkpoint. If the fix were wrong, you would 
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the ReAct pattern paper
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903): the CoT paper
 - [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop (v2.0.0)
-
-

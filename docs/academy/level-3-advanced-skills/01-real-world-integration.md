@@ -1,16 +1,12 @@
 # Real-World Integration
 
-> *An agent that only talks to itself is a thought experiment. Portals connect it to the world.*
-
----
-
 ## What it is
 
 Real-world integration is the layer that lets an agent act outside its own process: post a Slack message, comment on a GitHub PR, update a Linear ticket, file a Sentry alert. Without it, the agent is a function that returns strings. With it, the loop closes from reasoning to delivery.
 
-Agenthood calls its integration layer Portals. It is not a pile of HTTP calls but a set of typed skills, one per external system, each exposing a deliberate subset of the target API. `GitHubSkill` does not wrap the entire GitHub REST API; it exposes the actions an agent should take, such as creating a comment, opening a PR or merging a branch. Each action has typed input, typed output and a logged execution trace.
+Agenthood calls its integration layer Portals. It is a set of typed skills, one per external system, each exposing a deliberate subset of the target API. `GitHubSkill` does not wrap the entire GitHub REST API; it exposes the actions an agent should take, such as creating a comment, opening a PR or merging a branch. Each action has typed input, typed output and a logged execution trace.
 
-The boundary is the point. An agent with raw API access can reach the most destructive endpoint and call it. With a Portal skill it can only do what the skill exposes, and the skill exposes what you decided an agent should do. That makes Portals a security boundary as much as an integration boundary.
+An agent with raw API access can reach the most destructive endpoint and call it. With a Portal skill it can only do what the skill exposes, and the skill exposes what you decided an agent should do. That makes Portals a security boundary as much as an integration boundary.
 
 ---
 
@@ -87,5 +83,3 @@ Each `portal:*` line is the audit entry, written before the action. If any call 
 - [`src/tools/ITool.ts`](../../../src/tools/ITool.ts) and [`src/tools/ToolRegistry.ts`](../../../src/tools/ToolRegistry.ts): portal integrations are now registered tools
 - [GitHub REST API documentation](https://docs.github.com/en/rest): the target the GitHub portal wraps
 - [Slack API](https://api.slack.com/): the target the Slack portal wraps
-
-

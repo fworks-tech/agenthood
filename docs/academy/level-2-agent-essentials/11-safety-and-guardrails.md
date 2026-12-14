@@ -1,9 +1,5 @@
 # Safety and Guardrails
 
-> *Autonomous does not mean uncontrolled. The Society is autonomous because it is disciplined, not despite it.*
-
----
-
 ## What it is
 
 Agent safety is the set of controls that stop an autonomous agent from taking an action it should not take, producing an output it should not produce, or consuming resources it should not consume. Without those controls, autonomy is a liability.
@@ -16,7 +12,7 @@ Each layer catches a different failure. Risk scoring catches the agent that trie
 
 ## Why it matters in production
 
-The failure modes below are not hypothetical; each one has happened to a team that shipped an agent without a gate.
+Each failure below has happened to a team that shipped an agent without a gate.
 
 An agent with write access deletes a file it judged irrelevant. The file was a migration script that runs in CI. The action was autonomous, fast and irreversible, and the only recourse is a restore from backup. Risk scoring gates destructive actions before they execute, not after.
 
@@ -93,5 +89,3 @@ The `rm -rf` was blocked before it ran, the agent picked a safe alternative, and
 - [`src/core/RiskManager.ts`](../../../src/core/RiskManager.ts): action risk scoring (v2.0.0)
 - [`src/core/SafetyGuard.ts`](../../../src/core/SafetyGuard.ts): output validation before delivery (v2.0.0)
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073): Anthropic's safety framework paper
-
-

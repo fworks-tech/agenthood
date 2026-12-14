@@ -1,14 +1,10 @@
 # Basics of LLMs
 
-> An LLM predicts tokens with great skill. Build around that fact, not around the idea of a mind.
-
----
-
 ## What it is
 
 A Large Language Model (LLM) is a neural network trained on vast amounts of text data to predict the next word (or "token") in a sequence. When you give it a prompt, it calculates the highest-probability continuation based on the patterns it learned during training.
 
-It does not "think" or "know" facts in a human sense. It maps statistical relationships between concepts. Understanding this probabilistic nature is essential for building reliable agents, as it explains why models can hallucinate, get confused by poor formatting, or require specific phrasing to perform well.
+It does not "think" or "know" facts in a human sense. It maps statistical relationships between concepts. Understanding that is what makes it possible to build reliable agents, because it explains why models hallucinate, get confused by poor formatting, or need specific phrasing to perform well.
 
 ```mermaid
 graph LR
@@ -25,7 +21,7 @@ graph LR
 
 If you assume an LLM is a reasoning engine with perfect recall, you will design fragile systems. Because they are probabilistic, LLMs will confidently invent APIs, hallucinate facts, or drift away from instructions if the context window gets too noisy.
 
-In production, you cannot rely on an LLM to self-correct without explicit instruction. You must design fallback mechanisms, retry loops, and validation steps. A raw LLM is a vulnerability; an LLM governed by a strict state machine is a tool.
+You cannot rely on an LLM to self-correct without explicit instruction. Design fallback mechanisms, retry loops, and validation steps instead. A raw LLM is a vulnerability. Governed by a strict state machine, it becomes a tool.
 
 ---
 
@@ -72,6 +68,4 @@ const response = await provider.complete({ prompt: 'Explain the Society.' });
 
 - [ADR-005: Orchestrator pattern](../../adr/ADR-005-orchestrator-pattern.md)
 - [`src/llm/ILLMProvider.ts`](../../../src/llm/ILLMProvider.ts): source implementation (shipped in v2.0.0)
-- [Anthropic: Introduction to Prompting](https://docs.anthropic.com/en/docs/intro-to-prompting): excellent foundational knowledge
-
-
+- [Anthropic: Introduction to Prompting](https://docs.anthropic.com/en/docs/intro-to-prompting): a good introduction to the topic

@@ -1,8 +1,6 @@
 # Level 1: GenAI & RAG Basics
 
-> *Most agents that fail in production skipped this level.*
-
-Nine articles on the foundation. Start here.
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them.
 
 ---
 
@@ -24,6 +22,6 @@ Nine articles on the foundation. Start here.
 
 ## What Level 1 covers
 
-The nine concepts every developer must understand before building agents. These are not theory: each one maps to a component in Agenthood that implements it, enforces it, or fails loudly when it's missing.
+These are the nine concepts to understand before you build agents, and none of them is just theory: each one maps to a component in Agenthood that implements it, enforces it, or fails loudly when it is missing.
 
-Finish Level 1, then go to [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).
+When you finish Level 1, go to [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).

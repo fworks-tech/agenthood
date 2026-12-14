@@ -1,9 +1,5 @@
 # Build Your First Agent
 
-> *The gap between reading about agents and building one is a single working implementation.*
-
----
-
 ## What it is
 
 You will build a `DeveloperAgent` that extends `BaseAgent`, registers skills and runs the ReAct loop on a real coding task. The result is a running agent you can inspect and modify.
@@ -14,7 +10,7 @@ Four decisions shape the agent: its role, the skills it can use, how it reasons 
 
 ## Why it matters in production
 
-The gap between understanding agents and building them is exactly one working implementation. Engineers who skip this step can explain ReAct in a whiteboard session but cannot diagnose why their agent loops forever, why it calls the wrong tool, or why it returns a result that ignores the user's actual request.
+Engineers who skip this step can explain ReAct in a whiteboard session but cannot diagnose why their agent loops forever, why it calls the wrong tool, or why it returns a result that ignores the user's actual request.
 
 A working first agent teaches you every integration point at once: how the LLM provider is called, how skills are dispatched, how memory is read and written, how the loop decides to stop. Once you have built one, the Society's members stop being abstractions; they are just `BaseAgent` subclasses with different roles and skill sets, which is exactly what ADR-004 prescribes.
 
@@ -65,7 +61,7 @@ console.log(result.output);
 console.log(`Completed in ${result.steps} reasoning steps.`);
 ```
 
-The `DeveloperAgent` class is 4 lines of real logic. `BaseAgent` and `ReActLoop` do the rest. This is the Society's design principle: the framework owns the loop, the engineer owns the role.
+The `DeveloperAgent` class is 4 lines of real logic. `BaseAgent` and `ReActLoop` do the rest. The framework does the looping, so you only have to define the role.
 
 ---
 
@@ -98,5 +94,3 @@ Expected output: a step-by-step plan, the specific files to change, and the reas
 - [ADR-005: Orchestrator pattern](../../adr/ADR-005-orchestrator-pattern.md): how multiple agents compose without peer-to-peer coupling
 - [`src/agents/base/BaseAgent.ts`](../../../src/agents/base/BaseAgent.ts): the class to extend (v2.0.0)
 - [Building agents with LLMs](https://lilianweng.github.io/posts/2023-06-23-agent/): Lilian Weng's detailed breakdown
-
-

@@ -1,9 +1,5 @@
 # Vector Databases
 
-> Keyword search matches the words you typed. Vector search matches what you meant.
-
----
-
 ## What it is
 
 A Vector Database is a specialized storage system designed to hold high-dimensional mathematical representations of data (vectors or embeddings). When text is converted into an embedding, words with similar semantic meanings are placed closer together in mathematical space.
@@ -16,13 +12,13 @@ Unlike relational databases (SQL) that rely on exact keyword matches, vector dat
 
 Keyword search fails on natural-language questions such as "How do I fix the auth bug?". A RAG pipeline needs to retrieve documents by semantic relevance, not by exact text match.
 
-In production, a vector database makes similarity search fast enough for real-time agent workflows. Without one, comparing a query against thousands of codebase chunks is too slow to use.
+A vector database makes similarity search fast enough for real-time agent workflows. Without one, comparing a query against thousands of codebase chunks is too slow to use.
 
 ---
 
 ## How Agenthood implements it
 
-Agenthood implements vector storage using LanceDB, an embedded, high-performance vector database that requires no external infrastructure. This aligns with the Society's principle of lightweight, local-first tooling.
+Agenthood implements vector storage using LanceDB, an embedded vector database that requires no external infrastructure. This aligns with the Society's principle of lightweight, local-first tooling.
 
 This integration is managed via the `IVectorStore` interface in `src/memory/VectorStore.ts` using `@lancedb/lancedb` v0.30.0 (see ADR-010):
 
@@ -68,6 +64,4 @@ await db.add(chunks);
 
 - [ADR-010: LanceDB for Vector Storage](../../adr/ADR-010-lancedb-for-vector-storage.md)
 - [`src/memory/VectorStore.ts`](../../../src/memory/VectorStore.ts): IVectorStore interface + LanceDBStore (shipped)
-- [LanceDB Documentation](https://lancedb.github.io/lancedb/): why embedded vector DBs are the future
-
-
+- [LanceDB Documentation](https://lancedb.github.io/lancedb/): why embedded vector databases are a good default

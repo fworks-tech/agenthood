@@ -1,9 +1,5 @@
 # LLM Parameters
 
-> Temperature is a setting you choose, not one you inherit.
-
----
-
 ## What it is
 
 LLM parameters are the configuration knobs you pass to the API to alter how the model selects the next token. The most critical parameters are:
@@ -16,9 +12,9 @@ LLM parameters are the configuration knobs you pass to the API to alter how the 
 
 ## Why it matters in production
 
-Leaving these parameters unconfigured is reckless. A coding agent running at `temperature: 1.0` will eventually invent syntax that does not exist. A creative writing agent running at `temperature: 0.0` will produce robotic, lifeless text.
+Leaving these parameters unconfigured is asking for trouble. A coding agent running at `temperature: 1.0` will eventually invent syntax that does not exist. A creative writing agent running at `temperature: 0.0` will produce robotic, lifeless text.
 
-In production, mismatched parameters lead to unstable agents. If you need JSON output, high entropy will cause formatting errors. You must explicitly configure these parameters based on the specific cognitive task the agent is performing.
+Mismatched parameters lead to unstable agents. If you need JSON output, high entropy will cause formatting errors. Set these parameters explicitly for the task the agent is doing.
 
 ---
 
@@ -26,7 +22,7 @@ In production, mismatched parameters lead to unstable agents. If you need JSON o
 
 Agenthood defines strict parameter boundaries within the `LLMRequest` type. Each call to an `ILLMProvider` declares its parameters.
 
-This ensures agents cannot accidentally run amok. It is implemented in `src/llm/types.ts` (shipped in v2.0.0):
+This keeps agents from running amok by accident. It is implemented in `src/llm/types.ts` (shipped in v2.0.0):
 
 ```typescript
 export interface LLMRequest {
@@ -64,5 +60,3 @@ const strictRequest: LLMRequest = {
 
 - [`src/llm/types.ts`](../../../src/llm/types.ts): source implementation (shipped in v2.0.0)
 - [Cohere: Parameters Guide](https://docs.cohere.com/docs/temperature-top-p-and-top-k): how sampling parameters mathematically work
-
-

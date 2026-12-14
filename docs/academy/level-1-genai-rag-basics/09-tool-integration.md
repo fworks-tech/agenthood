@@ -1,9 +1,5 @@
 # Tool Integration
 
-> An agent becomes useful when it can act, and tools are how it acts.
-
----
-
 ## What it is
 
 Tool Integration (also known as Function Calling) is the mechanism that allows an LLM to interact with the outside world. Instead of just returning text, the model can return a structured request to execute a specific function, such as reading a file, querying a database, or triggering a CI pipeline.
@@ -26,7 +22,7 @@ graph TD
 
 Without tools, an LLM is cut off from the world. It cannot check whether code compiles, read a Slack message or commit to a repository.
 
-In production, agents have to act, and letting an LLM run arbitrary code is a serious security risk. A tool is a typed boundary where the application validates the model's request, limits its scope and runs it.
+Agents have to act, and letting an LLM run arbitrary code is a serious security risk. A tool is a typed boundary where the application validates the model's request, limits its scope and runs it.
 
 ---
 
@@ -81,5 +77,3 @@ await loop.run("Read the package.json and summarize dependencies.");
 - [`src/skills/discovery/ISkillManifest.ts`](../../../src/skills/discovery/ISkillManifest.ts): the skill contract (shipped in v2.0.0)
 - [`src/skills/discovery/SkillDiscovery.ts`](../../../src/skills/discovery/SkillDiscovery.ts): dynamic skill discovery
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the foundational paper on tool use
-
-

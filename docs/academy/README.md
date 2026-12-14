@@ -1,10 +1,6 @@
 # Agenthood Academy
 
-> *The Academy gives you a standard to work to, not a certificate.*
-
-The Academy is the structured path from "I know what a prompt is" to "I ship agents that work in production." Three levels. No filler.
-
-Start at Level 1. Do not skip ahead.
+The Academy is the structured path from "I know what a prompt is" to "I ship agents that work in production." There are three levels, and each one assumes the one before it.
 
 ---
 
@@ -13,14 +9,14 @@ Start at Level 1. Do not skip ahead.
 | Level | Title | Articles | What You'll Know |
 |-------|-------|----------|-----------------|
 | [Level 1](level-1-genai-rag-basics/README.md) | GenAI & RAG Basics | 9 | How LLMs work, how RAG works, how to write prompts that don't embarrass you |
-| [Level 2](level-2-agent-essentials/README.md) | AI Agent Essentials | 11 | How agents reason, remember, plan, and fail, and how to prevent the failure |
+| [Level 2](level-2-agent-essentials/README.md) | AI Agent Essentials | 12 | How agents reason, remember, plan, and fail, and how to prevent the failure |
 | [Level 3](level-3-advanced-skills/README.md) | Advanced Agent Skills | 6 | How to ship agents into production and keep them there |
 
 ---
 
 ## Level 1: GenAI & RAG Basics
 
-*The foundation. If you do not understand these, your agents will fail in ways you cannot explain.*
+The foundation: how LLMs work, how retrieval augments them, and how to prompt them without guessing.
 
 1. [Generative AI Introduction](level-1-genai-rag-basics/01-generative-ai-introduction.md)
 2. [Basics of LLMs](level-1-genai-rag-basics/02-basics-of-llms.md)
@@ -36,7 +32,7 @@ Start at Level 1. Do not skip ahead.
 
 ## Level 2: AI Agent Essentials
 
-*The concepts where most developers stop learning. This is where The Society separates the builders from the browsers.*
+Where most developers stop learning: the concepts behind agents that actually work.
 
 1. [What Are AI Agents](level-2-agent-essentials/01-what-are-ai-agents.md)
 2. [Agentic Frameworks](level-2-agent-essentials/02-agentic-frameworks.md)
@@ -49,12 +45,13 @@ Start at Level 1. Do not skip ahead.
 9. [Agentic RAG](level-2-agent-essentials/09-agentic-rag.md)
 10. [Action Planning](level-2-agent-essentials/10-action-planning.md)
 11. [Safety and Guardrails](level-2-agent-essentials/11-safety-and-guardrails.md)
+12. [M6: Intelligence](level-2-agent-essentials/12-m6-intelligence.md)
 
 ---
 
 ## Level 3: Advanced Agent Skills
 
-*For engineers who have shipped agents and are ready to ship them better.*
+For engineers who have shipped agents and want to ship them better.
 
 1. [Real-World Integration](level-3-advanced-skills/01-real-world-integration.md)
 2. [Autonomous Loops](level-3-advanced-skills/02-autonomous-loops.md)
@@ -74,7 +71,7 @@ Start at Level 1. Do not skip ahead.
 
 ## The Article Format
 
-Every article in the Academy follows the same structure:
+Every article follows the same structure:
 
 1. **What it is**: no jargon without definition
 2. **Why it matters in production**: the specific failure mode this prevents
@@ -82,7 +79,7 @@ Every article in the Academy follows the same structure:
 4. **Hands-on example**: something you can run right now
 5. **Further reading**: the ADR, the source file, one external reference
 
-Each article also includes a LinkedIn repurposing section at the bottom. The Society shares knowledge. It does not hoard it.
+Where it helps, articles end with a LinkedIn post draft you can reuse. The Society shares what it learns.
 
 Start from [ARTICLE_TEMPLATE.md](ARTICLE_TEMPLATE.md) and keep the section order.
 
@@ -96,10 +93,6 @@ If you are using this Academy in your own project's documentation:
 npx agenthood init
 ```
 
-The Society installs into your project in five minutes. The standards it enforces will outlast the sprint.
+The Society installs into your project in about five minutes, and the standards it enforces stay useful after the sprint ends.
 
 Start with the [5-minute skill creation quickstart](quickstart.md): one `SKILL.md` file, verified with `npx agenthood verify`.
-
----
-
-*The ones who ship go through all three levels.*

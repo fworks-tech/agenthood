@@ -1,9 +1,5 @@
 # RAG Fundamentals
 
-> Without retrieval, the agent answers from memory, and memory is what it got wrong.
-
----
-
 ## What it is
 
 Retrieval-Augmented Generation (RAG) is a pattern that gives an LLM access to external knowledge it was not trained on. Instead of relying purely on its internal weights, the system:
@@ -70,6 +66,4 @@ The structural retrieval layer (`KnowledgeGraphStore`) is available now, alongsi
 - [ADR-010: LanceDB for Vector Storage](../../adr/ADR-010-lancedb-for-vector-storage.md)
 - [`src/rag/KnowledgeGraphStore.ts`](../../../src/rag/KnowledgeGraphStore.ts): bidirectional graph store (shipped)
 - [`src/memory/VectorStore.ts`](../../../src/memory/VectorStore.ts): LanceDB vector store (shipped)
-- [IBM: What is RAG?](https://research.ibm.com/blog/retrieval-augmented-generation-RAG): foundational overview of the RAG pattern
-
-
+- [IBM: What is RAG?](https://research.ibm.com/blog/retrieval-augmented-generation-RAG): an overview of the RAG pattern

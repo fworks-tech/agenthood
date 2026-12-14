@@ -1,14 +1,10 @@
 # Prompt Engineering
 
-> A vague prompt gets a vague result. Say what you want, with the limits.
-
----
-
 ## What it is
 
 Prompt engineering is the discipline of structuring text so an LLM understands exactly what you want, how to format it, and what constraints to follow. It is the UI of the generative AI world.
 
-Effective prompting relies on clear context, specific instructions, and formatted output schemas (like JSON or XML). It is not about "tricking" the model; it is about providing the precise statistical context the model needs to navigate its latent space toward the correct answer.
+Effective prompting relies on clear context, specific instructions, and formatted output schemas (like JSON or XML). The goal is to give the model the precise context it needs (task, constraints, examples, format) so it lands on the right answer.
 
 ```mermaid
 graph TD
@@ -30,7 +26,7 @@ Production prompt engineering prevents context degradation. It ensures the model
 
 ## How Agenthood implements it
 
-Agenthood implements prompt engineering through the `PromptBuilder` utility and the strict Markdown templates defining its members (`skills/*/SKILL.md`). 
+Agenthood implements prompt engineering through the `PromptBuilder` utility and the strict Markdown templates defining its members (`skills/*/SKILL.md`).
 
 The `PromptBuilder` is implemented at `src/prompts/PromptBuilder.ts` (shipped in v2.0.0):
 
@@ -43,13 +39,13 @@ const prompt = new PromptBuilder()
   .build();
 ```
 
-Instead of chaotic string concatenation, Agenthood uses typed builders and rigid templates to guarantee prompt integrity.
+Instead of string concatenation, Agenthood uses typed builders and rigid templates so prompts stay consistent.
 
 ---
 
 ## Hands-on example
 
-You can view the Society's mastery of prompt engineering by reading any of the member files.
+You can see how the Society structures prompts by reading any member file.
 
 ```bash
 # Read The Reviewer's strict prompt instructions
@@ -71,5 +67,3 @@ const p = new PromptBuilder().setInstruction('Do not hallucinate.').build();
 - [ADR-001: Markdown skills over code agents](../../adr/ADR-001-markdown-skills-over-code-agents.md)
 - [`src/prompts/PromptBuilder.ts`](../../../src/prompts/PromptBuilder.ts): source implementation (shipped in v2.0.0)
 - [OpenAI: Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering): best practices for structuring prompts
-
-

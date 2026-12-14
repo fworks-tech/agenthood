@@ -1,9 +1,5 @@
 # Skill Creation Quickstart
 
-> *One Markdown file. Five minutes. A skill that runs.*
-
----
-
 ## What it is
 
 A skill is one `SKILL.md` file: YAML frontmatter (the contract) plus a prompt body (the instructions). This guide creates a working skill in under 20 lines.
@@ -31,7 +27,7 @@ Format the file the user points you at to project style.
 Preserve behavior. Never invent logic. Ask before reformatting more than one file.
 ```
 
-That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what **and** when (`Use when …`), `allowed-tools` declares the minimum.
+That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what the skill does **and** when to use it (`Use when ...`), and `allowed-tools` declares the minimum.
 
 ---
 
@@ -41,7 +37,7 @@ That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), 
 npx agenthood verify
 ```
 
-Expected: the skill parses cleanly. If you typo `name: code-formatters` (directory mismatch), `verify` fails before anything loads. That is the gate doing its job.
+Expected: the skill parses cleanly. If you typo `name: code-formatters` (directory mismatch), `verify` fails before anything loads.
 
 ---
 

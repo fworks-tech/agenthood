@@ -1,9 +1,5 @@
 # Agent Evaluation
 
-> *You cannot improve an agent you have not measured.*
-
----
-
 ## What it is
 
 Agent evaluation is the discipline of measuring how well an agent performs, not once, but continuously, across every task it runs. It is the feedback loop that turns "it seems to work" into "it scored 0.87 on faithfulness and 0.92 on answer correctness, up from 0.71 and 0.78 last week."
@@ -18,7 +14,7 @@ The four metrics the Society tracks are faithfulness (is the answer grounded in 
 
 Answer quality degrades silently. A RAG pipeline that scored well in the demo drifts as the document corpus changes, as the embedding model is updated, as the chunking strategy is tweaked. Without continuous evaluation, you discover the degradation in production, when a user reports a wrong answer and you have no data to explain why.
 
-The same is true for agents, amplified. An agent that loops one extra iteration on 5% of tasks adds cost and latency that you will never notice without measurement. An agent that calls the wrong tool 3% of the time produces failures that look like flaky tests. Evaluation makes the invisible visible: the `EvalRunner` runs the agent against a fixed suite, scores the four metrics, and compares to the baseline.
+The same is true for agents, amplified. An agent that loops one extra iteration on 5% of tasks adds cost and latency that you will never notice without measurement. An agent that calls the wrong tool 3% of the time produces failures that look like flaky tests. Evaluation is how you see it: the `EvalRunner` runs the agent against a fixed suite, scores the four metrics, and compares to the baseline.
 
 The loop closes when eval scores feed back into agent behavior. An agent that scores low on faithfulness needs tighter retrieval grounding. An agent that scores low on answer correctness needs better reasoning or better tools. Agenthood's `EpisodeLearner` consumes the eval trace and adjusts future behavior; this is how agents improve instead of merely persisting.
 
@@ -85,5 +81,3 @@ The regression flag is the point. A green test suite tells you nothing about ans
 - [`src/evals/BaselineComparator.ts`](../../../src/evals/BaselineComparator.ts): baseline comparison and regression gating
 - [RAGAS: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217): the framework the four metrics derive from
 - [Evaluating LLM Applications](https://eugeneyan.com/writing/evaluating-llm-applications/): Eugene Yan on eval strategy
-
-

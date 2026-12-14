@@ -1,9 +1,5 @@
 # Authoring a Skill
 
-> *A skill that fails to parse never runs, and the contract that prevents that is small.*
-
----
-
 ## What it is
 
 A skill in Agenthood is one Markdown file: YAML frontmatter on top (the machine-readable
@@ -121,19 +117,18 @@ npx agenthood run scribe "summarize meeting.txt using the-notetaker's format"
 `agenthood run` executes registered members, not arbitrary skill files, so the demo
 hands the new skill's *format* to a member that is registered. To see it used as a
 standalone prompt, copy `skills/the-notetaker/` into your provider's skill path
-(`.agents/skills/`, `.claude/skills/`, …) and invoke it there. (`agenthood activate`
+(`.agents/skills/`, `.claude/skills/`, ...) and invoke it there. (`agenthood activate`
 covers registered members only.)
 
 Expected: `verify` reports the skill parses cleanly; if you typo `name: the-notetakers`
-(mismatched directory), `verify` fails the run before anything loads, that is the gate
-doing its job.
+(mismatched directory), `verify` fails the run before anything loads.
 
 ---
 
 ## Checklist before you ship
 
 - [ ] `name` matches the directory, lowercase-hyphenated
-- [ ] `description` says what **and** when ("Use when …")
+- [ ] `description` says what **and** when ("Use when ...")
 - [ ] `license` is an SPDX id, `metadata.version` is semver
 - [ ] `allowed-tools` declares the minimum: leave the dangerous ones out
 - [ ] Body reads like onboarding for a careful new hire
@@ -144,8 +139,8 @@ doing its job.
 ## Share what you ship
 
 **LinkedIn post draft:** *I built an agent skill in one Markdown file, and it had a
-trust boundary.* Agenthood's SKILL.md contract: a trigger-phrase description, a narrow-only
-`allowed-tools` list, and a `verify` gate that fails the build, not the production.
+trust boundary.* The SKILL.md contract is small: a trigger-phrase description, a narrow-only
+`allowed-tools` list, and a `verify` gate that fails the build instead of production.
 A skill that cannot be parsed is a skill that never runs.
 
 ---

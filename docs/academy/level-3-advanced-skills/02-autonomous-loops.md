@@ -1,9 +1,5 @@
 # Autonomous Loops
 
-> *Some work should happen without anyone asking.*
-
----
-
 ## What it is
 
 An autonomous loop runs an agent on a schedule or a trigger, without a human prompting it each time: the morning briefing at 8am, the watchman that runs when a test fails in CI, the inspection that runs when a dependency is published. These are background processes, not chat interactions.
@@ -16,7 +12,7 @@ The key architectural property is persistence. A context window does not persist
 
 ## Why it matters in production
 
-The agents that deliver value in production are the ones that run at 8am without anyone typing a query. That is the difference between a demo and a deployed agent.
+The agents that deliver value in production are the ones that run at 8am without anyone typing a query.
 
 The watchman ritual is the clearest example. A scheduled agent that runs the test suite, inspects the results, and posts a summary to Slack every morning catches regressions before your standup does. Without it, a broken build sits unnoticed until a human runs the tests, which might be hours or days, depending on the team's cadence. The ritual collapses the detection-to-awareness gap from "whenever someone checks" to "the next morning at 8am."
 
@@ -93,5 +89,3 @@ In CI the same manifests run on their declared cron schedules (`.github/workflow
 - [`src/workflows/GoalChain.ts`](../../../src/workflows/GoalChain.ts): persistent multi-session goal tracking (shipped)
 - [Rituals layer](../../rituals/): scheduled automation manifests (with scheduler + `ritual run`)
 - [The Little Manual of API Design](https://web.archive.org/web/20240421073800/https://apisyouwonthate.com/books/the-little-manual-of-api-design): design principles for durable integration surfaces
-
-

@@ -1,7 +1,5 @@
 # Skills Reference
 
-> *Each member is a specialist, and no two overlap.*
-
 This page documents the 20 Society members. Specialist skills that are not
 members live in [Utility Skills](utility-skills.md).
 
@@ -212,7 +210,7 @@ OpenAI-family, `text` for Google); override it with `skills.catalogFormat` or
 
 ### The Operator
 
-> *Health is not a goal; it is a practice.*
+> *Operational health is ongoing work.*
 
 **Specialty:** Runtime health, deployment, incidents, rollback, monitoring
 **Tools:** `file.read`, `file.write`, `file.search`, `explain_code`
@@ -251,6 +249,4 @@ npx agenthood run scribe "sync PR #42"
 - [Built-in Tools](../architecture/built-in-tools.md): canonical tool registry with scoping
 - [Online docs](https://agenthood.flabs.tech/): hosted documentation site
 
----
 
-*One Society. Each member knows its lane.*

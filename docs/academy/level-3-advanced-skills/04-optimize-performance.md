@@ -1,9 +1,5 @@
 # Optimize Performance
 
-> *Fast, cheap, and reliable. Production agents need all three. Agenthood routes to all three.*
-
----
-
 ## What it is
 
 Agent performance has three axes, and optimizing one usually costs you another. **Speed** is latency, from the first action to completion. **Cost** is tokens, measured in provider fees per run. **Reliability** is uptime: what happens when a provider rate-limits you, goes down or returns a degraded response. The three pull against each other: the fastest model is not always the cheapest, and the cheapest is not always the most reliable.
@@ -114,5 +110,3 @@ The agent stayed running. The user saw a result, not an error.
 - [`src/llm/LLMRouter.ts`](../../../src/llm/LLMRouter.ts): dynamic routing (v2.0.0)
 - [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): provider failover chain (v2.0.0)
 - [Artificial Analysis](https://artificialanalysis.ai/): live LLM pricing and performance benchmarks
-
-

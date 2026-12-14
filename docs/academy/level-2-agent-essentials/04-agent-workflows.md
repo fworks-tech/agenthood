@@ -1,16 +1,12 @@
 # Agent Workflows
 
-> *One agent does one job well. A workflow chains several of them into a feature.*
-
----
-
 ## What it is
 
 An agent workflow is a structured sequence of agent invocations (sequential, parallel, or both) that produces a complete artifact. One agent writes the spec. Another writes the tests. A third implements the code. A fourth reviews it. The workflow chains them so the output of one step becomes the input of the next.
 
 The building blocks of a workflow are step types. A sequential step runs one agent and passes its output forward. A parallel step runs multiple agents simultaneously and merges their results. A human-in-the-loop step pauses the workflow until a person approves, rejects, or edits the output before the next step runs. Compose these three and you can express any real software delivery process.
 
-The key insight is that a workflow is not a conversation. It is a directed graph with explicit inputs, outputs, and dependencies. Each step knows what it receives and what it must produce. There is no implicit context bleeding between steps.
+The key insight is that a workflow is a directed graph, not a conversation: explicit inputs, outputs, and dependencies. Each step knows what it receives and what it must produce. There is no implicit context bleeding between steps.
 
 ---
 
@@ -79,5 +75,3 @@ The Steward routes the task through the appropriate members: Architect plans, Te
 - [ADR-005: Orchestrator pattern over peer-to-peer](../../adr/ADR-005-orchestrator-pattern.md): why workflows are orchestrated, not peer-to-peer
 - [`src/workflows/WorkflowEngine.ts`](../../../src/workflows/WorkflowEngine.ts): workflow orchestration (shipped; see also `definitions/review-pr.ts` for a shipped workflow)
 - [Patterns for Building LLM-based Systems & Products](https://eugeneyan.com/writing/llm-patterns/): Eugene Yan's pattern catalog
-
-

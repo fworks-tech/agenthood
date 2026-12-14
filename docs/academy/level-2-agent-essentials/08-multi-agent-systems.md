@@ -1,12 +1,8 @@
 # Multi-Agent Systems
 
-> *Peer-to-peer coordination looks elegant on a diagram. In production, it becomes a deadlock.*
-
----
-
 ## What it is
 
-A multi-agent system is a setup where more than one agent works on the same problem. The question is not whether to use several agents; real tasks need specialists. It is how they coordinate, and the two patterns below produce very different systems.
+A multi-agent system is a setup where more than one agent works on the same problem. Real tasks need specialists, so the question is how the agents coordinate. The two patterns below produce very different systems.
 
 **Peer-to-peer**: agents invoke each other directly. The Architect calls the Tester, the Tester calls the Developer, the Developer calls the Reviewer. Each agent decides on its own when to hand off. There is no central coordinator; the agents self-organize.
 
@@ -82,5 +78,3 @@ done   → 5 members, 0 failures, 1 human approval gate
 - [ADR-005: Orchestrator pattern over peer-to-peer](../../adr/ADR-005-orchestrator-pattern.md): the decision and its alternatives
 - [`src/workflows/WorkflowEngine.ts`](../../../src/workflows/WorkflowEngine.ts): the workflow engine (shipped; the full orchestrator routing from ADR-005, Phases 2-3, remains roadmap)
 - [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155): the multi-agent paper whose peer-to-peer model ADR-005 rejected
-
-

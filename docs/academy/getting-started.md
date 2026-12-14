@@ -1,17 +1,13 @@
 # Getting Started with Agenthood
 
-> *A full AI engineering team: install in five minutes, invoke on demand.*
-
----
-
 ## What is Agenthood
 
-Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. Two modes:
+Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. There are two ways to use them:
 
-- **Runtime mode** (flagship): agents run autonomously via the TypeScript CLI. They reason, use tools, and produce results without manual prompting.
-- **Skill mode** (alternative): members load as Markdown skill files into Claude Code, Copilot, or any agent runtime that supports skill files.
+- **Runtime mode**: agents run on their own through the TypeScript CLI. They reason, use tools, and produce results without you prompting each step.
+- **Skill mode**: members load as Markdown skill files into Claude Code, Copilot, or any agent runtime that supports skill files.
 
-Both modes use the same member definitions. Choose runtime for automation, skill mode for assisted workflows.
+Both modes use the same member definitions. Use runtime mode for automation and skill mode for assisted work.
 
 ---
 
@@ -27,7 +23,7 @@ Requirements: Node.js 22+, `git`, and `gh` CLI for PR sync. No API key required 
 
 ---
 
-## Essential commands
+## Commands you will use
 
 | Command | What it does |
 |---------|-------------|
@@ -48,8 +44,8 @@ Requirements: Node.js 22+, `git`, and `gh` CLI for PR sync. No API key required 
 ## Explicit skill activation
 
 A task can start with one or more `/skill-name` tokens. They load that skill's
-full instructions **before** the model reads the task, so the choice is yours, not
-the model's:
+full instructions **before** the model reads the task, so you decide which
+instructions it gets:
 
 ```bash
 npx agenthood run builder "/scribe write the commit message for this diff"
@@ -184,7 +180,3 @@ The assistant loads the member's SKILL.md as context. Ask the Reviewer to check 
 - [Level 3: Advanced Agent Skills](level-3-advanced-skills/): integration, performance, production
 - [Architecture Decision Records](../adr/): why the Society is built the way it is
 - [Online docs](https://agenthood.flabs.tech/getting-started/): hosted version of this guide
-
----
-
-*Install in five minutes. The standards last forever.*

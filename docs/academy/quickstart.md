@@ -1,5 +1,7 @@
 # Skill Creation Quickstart
 
+> This is the hands-on Agenthood track. For the AI concepts behind skills and agents, start at [Level 1](level-1-genai-rag-basics/README.md).
+
 ## What it is
 
 A skill is one `SKILL.md` file: YAML frontmatter (the contract) plus a prompt body (the instructions). This guide creates a working skill in under 20 lines.

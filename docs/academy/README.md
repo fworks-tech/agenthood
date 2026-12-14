@@ -1,6 +1,22 @@
 # Agenthood Academy
 
-The Academy is the structured path from "I know what a prompt is" to "I ship agents that work in production." There are three levels, and each one assumes the one before it.
+The Academy teaches AI agent concepts from "I know what a prompt is" to "I can ship agents that work in production." It uses Agenthood as a working reference implementation, but the concepts come first.
+
+## Comece aqui
+
+Pick the route that matches you:
+
+- **New to AI agents?** Start at [Level 1](level-1-genai-rag-basics/README.md). No Agenthood setup required.
+- **Want to use Agenthood in a project?** Read [Getting Started](getting-started.md), then the [5-minute quickstart](quickstart.md).
+- **Want to author a skill?** Go straight to the [5-minute quickstart](quickstart.md) and [Level 3: Authoring a Skill](level-3-advanced-skills/06-author-a-skill.md).
+
+## Key terms
+
+- **Agent (AI agent):** a system that uses an LLM to decide steps, call tools, and work toward a goal.
+- **LLM:** the language model that generates and reasons over text.
+- **Skill:** a folder with a `SKILL.md` file that tells an AI client how to do a specific job.
+- **Member:** an Agenthood persona (for example, The Scribe) with a role, tools, and a skill.
+- **The Society:** the set of Agenthood members and the standards they follow.
 
 ---
 
@@ -85,14 +101,12 @@ Start from [ARTICLE_TEMPLATE.md](ARTICLE_TEMPLATE.md) and keep the section order
 
 ---
 
-## For Adopters
+## Use Agenthood (optional track)
 
-If you are using this Academy in your own project's documentation:
+If you want to apply these concepts with Agenthood in your own project:
 
 ```bash
 npx agenthood init
 ```
 
-The Society installs into your project in about five minutes, and the standards it enforces stay useful after the sprint ends.
-
-Start with the [5-minute skill creation quickstart](quickstart.md): one `SKILL.md` file, verified with `npx agenthood verify`.
+The Society installs into your project in about five minutes. Start with [Getting Started](getting-started.md) or the [5-minute skill creation quickstart](quickstart.md).

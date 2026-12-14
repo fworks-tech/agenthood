@@ -1,8 +1,19 @@
 # Getting Started with Agenthood
 
+> **New to AI agent concepts?** Start with [Level 1](level-1-genai-rag-basics/README.md) first. This page is the practical setup track for using Agenthood.
+
 ## What is Agenthood
 
-Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. There are two ways to use them:
+Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. It is one practical way to apply the concepts taught in this Academy.
+
+Key terms used in this guide:
+
+- **Agent:** an AI system that decides steps, uses tools, and works toward a goal.
+- **Skill:** a folder with a `SKILL.md` file that tells an AI client how to do a specific job.
+- **Member:** an Agenthood persona (for example, The Scribe) with a role, tools, and a skill.
+- **The Society:** the set of Agenthood members and the standards they follow.
+
+There are two ways to use members:
 
 - **Runtime mode**: agents run on their own through the TypeScript CLI. They reason, use tools, and produce results without you prompting each step.
 - **Skill mode**: members load as Markdown skill files into Claude Code, Copilot, or any agent runtime that supports skill files.

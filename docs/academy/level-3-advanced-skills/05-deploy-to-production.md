@@ -121,6 +121,8 @@ The production runbook for an Agenthood deployment covers the failure modes that
 
 ## Further reading
 
+- No ADR yet: the production API layer is planned (M12); no dedicated deployment ADR.
+- [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): failover building block referenced by the runbook (v2.0.0)
+- [The Twelve-Factor App](https://12factor.net/): production deployment principles that apply to agent services too
 - [M4: Foundation milestone](https://github.com/fworks-tech/agenthood/milestone/3): the base infrastructure milestone
 - [M12: Platform milestone](https://github.com/fworks-tech/agenthood/milestone/11): the API and multi-tenancy milestone
-- [The Twelve-Factor App](https://12factor.net/): production deployment principles that apply to agent services too

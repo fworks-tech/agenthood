@@ -104,6 +104,7 @@ In CI the same manifests run on their declared cron schedules (`.github/workflow
 
 ## Further reading
 
+- No ADR yet: GoalChain and rituals shipped as implementation/workflow manifests; no dedicated autonomy ADR.
 - [`src/workflows/GoalChain.ts`](../../../src/workflows/GoalChain.ts): persistent multi-session goal tracking (shipped)
 - [Rituals layer](../../rituals/): scheduled automation manifests (with scheduler + `ritual run`)
 - [The Little Manual of API Design](https://web.archive.org/web/20240421073800/https://apisyouwonthate.com/books/the-little-manual-of-api-design): design principles for durable integration surfaces

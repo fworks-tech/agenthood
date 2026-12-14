@@ -91,6 +91,7 @@ await loop.run('Read package.json and summarize dependencies.');
 
 ## Further reading
 
+- No ADR yet: tool and skill contracts are implemented in code; no dedicated tool-integration ADR.
 - [`src/skills/discovery/ISkillManifest.ts`](../../../src/skills/discovery/ISkillManifest.ts): the skill contract (shipped in v2.0.0)
 - [`src/skills/discovery/SkillDiscovery.ts`](../../../src/skills/discovery/SkillDiscovery.ts): dynamic skill discovery
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the foundational paper on tool use

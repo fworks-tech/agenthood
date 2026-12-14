@@ -68,5 +68,6 @@ The agent follows the Conventional Commits standard, which is a good example of 
 ## Further reading
 
 - [ADR-001: Markdown skills over code agents](../../adr/ADR-001-markdown-skills-over-code-agents.md)
+- [`src/llm/ILLMProvider.ts`](../../../src/llm/ILLMProvider.ts): provider contract for model calls (v2.0.0)
 - [`AGENTS.md`](https://github.com/fworks-tech/agenthood/blob/main/AGENTS.md): Society overview
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762): the transformer paper that started this

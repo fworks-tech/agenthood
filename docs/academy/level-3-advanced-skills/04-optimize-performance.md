@@ -122,6 +122,7 @@ The agent stayed running. The user saw a result, not an error.
 
 ## Further reading
 
+- No ADR yet: routing and cost controls are implemented in the LLM layer; no dedicated performance ADR.
 - [`src/llm/LLMRouter.ts`](../../../src/llm/LLMRouter.ts): dynamic routing (v2.0.0)
 - [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): `ProviderChain` failover chain (v2.0.0)
 - [Artificial Analysis](https://artificialanalysis.ai/): live LLM pricing and performance benchmarks

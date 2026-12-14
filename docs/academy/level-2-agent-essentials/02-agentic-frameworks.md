@@ -76,5 +76,7 @@ The Society member produces a Conventional Commit message with no hidden prompt 
 
 ## Further reading
 
-- [ADR-008](../../adr/ADR-008-typescript-runtime-over-python.md): the decision to go TypeScript-native
+- [ADR-008: TypeScript runtime over Python](../../adr/ADR-008-typescript-runtime-over-python.md): the decision to go TypeScript-native
+- [`src/agents/base/BaseAgent.ts`](../../../src/agents/base/BaseAgent.ts): Agenthood's concrete agent base (v2.0.0)
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents): framework-agnostic patterns and trade-offs
 - [architecture/agent-system.md](../../architecture/agent-system.md): system design

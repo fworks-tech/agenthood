@@ -83,6 +83,7 @@ Each `[think]` line is a reasoning checkpoint. If the fix were wrong, you would 
 
 ## Further reading
 
+- No ADR yet: the reasoning loop shipped as implementation; no dedicated reasoning ADR.
+- [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop (v2.0.0)
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the ReAct pattern paper
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903): the CoT paper
-- [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop (v2.0.0)

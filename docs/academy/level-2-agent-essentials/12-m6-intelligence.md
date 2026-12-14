@@ -96,7 +96,8 @@ What to look for: the strategy decision in `AgenticRAG`, the classification inpu
 
 ## Further reading
 
-- [Agentic RAG](09-agentic-rag.md): the concept behind this implementation.
+- [ADR-005: Orchestrator pattern over peer-to-peer](../../adr/ADR-005-orchestrator-pattern.md): routing decision.
 - [`src/rag/AgenticRAG.ts`](../../../src/rag/AgenticRAG.ts): orchestrator (v2.6.0).
 - [`src/reasoning/MemberOrchestrator.ts`](../../../src/reasoning/MemberOrchestrator.ts): member detection (v2.6.0).
-- [ADR-005: Orchestrator pattern over peer-to-peer](../../adr/ADR-005-orchestrator-pattern.md): routing decision.
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents): patterns for routing and tool-using agents
+- [Agentic RAG](09-agentic-rag.md): the concept behind this implementation.

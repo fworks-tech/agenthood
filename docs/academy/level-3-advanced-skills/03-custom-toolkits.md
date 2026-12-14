@@ -133,6 +133,7 @@ default) or a code skill as above. Prefer instructions; reach for code only when
 
 ## Further reading
 
+- [ADR-001: Markdown skills over code agents](../../adr/ADR-001-markdown-skills-over-code-agents.md): why skills are file-based contracts
 - [`src/skills/discovery/ISkillManifest.ts`](../../../src/skills/discovery/ISkillManifest.ts): the skill contract every custom skill implements (v2.0.0)
 - [`src/skills/discovery/SkillDiscovery.ts`](../../../src/skills/discovery/SkillDiscovery.ts): dynamic discovery via `SkillDiscovery.discover()` (v2.0.0)
 - [JSON Schema](https://json-schema.org/): the input validation standard `inputSchema` uses

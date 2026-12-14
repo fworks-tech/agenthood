@@ -28,7 +28,7 @@ A working first agent teaches you every integration point at once. You see how t
 
 ## How Agenthood implements it
 
-> **Agenthood mapping (concept -> reference):** Minimal agent implementation -> extend `BaseAgent` (`src/agents/base/BaseAgent.ts`) and run with `npx agenthood run ...`.
+> **Agenthood mapping (concept -> reference):** Minimal agent implementation -> extend `BaseAgent` (`src/agents/base/BaseAgent.ts`). `npx agenthood run <member>` runs only registered members (for example `builder`), not a class you define in your project.
 
 `BaseAgent` lives in `src/agents/base/BaseAgent.ts` (shipped in v2.0.0). It defines the contract every Society member follows. Here is a complete, runnable `DeveloperAgent` that extends it:
 
@@ -80,7 +80,7 @@ The `DeveloperAgent` class is 4 lines of real logic. `BaseAgent` and `ReActLoop`
 ## Hands-on example
 
 ```bash
-# Once the v2 runtime ships, run your custom agent directly
+# Run a registered built-in member (not the DeveloperAgent class above)
 npx agenthood run builder "add input validation to the login handler"
 ```
 

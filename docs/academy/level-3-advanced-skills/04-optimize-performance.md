@@ -52,7 +52,7 @@ const router = new LLMRouter({
 // 2. Provider failover: keep running when a provider goes down
 const failover = new ProviderChain([groqProvider, openaiProvider, ollamaProvider], ['groq', 'openai', 'ollama']);
 
-// 3. Cost visibility: record tokens and cost per request
+// 3. Cost visibility: calculate cost from token usage
 const costEstimator = new CostEstimator({
   pricing: {
     'groq:llama-3.1-8b-instant':    { input: 0.05, output: 0.08  }, // per 1M tokens
@@ -62,12 +62,13 @@ const costEstimator = new CostEstimator({
 });
 
 // Composed into the agent's LLM layer
-const llm = router.withFailover(failover).withCostTracking(costEstimator);
+const llm = router.withFailover(failover);
 const response = await llm.complete({ system, user });
-// response.cost = { inputTokens: 320, outputTokens: 180, totalCost: 0.00041 }
+// response contains usage/provider info; cost is calculated separately:
+// const cost = costEstimator.estimateCost(response.usage, response.model);
 ```
 
-The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderChain` wraps every call: when the primary provider returns a 5xx or times out, the chain retries on the next provider. The cost record attached to the response shows what the agent did and what it cost.
+The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderChain` wraps every call: when the primary provider returns a 5xx or times out, the chain retries on the next provider. `ProviderChain.complete()` returns an `LLMResponse` with usage and provider information; the reasoning loop calculates cost separately with `estimateCost` and records it in trace/output.
 
 ---
 

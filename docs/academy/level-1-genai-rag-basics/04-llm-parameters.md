@@ -16,6 +16,8 @@ LLM parameters are the configuration knobs you pass to the API to alter how the 
 
 - **Temperature:** Controls randomness. `0.0` means strictly deterministic (always picking the highest probability token); `1.0` allows more creative, varied choices.
 - **Top P (Nucleus Sampling):** Restricts token selection to a subset of tokens whose cumulative probability reaches `P`. It acts as a dynamic cutoff for wild guesses.
+- **Max tokens:** Sets the maximum length of the model's response. It caps output size (and cost), but it does not make an answer "more complete".
+- **Stop sequences:** Strings that tell the model to stop generating when they appear. Useful for keeping output inside a format (for example, stop at a closing marker).
 - **Frequency/Presence Penalty:** Penalizes tokens based on how often they have already appeared in the text, preventing repetitive loops.
 
 ---

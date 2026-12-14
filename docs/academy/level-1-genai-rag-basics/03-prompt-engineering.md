@@ -73,7 +73,6 @@ const prompt = new PromptBuilder()
   .setInstruction('Do not hallucinate.')
   .build();
 ```
-```
 
 ---
 

@@ -32,30 +32,22 @@ The cost is real. Chain-of-thought roughly doubles the tokens per call, and tree
 
 ## How Agenthood implements it
 
-> **Agenthood mapping (concept -> reference):** Reasoning loop / CoT -> `ReActLoop` and reasoning skills (`src/reasoning/ReActLoop.ts`).
+> **Agenthood mapping (concept -> reference):** ReAct reasoning loop -> `ReActLoop` (`src/reasoning/ReActLoop.ts`). Chain-of-thought (CoT) is a reasoning pattern (prompt the model to think step by step); no dedicated `ChainOfThought` class exists in `src/` yet.
 
-Agenthood implements ReAct as the default loop and CoT as a composable reasoning primitive. Both land in `src/reasoning/` (shipped in v2.0.0):
+Agenthood implements ReAct as the default loop in `src/reasoning/` (shipped in v2.0.0):
 
 ```typescript
-import { ReActLoop, ChainOfThought } from 'agenthood';
+import { ReActLoop } from 'agenthood';
 
 // ReAct: the default agent loop
 const reactLoop = new ReActLoop(agent);
 const result = await reactLoop.execute(task);
 // each iteration: reason -> act -> observe -> reason again
-
-// Chain-of-Thought: explicit reasoning before action
-const cot = new ChainOfThought({ steps: 3 });
-const reasoning = await cot.reason({
-  problem: 'Why does the test fail on line 42?',
-  context: testOutput + sourceCode,
-});
-// reasoning = ['Hypothesis: null check missing', 'Verify: line 38 passes null', 'Conclusion: add guard at line 38']
 ```
 
-`ReActLoop` is what `BaseAgent.run()` uses by default. `ChainOfThought` is available as a skill; you compose it into an agent's reasoning pipeline when a task benefits from explicit upfront thinking before actions begin.
+`ReActLoop` is what `BaseAgent.run()` uses by default. For chain-of-thought, use the same pattern at prompt level: ask the model to write its reasoning steps before taking an action (no separate `ChainOfThought` class is required).
 
-> **Status in Agenthood:** `ReActLoop` and `ChainOfThought` are available now. ToT-style branching (`TreeOfThought`) is planned.
+> **Status in Agenthood:** `ReActLoop` is available now. A dedicated `ChainOfThought` implementation and ToT-style branching (`TreeOfThought`) are planned.
 
 ---
 

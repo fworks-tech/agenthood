@@ -32,7 +32,7 @@ Each tier therefore needs an explicit lifecycle. Short-term memory is cheap and 
 
 ## How Agenthood implements it
 
-> **Agenthood mapping (concept -> reference):** Memory tiers -> `IMemoryStore` / `InMemoryStore` / `ResidualMemory` / `VectorStore` (`src/memory/`).
+> **Agenthood mapping (concept -> reference):** Memory tiers -> `IMemoryStore` / `InMemoryStore` / `ResidualMemory` / `IVectorStore` / `LanceDBStore` (`src/memory/`).
 
 Agenthood's memory model is five tiers, each in `src/memory/`. The interface that unifies the key-value tiers is `IMemoryStore`:
 

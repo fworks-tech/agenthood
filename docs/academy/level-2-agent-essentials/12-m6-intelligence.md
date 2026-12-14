@@ -18,7 +18,7 @@ This article covers two production decisions: how an agent chooses a retrieval s
 
 A capable agent system needs two decisions before it acts: what context to fetch, and who should do the work. Intelligent retrieval answers the first. Routing answers the second.
 
-Intelligent retrieval classifies the question and chooses a strategy (`vector`, `graph`, or `skip`) instead of running the same search every time. Routing scores available specialists by signals such as keywords, changed files, and task stage, then picks a lead.
+Intelligent retrieval classifies the question and chooses a strategy (`vector`, `graph`, `both`, or `skip`) instead of running the same search every time. Routing scores available specialists by signals such as keywords, changed files, and task stage, then picks a lead.
 
 > **Status in Agenthood:** M6 ("Intelligence") shipped these components in v2.6.0. `MemberOrchestrator` Phase 2/3 and some orchestration features remain planned.
 
@@ -40,16 +40,16 @@ Making these decisions explicit gives you logs, tests, and predictable behavior.
 
 | Component | File | Status |
 |---|---|---|
-| `MarkdownHierarchicalChunkStrategy` | `src/rag/ChunkStrategy.ts` | v2.6.0 |
-| `AgenticRAG` | `src/rag/AgenticRAG.ts` | v2.6.0 |
-| `RetrievalClassifier` | `src/tools/rag/RetrievalClassifier.ts` | v2.6.0 |
-| `MemberOrchestrator` (Phase 1) | `src/reasoning/MemberOrchestrator.ts` | v2.6.0 |
+| `MarkdownHierarchicalChunkStrategy` | [`src/rag/ChunkStrategy.ts`](../../../src/rag/ChunkStrategy.ts) | v2.6.0 |
+| `AgenticRAG` | [`src/rag/AgenticRAG.ts`](../../../src/rag/AgenticRAG.ts) | v2.6.0 |
+| `RetrievalClassifier` | [`src/tools/rag/RetrievalClassifier.ts`](../../../src/tools/rag/RetrievalClassifier.ts) | v2.6.0 |
+| `MemberOrchestrator` (Phase 1) | [`src/reasoning/MemberOrchestrator.ts`](../../../src/reasoning/MemberOrchestrator.ts) | v2.6.0 |
 
 The retrieval components form a pipeline:
 
 1. **Chunk with structure.** `MarkdownHierarchicalChunkStrategy` splits markdown by headings, producing parent sections and child chunks with metadata.
 2. **Index with provenance.** Child chunks are embedded for vector search; parents keep section/line context.
-3. **Retrieve with strategy.** `RetrievalClassifier` picks the strategy; `AgenticRAG` runs vector search, graph search, or skips retrieval.
+3. **Retrieve with strategy.** `RetrievalClassifier` picks the strategy; `AgenticRAG` runs vector search, graph search, both, or skips retrieval.
 
 ```typescript
 import { MarkdownHierarchicalChunkStrategy, AgenticRAG, MemberOrchestrator } from 'agenthood';
@@ -68,10 +68,10 @@ const orchestrator = new MemberOrchestrator();
 const lead = orchestrator.getDefaultMember(
   orchestrator.detectMembers({ userMessage: 'review the security of the OAuth middleware', changedFiles: ['src/middleware/auth.ts'], currentStage: 'review' })
 );
-// 'auditor'
+// 'reviewer'
 ```
 
-`MemberOrchestrator` is separate from the RAG pipeline. Both feed the agent's reasoning loop.
+`MemberOrchestrator` and `AgenticRAG` are available building blocks. They are not both wired into the default agent reasoning loop: `npx agenthood run --detect` prints member scores and then runs the named member, and `AgenticRAG` currently has no runtime caller under `src/`.
 
 ---
 
@@ -81,7 +81,7 @@ Inspect the real implementations (no CLI command needed):
 
 ```bash
 # From the agenthood repo root
-sed -n '1,80p' src/rag/AgenticRAG.ts
+sed -n '1,170p' src/rag/AgenticRAG.ts
 sed -n '1,80p' src/tools/rag/RetrievalClassifier.ts
 sed -n '1,80p' src/reasoning/MemberOrchestrator.ts
 ```

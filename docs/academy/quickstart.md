@@ -39,7 +39,7 @@ That is the whole file. Three rules: `name` matches the directory (lowercase-hyp
 npx agenthood verify
 ```
 
-Expected: the skill parses cleanly. If you typo `name: code-formatters` (directory mismatch), `verify` fails before anything loads.
+Expected: the skill file is ready to copy. `npx agenthood verify` checks Society members, not `skills/code-formatter/SKILL.md`, so a `name` that does not match the directory can still pass this step. Before copying, confirm `name: code-formatter` matches the directory name.
 
 ---
 

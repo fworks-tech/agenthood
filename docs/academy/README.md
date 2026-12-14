@@ -2,7 +2,7 @@
 
 The Academy teaches AI agent concepts from "I know what a prompt is" to "I can ship agents that work in production." It uses Agenthood as a working reference implementation, but the concepts come first.
 
-## Comece aqui
+## Start here
 
 Pick the route that matches you:
 

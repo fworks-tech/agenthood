@@ -25,6 +25,6 @@ Twelve articles on the concepts where most people give up on agents: memory, pla
 
 ## What Level 2 covers
 
-This is the gap between knowing about agents and building agents that work. These twelve concepts are where production systems diverge from demos, and each one maps to an Agenthood component that handles it, or to a gap in the ecosystem Agenthood was built to fill.
+This is the gap between knowing about agents and building agents that work. These twelve concepts are where production systems diverge from demos. Each maps to an Agenthood component that handles it, or to a gap in the ecosystem Agenthood was built to fill.
 
 When you finish Level 2, go to [Level 3: Advanced Agent Skills](../level-3-advanced-skills/README.md).

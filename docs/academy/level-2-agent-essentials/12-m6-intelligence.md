@@ -1,4 +1,4 @@
-# M6 Intelligence: What Shipped
+# M6: Intelligence
 
 ## What shipped
 

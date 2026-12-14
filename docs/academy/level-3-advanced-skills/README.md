@@ -28,6 +28,6 @@ The six capabilities that separate agents you demo from agents you depend on: re
 
 You started at Level 1 asking "what is a prompt?" and you end at Level 3 asking "how do I ship this and keep it running?"
 
-There is no certificate at the end. What you should have is a standard: an agent you cannot evaluate is an agent you cannot ship, an agent you cannot observe is one you cannot trust, and an agent without guardrails is a liability. The Society enforces these because the industry often does not.
+There is no certificate at the end. What you should have is a standard. An agent you cannot evaluate is an agent you cannot ship, an agent you cannot observe is one you cannot trust, and an agent without guardrails is a liability. The Society enforces these because the industry often does not.
 
 Back to [Academy Home](../README.md)

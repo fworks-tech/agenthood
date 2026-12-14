@@ -22,6 +22,6 @@ Nine articles on the foundation: how LLMs work, how retrieval augments them, and
 
 ## What Level 1 covers
 
-These are the nine concepts to understand before you build agents, and none of them is just theory: each one maps to a component in Agenthood that implements it, enforces it, or fails loudly when it is missing.
+These nine concepts matter before you build agents. Each one maps to an Agenthood component that implements it, enforces it, or fails loudly when it is missing.
 
 When you finish Level 1, go to [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).

@@ -22,32 +22,30 @@ Cost visibility is the silent one. A change to a prompt that adds 500 tokens per
 
 ## How Agenthood implements it
 
-The three axes are covered by `LLMRouter` (`src/llm/`), `ProviderFailover` (`src/core/`) and `CostEstimator` (`src/evals/`). `EpisodeLearner` (index-backed), `EvalRunner` and the anomaly detector (wired into trace flush) shipped in the same release:
+The three axes are covered by `LLMRouter` (`src/llm/`), `ProviderChain` (`src/llm/ProviderFailover.ts`, failover + circuit breaker) and cost/trace tooling in `src/evals/`. `EpisodeLearner` (index-backed), `EvalRunner` and the anomaly detector (wired into trace flush) shipped in the same release:
 
 ```typescript
-import { LLMRouter, ProviderFailover, CostEstimator } from 'agenthood';
+// Illustrative shape (see src/llm/ and src/evals/ for the real APIs).
+import { LLMRouter, ProviderChain } from 'agenthood';
 
 // 1. Dynamic routing: match model capability to query complexity
 const router = new LLMRouter({
   rules: [
-    { match: { complexity: 'low',  task: /commit|format|summarize/i }, provider: 'groq',    model: 'llama-3.1-8b-instant' },
-    { match: { complexity: 'high', task: /debug|architect|review/i   }, provider: 'groq',    model: 'llama-3.3-70b-versatile' },
-    { match: { complexity: 'high', task: /security|audit/i           }, provider: 'openai',  model: 'gpt-5.4' },
+    { match: { complexity: 'low',  task: /commit|format|summarize/i }, provider: 'groq',   model: 'llama-3.1-8b-instant' },
+    { match: { complexity: 'high', task: /debug|architect|review/i   }, provider: 'groq',   model: 'llama-3.3-70b-versatile' },
+    { match: { complexity: 'high', task: /security|audit/i           }, provider: 'openai', model: 'gpt-5.4' },
   ],
 });
 
 // 2. Provider failover: keep running when a provider goes down
-const failover = new ProviderFailover({
-  chain: ['groq', 'openai', 'ollama-local'],
-  retryPolicy: { retries: 2, backoff: 'exponential' },
-});
+const failover = new ProviderChain([groqProvider, openaiProvider, ollamaProvider], ['groq', 'openai', 'ollama']);
 
-// 3. Cost visibility: track tokens and cost per request
+// 3. Cost visibility: record tokens and cost per request
 const costEstimator = new CostEstimator({
   pricing: {
-    'groq:llama-3.1-8b-instant':    { input: 0.05,  output: 0.08  },  // per 1M tokens
-    'groq:llama-3.3-70b-versatile': { input: 0.59,  output: 0.99  },
-    'openai:gpt-5.4':                { input: 2.50,  output: 15.00 },
+    'groq:llama-3.1-8b-instant':    { input: 0.05, output: 0.08  }, // per 1M tokens
+    'groq:llama-3.3-70b-versatile': { input: 0.59, output: 0.99  },
+    'openai:gpt-5.4':               { input: 2.50, output: 15.00 },
   },
 });
 
@@ -57,7 +55,7 @@ const response = await llm.complete({ system, user });
 // response.cost = { inputTokens: 320, outputTokens: 180, totalCost: 0.00041 }
 ```
 
-The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderFailover` wraps every call: when the primary provider returns a 5xx or times out, the call retries on the next provider in the chain. `CostEstimator` attaches a cost record to every response, so the run log shows what the agent did and what it cost.
+The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderChain` wraps every call: when the primary provider returns a 5xx or times out, the chain retries on the next provider. The cost record attached to the response shows what the agent did and what it cost.
 
 ---
 
@@ -65,7 +63,7 @@ The `LLMRouter` inspects each request and routes it to the model whose capabilit
 
 ```bash
 # The Society's runtime reports cost alongside the result
-agenthood run scribe "write a commit message for the current diff"
+npx agenthood run scribe "write a commit message for the current diff"
 ```
 
 Output with cost visibility:
@@ -108,5 +106,5 @@ The agent stayed running. The user saw a result, not an error.
 ## Further reading
 
 - [`src/llm/LLMRouter.ts`](../../../src/llm/LLMRouter.ts): dynamic routing (v2.0.0)
-- [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): provider failover chain (v2.0.0)
+- [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): `ProviderChain` failover chain (v2.0.0)
 - [Artificial Analysis](https://artificialanalysis.ai/): live LLM pricing and performance benchmarks

@@ -51,7 +51,7 @@ competes with every other skill in the registry, and the provider's choice is a 
 Undeclared or over-broad tool sets are the inverse problem: the skill runs, but with
 `file.write` in a review-only workflow, and nobody notices until a bot edits a file it
 should never touch. The narrow-only rule means a SKILL.md edit can never escalate
-privileges; drift gets caught by `agenthood verify` and the `agenthood.lock` hash gate.
+privileges; drift gets caught by `npx agenthood verify` and the `agenthood.lock` hash gate.
 
 ---
 
@@ -114,7 +114,7 @@ npx agenthood verify            # frontmatter shape + name↔directory match
 npx agenthood run scribe "summarize meeting.txt using the-notetaker's format"  
 ```
 
-`agenthood run` executes registered members, not arbitrary skill files, so the demo
+`npx agenthood run` executes registered members, not arbitrary skill files, so the demo
 hands the new skill's *format* to a member that is registered. To see it used as a
 standalone prompt, copy `skills/the-notetaker/` into your provider's skill path
 (`.agents/skills/`, `.claude/skills/`, ...) and invoke it there. (`agenthood activate`

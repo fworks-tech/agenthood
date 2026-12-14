@@ -8,7 +8,7 @@
 
 ## Incident Summary
 
-On 2026-06-15 at 09:42 UTC, all `agenthood run` commands in CI began failing with `LanceDB connection refused` errors. The failure blocked 12 PRs over 47 minutes before automatic rollback restored the previous version.
+On 2026-06-15 at 09:42 UTC, all `npx agenthood run` commands in CI began failing with `LanceDB connection refused` errors. The failure blocked 12 PRs over 47 minutes before automatic rollback restored the previous version.
 
 ## Timeline
 
@@ -27,7 +27,7 @@ The deploy script in `scripts/deploy.sh` ran `chmod -R 750 .agenthood/` which re
 
 **Why existing checks did not catch it:**
 - The deploy script had been recently modified (PR #268) to add stricter permissions: a well-intentioned change that was not tested against CI.
-- The `agenthood check` command validates that the vector store directory exists but does not verify read permissions.
+- The `npx agenthood check` command validates that the vector store directory exists but does not verify read permissions.
 
 **Specific defect:**
 `scripts/deploy.sh:45`: `chmod -R 750` should be `chmod -R 755` to preserve group-read access.
@@ -42,11 +42,11 @@ The deploy script in `scripts/deploy.sh` ran `chmod -R 750 .agenthood/` which re
 ## Remediation
 
 - [PR #272](https://github.com/fworks-tech/agenthood/pull/272): Reverted `deploy.sh` to `chmod -R 755`
-- [PR #273](https://github.com/fworks-tech/agenthood/pull/273): Added `ReadFile` permission check to `agenthood check` command
+- [PR #273](https://github.com/fworks-tech/agenthood/pull/273): Added `ReadFile` permission check to `npx agenthood check` command
 
 ## Prevention
 
-- [The Tester] Add integration test that runs `agenthood run` after permission changes in CI
+- [The Tester] Add integration test that runs `npx agenthood run` after permission changes in CI
 - [The Auditor] Audit all `chmod` / `chown` commands in deploy scripts for group-access preservation
 - [The Sentinel] Add directory permission check to the health monitoring probe
 - [The Librarian] Document required directory permissions in `docs/operations/deployment.md`

@@ -52,7 +52,7 @@ The `RetrievalClassifier` is what makes it agentic. It inspects the query, the c
 ## Hands-on example
 
 ```bash
-agenthood run builder "how does the auth middleware connect to the rate limiter?"
+npx agenthood run builder "how does the auth middleware connect to the rate limiter?"
 ```
 
 Watch the agent decide its retrieval strategy:

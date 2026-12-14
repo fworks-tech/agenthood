@@ -60,7 +60,7 @@ npx agenthood run builder "/warden off implement the fix"
 - Activation goes through the same tool as model-driven activation, so the token
   budget, `metadata.conditions`, and `fallback` chains all apply.
 
-The same skills are visible to a client that reads skill files: `agenthood init`
+The same skills are visible to a client that reads skill files: `npx agenthood init`
 installs each member under its runtime's skill directory, where the client
 exposes it as `/skill-name`. See the [activation matrix](skills-reference.md#invoking-a-member).
 

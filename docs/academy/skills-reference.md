@@ -11,8 +11,8 @@ Three activation paths, all landing on the same skill:
 
 | Path | Example | Who decides |
 |---|---|---|
-| Agenthood runtime, named | `agenthood run reviewer "review this diff"` | you pick the member |
-| Agenthood runtime, slash | `agenthood run builder "/scribe write the message"` | you force the skill into context |
+| Agenthood runtime, named | `npx agenthood run reviewer "review this diff"` | you pick the member |
+| Agenthood runtime, slash | `npx agenthood run builder "/scribe write the message"` | you force the skill into context |
 | Model-driven | catalog in the system prompt, then `activate_skill` | the model picks from name + description |
 
 A leading `/skill-name` in a task loads that skill before the model sees it;
@@ -25,12 +25,12 @@ after reading the catalog.
 
 ### Compatibility matrix
 
-`agenthood init` writes each member into the runtime you select. How you invoke
+`npx agenthood init` writes each member into the runtime you select. How you invoke
 it there is the client's own syntax:
 
 | Runtime | Skill location | Invocation | Explicit-off |
 |---|---|---|---|
-| Agenthood CLI (`agenthood run`) | `.agents/skills/` (discovered) | `/skill-name` at the start of the task | `/skill-name off` |
+| Agenthood CLI (`npx agenthood run`) | `.agents/skills/` (discovered) | `/skill-name` at the start of the task | `/skill-name off` |
 | Claude Code | `.claude/skills/` | `/skill-name` | not supported by the client |
 | GitHub Copilot | `.github/skills/` | `/skill-name` | not supported by the client |
 | Gemini CLI | `.gemini/skills/` | `/skill-name` | not supported by the client |

@@ -51,7 +51,7 @@ Compare the two approaches on the same task: writing a commit message from a dif
 # result = await chain.ainvoke({ diff })  # what prompt? what params?
 
 # The Agenthood way: explicit, inspectable, typed
-agenthood run scribe "write a commit message for the current diff"
+npx agenthood run scribe "write a commit message for the current diff"
 ```
 
 The Society member produces a Conventional Commit message with no hidden prompt assembly. The skill file (`skills/scribe/SKILL.md`) is the prompt: readable, versioned, and editable.

@@ -48,12 +48,12 @@ Agenthood implements this in `src/path/to/File.ts`:
 ## Hands-on example
 
 <!-- Something the reader can run immediately.
-     Prefer `agenthood run` commands. Fall back to copy-paste TypeScript.
+     Prefer `npx agenthood run` commands. Fall back to copy-paste TypeScript.
      If this requires a future milestone, provide a minimal standalone example instead. -->
 
 ```bash
 # What to run
-agenthood run --example
+npx agenthood run --example
 ```
 
 Or in TypeScript:

@@ -95,7 +95,7 @@ The agent's reasoning loop sees `deploy_status` in the tool list with its descri
 # Drop a skill file into the skills directory and restart: that is the entire setup
 mkdir -p .agenthood/skills
 cp deploy-status.ts .agenthood/skills/
-agenthood run builder "is auth-api healthy in production?"
+npx agenthood run builder "is auth-api healthy in production?"
 ```
 
 The agent discovers the skill and uses it:
@@ -131,14 +131,14 @@ Four things make it real:
    Sentinel checks for them; a reader relies on them.
 3. **Location**: `skills/contrib/` is discovered automatically. In v4 there is no registry file to
    edit, no `register()` call, and no restart.
-4. **A lockfile hash**: `agenthood verify --update-lock` records it so drift is detectable.
+4. **A lockfile hash**: `npx agenthood verify --update-lock` records it so drift is detectable.
 
 ```bash
 mkdir -p skills/contrib/the-translator
 $EDITOR skills/contrib/the-translator/SKILL.md
-agenthood verify --contrib          # structure, owner, source
+npx agenthood verify --contrib          # structure, owner, source
 agenthood skills                    # listed and not blocked
-agenthood run builder "/the-translator summarize docs/spec.md for support"
+npx agenthood run builder "/the-translator summarize docs/spec.md for support"
 ```
 
 A community member is listed in the README once it is reviewed and its `SKILL.md` is valid: CI

@@ -27,7 +27,7 @@ Format the file the user points you at to project style.
 Preserve behavior. Never invent logic. Ask before reformatting more than one file.
 ```
 
-That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what the skill does **and** when to use it (`Use when ...`), and `allowed-tools` declares the minimum.
+That is the whole file. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what the skill does **and** when to use it (`Use when ...`), and `allowed-tools` declares the minimum.
 
 ---
 
@@ -51,7 +51,7 @@ cp -r skills/code-formatter .agents/skills/code-formatter
 cp -r skills/code-formatter .claude/skills/code-formatter
 ```
 
-`agenthood run` executes registered members, not arbitrary skill files, so the
+`npx agenthood run` executes registered members, not arbitrary skill files, so the
 command below hands the new skill's *format* to a member that is registered. To
 use it as a standalone prompt, invoke it in your provider's skill path instead:
 

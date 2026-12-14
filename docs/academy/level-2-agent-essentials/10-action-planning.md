@@ -32,7 +32,9 @@ Human-in-the-loop checkpoints are only useful if there is a plan to checkpoint. 
 
 ## How Agenthood implements it
 
-Two components handle planning: `ArchitectAgent` (shipped in v2.0.0) and `PlanSkill` (planned: `src/skills/reasoning/` does not exist yet):
+> **Status in Agenthood:** `ArchitectAgent` exists. `PlanSkill` is planned (`src/skills/reasoning/` does not exist yet). The paths below are example targets for a planning scenario, not files in this lesson.
+
+Two components handle planning: `ArchitectAgent` and `PlanSkill` (planned):
 
 ```typescript
 import { ArchitectAgent } from 'agenthood';

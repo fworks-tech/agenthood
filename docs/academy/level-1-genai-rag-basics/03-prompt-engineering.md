@@ -62,12 +62,15 @@ You can see how the Society structures prompts by reading any member file.
 cat skills/reviewer/SKILL.md
 ```
 
-Or programmatically (future milestone):
+Or in TypeScript (conceptual shape; see `src/prompts/PromptBuilder.ts`):
 
 ```typescript
-import { PromptBuilder } from '@agenthood/llm';
+import { PromptBuilder } from 'agenthood';
 
-const p = new PromptBuilder().setInstruction('Do not hallucinate.').build();
+const prompt = new PromptBuilder()
+  .setInstruction('Do not hallucinate.')
+  .build();
+```
 ```
 
 ---

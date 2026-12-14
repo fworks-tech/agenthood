@@ -51,7 +51,9 @@ const reasoning = await cot.reason({
 // reasoning = ['Hypothesis: null check missing', 'Verify: line 38 passes null', 'Conclusion: add guard at line 38']
 ```
 
-`ReActLoop` is what `BaseAgent.run()` uses by default. `ChainOfThought` is available as a skill; you compose it into an agent's reasoning pipeline when a task benefits from explicit upfront thinking before actions begin. ToT-style branching (`TreeOfThought`) remains a planned enhancement for a future milestone.
+`ReActLoop` is what `BaseAgent.run()` uses by default. `ChainOfThought` is available as a skill; you compose it into an agent's reasoning pipeline when a task benefits from explicit upfront thinking before actions begin.
+
+> **Status in Agenthood:** `ReActLoop` and `ChainOfThought` are available now. ToT-style branching (`TreeOfThought`) is planned.
 
 ---
 

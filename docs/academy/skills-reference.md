@@ -1,5 +1,7 @@
 # Skills Reference
 
+Use this page when you need to know which Society member to invoke, what tools it has, or how to run it in runtime/skill mode.
+
 This page documents the 20 Society members. Specialist skills that are not
 members live in [Utility Skills](utility-skills.md).
 

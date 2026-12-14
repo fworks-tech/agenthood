@@ -32,7 +32,9 @@ The second concern is auditability. Every external action (Slack post, PR commen
 
 ## How Agenthood implements it
 
-The Portals layer (`src/portals/` does not exist yet) is planned to ship typed skills for the integrations the Society uses internally. `GitHubSkill` is the canonical example:
+> **Status in Agenthood:** The Portals layer (`src/portals/`) is planned. The example below shows the intended shape.
+
+`GitHubSkill` is the canonical example:
 
 ```typescript
 import { GitHubSkill } from 'agenthood';

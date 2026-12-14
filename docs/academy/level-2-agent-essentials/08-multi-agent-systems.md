@@ -34,7 +34,9 @@ The orchestrator pattern solves both. Each agent receives only the context the o
 
 ## How Agenthood implements it
 
-The orchestrator (planned: `src/orchestrator/` does not exist yet) will live in `WorkflowEngine` and is documented in ADR-005. MemberOrchestrator Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. Agents never invoke each other directly. The orchestrator routes, agents execute, results return:
+> **Status in Agenthood:** `MemberOrchestrator` Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. A dedicated `src/orchestrator/` layer is planned (see ADR-005).
+
+Agents never invoke each other directly. The orchestrator routes, agents execute, results return:
 
 ```typescript
 import { WorkflowEngine, AgentStep, ParallelStep } from 'agenthood';

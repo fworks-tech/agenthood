@@ -60,21 +60,18 @@ Code cannot be split at an arbitrary offset, because a function has to stay whol
 
 ## Hands-on example
 
-Though the formal pipeline is under development, you can test semantic chunking concepts using standard text processing:
+> **Status in Agenthood:** There is no dedicated `chunk` CLI command yet. The exercise below is local and conceptual.
 
-```bash
-# A future command to test chunking
-# No dedicated CLI subcommand: use the API directly via the runtime
+Try this small experiment in Node (no Agenthood install needed):
+
+```js
+const text = "export class Agent { run() { return 1; } }\nexport class Tool { run() { return 2; } }";
+const naive = [text.slice(0, 25), text.slice(25)]; // breaks mid-code
+const byBlock = text.split(/\n(?=export )/);       // keeps units whole
+console.log({ naive, byBlock });
 ```
 
-Or conceptually in TypeScript:
-
-```typescript
-// Example of a naive vs semantic split
-const text = "export class Agent { ... }";
-// Bad: text.slice(0, 10) -> "export cla"
-// Good: extract syntax tree node
-```
+Expected result: `naive` cuts a class in the middle; `byBlock` keeps each class intact. That is the chunking problem.
 
 ---
 

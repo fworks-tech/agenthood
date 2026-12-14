@@ -49,23 +49,22 @@ It needs no cloud infrastructure and no external service. Semantic search runs l
 
 ## Hands-on example
 
-You interact with the local vector store transparently through the runtime:
+> **Status in Agenthood:** `LanceDBStore` exists in `src/memory/VectorStore.ts`. There is no dedicated `agenthood` CLI command for vector setup; the store initializes on first use.
 
-```bash
-# Initialize local vector storage
-# No dedicated CLI subcommand: LanceDB initializes on first use
-
-# The database lives in .agenthood/memory/
-ls -la .agenthood/memory/
-```
-
-Or conceptually in TypeScript:
+Inspect the real API shape:
 
 ```typescript
-// The local embedded nature of LanceDB means there is no server to run
+// Conceptual shape (see src/memory/VectorStore.ts for the real interface)
 const db = new LanceDBStore(1536);
 await db.connect('.agenthood/memory');
 await db.add(chunks);
+```
+
+Local check (no Agenthood install needed): confirm the storage folder concept.
+
+```bash
+# After a run that uses memory, the local store lives under .agenthood/memory/
+ls .agenthood/memory 2>/dev/null || echo "No local memory store yet"
 ```
 
 ---

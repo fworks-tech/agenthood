@@ -63,21 +63,22 @@ Every action is defined by a strict `JSONSchema` contract.
 
 ## Hands-on example
 
-When the runtime is active, you can provide tools directly to an agent:
+> **Status in Agenthood:** The runtime/skill APIs evolve; treat the snippets below as conceptual shapes and check `src/skills/discovery/` and `src/reasoning/ReActLoop.ts` for the current API.
 
 ```bash
-# Invoke an agent and provide it with filesystem skills
-npx agenthood run architect "Draft an ADR" --tools fs-write,fs-read
+# Invoke a member through the runtime
+npx agenthood run architect "Draft an ADR for a new cache layer"
 ```
 
-Or in TypeScript (future milestone):
+Conceptual TypeScript shape:
 
 ```typescript
-const registry = new SkillRegistry();
-registry.register(new FileReadSkill());
+// Conceptual shape (see SkillDiscovery + ReActLoop in src/)
+const discovery = new SkillDiscovery();
+const skills = await discovery.discover();
 
-const loop = new ReActLoop(provider, registry);
-await loop.run("Read the package.json and summarize dependencies.");
+const loop = new ReActLoop(provider /* tools/skills wiring */);
+await loop.run('Read package.json and summarize dependencies.');
 ```
 
 ---

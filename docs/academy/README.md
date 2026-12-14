@@ -89,11 +89,14 @@ For engineers who have shipped agents and want to ship them better.
 
 Every article follows the same structure:
 
-1. **What it is**: no jargon without definition
-2. **Why it matters in production**: the specific failure mode this prevents
-3. **How Agenthood implements it**: a link to the actual source, a working code snippet
-4. **Hands-on example**: something you can run right now
-5. **Further reading**: the ADR, the source file, one external reference
+1. **What you'll learn / Prerequisites**: goal and starting point
+2. **What it is**: concept first, no jargon without definition
+3. **Why it matters in production**: the failure mode this prevents
+4. **How Agenthood implements it**: reference implementation, with a source link and code snippet
+5. **Hands-on example**: runnable now, or clearly labeled as concept/status
+6. **Next step / Further reading**: where to go next and what to read
+
+Source links like `../../../src/...` point to files in the `agenthood` repository. They work when reading this Academy inside that repo; external/site renderers may need to map them to the canonical GitHub repo.
 
 Where it helps, articles end with a LinkedIn post draft you can reuse. The Society shares what it learns.
 

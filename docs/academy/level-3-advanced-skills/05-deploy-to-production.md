@@ -34,7 +34,9 @@ Teams skip the runbook and regret it. It answers what to do when the agent start
 
 ## How Agenthood implements it
 
-The HTTP API layer is planned, tracked in the [M12: Platform milestone](https://github.com/fworks-tech/agenthood/milestone/11), and will ship the production scaffold. The API is Express-based, with auth and rate limiting as composable middleware:
+> **Status in Agenthood:** The HTTP API layer is planned (tracked in [M12: Platform](https://github.com/fworks-tech/agenthood/milestone/11)). The snippet below shows the intended shape.
+
+The planned API is Express-based, with auth and rate limiting as composable middleware:
 
 > **Real-world example:** The [Agenthood Studio playground](https://agenthood.flabs.tech/studio/playground) implements these patterns today: server-side rate limiting with Upstash Redis (falling back to in-memory), Content-Security-Policy headers, SSRF-protected proxy for Ollama and self-hosted providers, structured logging with field-level redaction, turnstile CAPTCHA gating on the chat API, and model validation against a known set. See the [source](https://github.com/fworks-tech/agenthood-site) and [architecture ADR](https://github.com/fworks-tech/agenthood-site/blob/main/docs/adr/002-studio-architecture.md).
 

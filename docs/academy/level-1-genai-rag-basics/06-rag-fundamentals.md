@@ -59,15 +59,22 @@ The agent retrieves the facts before it answers.
 
 ## Hands-on example
 
-The structural retrieval layer (`KnowledgeGraphStore`) is available now, alongside the indexing and embedding pipeline (`Indexer`, `ProjectIngestion`, `ChunkStrategy`). There is no dedicated CLI subcommand: use the API directly:
+> **Status in Agenthood:** `KnowledgeGraphStore`, `Indexer`, and retriever components exist in `src/rag/`, but there is no dedicated `agenthood` CLI command for this flow yet.
 
-```bash
-# Index the current repository
-# No dedicated CLI subcommand: use the API directly (see src/rag/Indexer.ts)
+Local exercise (no Agenthood install needed): simulate the RAG shape with a tiny "retriever".
 
-# Query the codebase
-# No dedicated CLI subcommand: use the API directly (see src/rag/Retriever.ts)
+```js
+const docs = [
+  { id: 'auth', text: 'Auth middleware checks JWT tokens.' },
+  { id: 'rate', text: 'Rate limiter allows 100 req/min.' },
+];
+const query = 'How does auth work?';
+const retrieved = docs.filter(d => query.toLowerCase().includes('auth') ? d.id === 'auth' : true);
+const prompt = `Context:\n${retrieved.map(d => d.text).join('\n')}\n\nQuestion: ${query}`;
+console.log(prompt);
 ```
+
+Expected result: the prompt contains only the auth context, not every doc. Real RAG uses embeddings/vector search instead of `includes()`.
 
 ---
 

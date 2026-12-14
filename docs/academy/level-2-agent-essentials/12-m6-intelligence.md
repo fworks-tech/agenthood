@@ -1,12 +1,12 @@
 # Intelligent Retrieval and Routing
 
-How Agenthood decides what to retrieve and which member should handle a task. This article maps the concept to the M6 code that shipped.
+This article covers two production decisions: how an agent chooses a retrieval strategy, and how a system routes work to the right specialist. Agenthood is used as the reference implementation.
 
 ## What you'll learn
 
 - What "intelligent retrieval" means: choose a retrieval strategy instead of always running vector search.
-- How member routing picks the right specialist for a task.
-- Where these pieces live in the Agenthood codebase.
+- How member/agent routing picks the right specialist for a task.
+- How to map these concepts to a real codebase (Agenthood example).
 
 ## Prerequisites
 
@@ -16,9 +16,9 @@ How Agenthood decides what to retrieve and which member should handle a task. Th
 
 ## What it is
 
-A capable agent system needs two decisions before it acts: what context to fetch, and who should do the work. Intelligent retrieval answers the first. Member routing answers the second.
+A capable agent system needs two decisions before it acts: what context to fetch, and who should do the work. Intelligent retrieval answers the first. Routing answers the second.
 
-In Agenthood, both are explicit code paths. The retrieval side classifies a query and chooses `vector`, `graph`, or `skip`. The routing side scores members by keywords, changed files, and task stage.
+Intelligent retrieval classifies the question and chooses a strategy (`vector`, `graph`, or `skip`) instead of running the same search every time. Routing scores available specialists by signals such as keywords, changed files, and task stage, then picks a lead.
 
 > **Status in Agenthood:** M6 ("Intelligence") shipped these components in v2.6.0. `MemberOrchestrator` Phase 2/3 and some orchestration features remain planned.
 
@@ -35,6 +35,8 @@ Making these decisions explicit gives you logs, tests, and predictable behavior.
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Strategy-aware retrieval + member routing -> `AgenticRAG` / `RetrievalClassifier` / `MemberOrchestrator` (`src/rag/`, `src/reasoning/`).
 
 | Component | File | Status |
 |---|---|---|

@@ -34,6 +34,8 @@ The orchestrator pattern solves both. Each agent receives only the context the o
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Multi-agent coordination -> `WorkflowEngine` + `MemberOrchestrator` (Phase 1) (`src/workflows/WorkflowEngine.ts`, `src/reasoning/MemberOrchestrator.ts`).
+
 > **Status in Agenthood:** `MemberOrchestrator` Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. A dedicated `src/orchestrator/` layer is planned (see ADR-005).
 
 Agents never invoke each other directly. The orchestrator routes, agents execute, results return:

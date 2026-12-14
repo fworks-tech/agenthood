@@ -28,6 +28,8 @@ A vector database makes similarity search fast enough for real-time agent workfl
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Embedding + similarity search -> `IVectorStore` / `LanceDBStore` (`src/memory/VectorStore.ts`).
+
 Agenthood implements vector storage using LanceDB, an embedded vector database that requires no external infrastructure. This aligns with the Society's principle of lightweight, local-first tooling.
 
 This integration is managed via the `IVectorStore` interface in `src/memory/VectorStore.ts` using `@lancedb/lancedb` v0.30.0 (see ADR-010):

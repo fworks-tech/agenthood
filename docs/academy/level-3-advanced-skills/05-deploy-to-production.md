@@ -34,6 +34,8 @@ Teams skip the runbook and regret it. It answers what to do when the agent start
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Production controls -> planned API/auth/rate-limit layer (M12) + existing guardrails/evals.
+
 > **Status in Agenthood:** The HTTP API layer is planned (tracked in [M12: Platform](https://github.com/fworks-tech/agenthood/milestone/11)). The snippet below shows the intended shape.
 
 The planned API is Express-based, with auth and rate limiting as composable middleware:

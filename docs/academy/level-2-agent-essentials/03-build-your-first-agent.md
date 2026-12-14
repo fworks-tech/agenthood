@@ -28,6 +28,8 @@ A working first agent teaches you every integration point at once. You see how t
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Minimal agent implementation -> extend `BaseAgent` (`src/agents/base/BaseAgent.ts`) and run with `npx agenthood run ...`.
+
 `BaseAgent` lives in `src/agents/base/BaseAgent.ts` (shipped in v2.0.0). It defines the contract every Society member follows. Here is a complete, runnable `DeveloperAgent` that extends it:
 
 ```typescript

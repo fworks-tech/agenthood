@@ -28,6 +28,8 @@ API Wrappers prevent vendor lock-in. They also provide a central chokepoint for 
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Provider abstraction + failover -> `ILLMProvider` (`src/llm/ILLMProvider.ts`) + `ProviderChain` (`src/llm/ProviderFailover.ts`).
+
 Agenthood achieves this via the `ILLMProvider` interface in `src/llm/ILLMProvider.ts`.
 It defines a strict contract that all seven provider implementations (OpenCode Go,
 OpenCode Zen, Anthropic, Groq, OpenAI, OpenRouter, Ollama) adhere to:

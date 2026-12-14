@@ -32,6 +32,8 @@ The cost is real. Chain-of-thought roughly doubles the tokens per call, and tree
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Reasoning loop / CoT -> `ReActLoop` and reasoning skills (`src/reasoning/ReActLoop.ts`).
+
 Agenthood implements ReAct as the default loop and CoT as a composable reasoning primitive. Both land in `src/reasoning/` (shipped in v2.0.0):
 
 ```typescript
@@ -68,7 +70,7 @@ Watch the loop produce visible reasoning steps:
 
 ```
 [think] The test expects auth() to reject empty tokens. Let me read the test.
-[act]  read_file src/auth.ts
+[act]  read_file src/auth.ts  # example path
 [see]  auth() returns true for any string, including empty.
 [think] The guard is missing. I'll add a check for empty/falsy tokens.
 [act]  edit_file src/auth.ts: add `if (!token) return false;`
@@ -76,7 +78,7 @@ Watch the loop produce visible reasoning steps:
 [think] Re-run the test to confirm the fix.
 [act]  run_test test/auth.test.ts
 [see]  PASS: 42 tests, 0 failures.
-[done] Fixed: added empty-token guard in src/auth.ts:14
+[done] Fixed: added empty-token guard in src/auth.ts:14 (example)
 ```
 
 Each `[think]` line is a reasoning checkpoint. If the fix were wrong, you would know exactly which step failed.

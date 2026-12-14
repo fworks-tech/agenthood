@@ -40,6 +40,8 @@ RAG grounds the LLM in your data. In production it reduces hallucinations, lets 
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Retrieve then generate (RAG) -> `KnowledgeGraphStore` / vector retrieval components (`src/rag/`, `src/memory/VectorStore.ts`).
+
 Agenthood's RAG architecture starts with `KnowledgeGraphStore` for structural retrieval. The `Retriever` and `Indexer` components are implemented at `src/rag/` (shipped in Phase 1):
 
 ```typescript

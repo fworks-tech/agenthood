@@ -32,6 +32,8 @@ The loop closes when eval scores feed back into agent behavior. An agent that sc
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Eval cases + baseline comparison -> `EvalRunner` / `BaselineComparator` / `EpisodeLearner` (`src/evals/`).
+
 The `EvalRunner` lives in `src/evals/EvalRunner.ts`. It runs an agent against every task in a suite, scores the four metrics through an `EvalJudge`, and returns a structured report. Three of the metrics (faithfulness, relevance, context_recall) are scored by an LLM-as-judge prompt; answer_correctness is scored with embedding cosine similarity so it costs no extra LLM calls. The `EpisodeLearner` (`src/evals/EpisodeLearner.ts`) is also shipped; it writes high-scoring eval results into `LongTermMemory` and reinforces `ResidualMemory` signals:
 
 ```typescript

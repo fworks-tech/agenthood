@@ -30,6 +30,8 @@ Mismatched parameters lead to unstable agents. If you need JSON output, high ent
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Model parameters (temperature/tokens/stop) -> `LLMRequest`/LLM types (`src/llm/types.ts`).
+
 Agenthood defines strict parameter boundaries within the `LLMRequest` type. Each call to an `ILLMProvider` declares its parameters.
 
 This keeps agents from running amok by accident. It is implemented in `src/llm/types.ts` (shipped in v2.0.0):

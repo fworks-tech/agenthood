@@ -32,6 +32,8 @@ Goal chains solve the other production problem: long tasks that do not fit in on
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Scheduled/goal-driven autonomy -> `GoalChain` (`src/workflows/GoalChain.ts`); Rituals planned.
+
 > **Status in Agenthood:** `GoalChain` is shipped (`src/workflows/GoalChain.ts`). The Rituals layer (scheduled automation manifests) is planned.
 
 Two components handle autonomy: `GoalChain` and the Rituals layer (planned):

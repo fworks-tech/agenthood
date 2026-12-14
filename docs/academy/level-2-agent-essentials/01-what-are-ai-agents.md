@@ -32,6 +32,8 @@ That is why the loop has to be observable. Each reasoning step and each action i
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Agent loop (observe-reason-act) -> `BaseAgent` + `ReActLoop` (`src/agents/base/BaseAgent.ts`, `src/reasoning/ReActLoop.ts`).
+
 Agenthood's agent architecture is built on two primitives: `BaseAgent` and `ReActLoop`. Every Society member (The Scribe, The Architect, The Reviewer) extends `BaseAgent` and runs its reasoning through `ReActLoop`. These components land in `src/agents/base/BaseAgent.ts` and `src/reasoning/ReActLoop.ts` (shipped in v2.0.0):
 
 ```typescript

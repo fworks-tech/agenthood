@@ -37,6 +37,8 @@ You cannot rely on an LLM to self-correct without explicit instruction. Design f
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** LLM request/response -> `ILLMProvider.complete()` / `LLMResponse` (`src/llm/ILLMProvider.ts`, `src/llm/types.ts`).
+
 Agenthood abstracts the complexities of LLMs behind the `ILLMProvider` interface, allowing you to swap between the 7 shipped providers (OpenCode Go, OpenCode Zen, Anthropic, Groq, OpenAI, OpenRouter, and Ollama) without rewriting your agent logic.
 
 The `ILLMProvider` interface is implemented at `src/llm/ILLMProvider.ts` (shipped in v2.0.0):

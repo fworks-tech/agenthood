@@ -32,6 +32,8 @@ Human-in-the-loop checkpoints are only useful if there is a plan to checkpoint. 
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Plan before action -> `ArchitectAgent` (shipped) + planned planning skill (`src/skills/reasoning/`).
+
 > **Status in Agenthood:** `ArchitectAgent` exists. `PlanSkill` is planned (`src/skills/reasoning/` does not exist yet). The paths below are example targets for a planning scenario, not files in this lesson.
 
 Two components handle planning: `ArchitectAgent` and `PlanSkill` (planned):

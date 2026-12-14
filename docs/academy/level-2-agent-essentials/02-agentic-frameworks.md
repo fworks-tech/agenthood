@@ -32,6 +32,8 @@ A TypeScript-native runtime avoids both. The type system catches contract violat
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Framework trade-offs -> Agenthood design choices (ADRs) and local runtime (`src/agents/`, `src/llm/`, `src/memory/`).
+
 Agenthood's v2 runtime is built entirely in TypeScript, in `src/agents/`, `src/llm/` and `src/memory/` inside the existing Node.js package, with no Python sidecar and no external graph library. ADR-008 records the decision and the alternatives that were rejected:
 
 ```typescript

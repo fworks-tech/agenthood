@@ -12,9 +12,9 @@
 
 ## What it is
 
-Generative AI refers to algorithms (such as LLMs, image generators, and audio synthesis models) that can create new content based on training data. In the context of the Agenthood, it specifically means Large Language Models (LLMs) that process text to perform reasoning, code generation, and task execution.
+Generative AI refers to models that create new content from patterns learned in training data (text, code, images, audio). In software work, the most common form is a Large Language Model (LLM): a model that takes text in and predicts useful text out.
 
-Unlike deterministic software, Generative AI is probabilistic. You do not write a sequence of `if/else` statements to get a result; you provide a prompt, and the model predicts the most likely next tokens. That calls for a different mental model when you develop with it.
+Unlike deterministic software, generative output is probabilistic. You do not write an `if/else` path for every case; you provide input (a prompt) and the model predicts likely next tokens. That means the same request can vary, and your system needs checks around the model.
 
 ---
 
@@ -28,7 +28,9 @@ Generative AI cannot be deployed naked. It must be wrapped in guardrails, verifi
 
 ## How Agenthood implements it
 
-Agenthood is a framework of conventions, and it treats the model as one part of a larger, deterministic machine rather than as the whole system. Generative AI sits behind the `ILLMProvider` abstraction.
+> **Agenthood mapping (concept -> reference):** generative model call -> `ILLMProvider` contract (`src/llm/ILLMProvider.ts`) -> used by `npx agenthood run <member> ...`.
+
+Agenthood treats the model as one part of a larger, deterministic machine. Generative AI sits behind the `ILLMProvider` abstraction.
 
 The `ILLMProvider` interface is implemented at `src/llm/ILLMProvider.ts` (shipped in v2.0.0):
 

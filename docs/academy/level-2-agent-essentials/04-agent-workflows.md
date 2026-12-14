@@ -32,6 +32,8 @@ Human-in-the-loop checkpoints are the other non-negotiable. An autonomous workfl
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Deterministic workflow steps -> `WorkflowEngine` (`src/workflows/WorkflowEngine.ts`).
+
 The `WorkflowEngine` (shipped, `src/workflows/WorkflowEngine.ts`) executes a graph of typed steps, each with a defined input and output contract. Workflows are declared as data (a `WorkflowDefinition` of `WorkflowStep`s (types: `agent`, `human-in-loop`, `parallel`, `goal`, `tool`)) then executed by the engine:
 
 ```typescript

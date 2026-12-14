@@ -32,6 +32,8 @@ The discovery model scales with the team. A new engineer does not learn a regist
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Reusable skill package -> `SKILL.md` + `ISkillManifest` / `SkillDiscovery` (`src/skills/discovery/`).
+
 The `ISkillManifest` interface and `SkillDiscovery` live in `src/skills/discovery/` (shipped in v2.0.0). Here is a complete skill implementation: a custom tool that checks an internal deploy dashboard:
 
 ```typescript

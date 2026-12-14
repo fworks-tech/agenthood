@@ -38,6 +38,8 @@ Agents have to act, and letting an LLM run arbitrary code is a serious security 
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Tool/function calling contract -> `ISkillManifest` / `SkillDiscovery` / `ReActLoop` (`src/skills/discovery/`, `src/reasoning/ReActLoop.ts`).
+
 Agenthood implements this via the `ISkillManifest` interface, managed by the `SkillDiscovery`, and executed within a `ReActLoop`.
 
 This allows members of the Society to use tools directly. The interface is in `src/skills/discovery/ISkillManifest.ts` (shipped in v2.0.0):

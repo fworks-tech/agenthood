@@ -12,18 +12,11 @@
 
 ## What it is
 
-A skill in Agenthood is one Markdown file: YAML frontmatter on top (the machine-readable
-contract) and a prompt body below (the human-readable protocol). Providers read the file
-as-is; the runtime additionally parses the frontmatter to decide what the skill is called,
-when it should activate, and which tools it is allowed to use.
+A skill is a portable instruction package: a small file (or folder) that tells an AI client what a capability is called, when to use it, and how to behave. The general idea is the same across tools: metadata for routing + instructions for execution.
 
-The frontmatter is where a skill fails first. `name` must match the directory
-and follow the lowercase-hyphen rule, and `description` must say what the skill
-does **and when to use it**. Since [PR #904](https://github.com/fworks-tech/agenthood/pull/904),
-the runtime also enforces `allowed-tools`: a declaration can narrow the tool
-surface below the skill's permission profile, never widen it. A skill that
-declares nothing keeps the profile default, which is permissive but no longer
-invisible.
+In Agenthood, a skill is one Markdown file (`SKILL.md`): YAML frontmatter on top (the machine-readable contract) and a prompt body below (the human-readable protocol). Providers read the file as-is; the runtime also parses the frontmatter to decide what the skill is called, when it should activate, and which tools it is allowed to use.
+
+The frontmatter is where a skill fails first. `name` must match the directory and follow the lowercase-hyphen rule, and `description` must say what the skill does **and when to use it**. The runtime also enforces `allowed-tools`: a declaration can narrow the tool surface, never widen it. A skill that declares nothing keeps the profile default.
 
 ## The frontmatter fields
 
@@ -66,6 +59,8 @@ privileges; drift gets caught by `npx agenthood verify` and the `agenthood.lock`
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Skill contract -> `SKILL.md` frontmatter + `SkillParser` / `MemberRegistry` (`src/skills/discovery/SkillParser.ts`, `src/members/MemberRegistry.ts`).
 
 Parsing and validation live in
 [`src/skills/discovery/SkillParser.ts`](../../../src/skills/discovery/SkillParser.ts);

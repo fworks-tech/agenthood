@@ -34,6 +34,8 @@ Agentic RAG handles both. It skips retrieval when the answer is in context, rout
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Adaptive retrieval decision -> `RetrievalClassifier` + `AgenticRAG` (`src/tools/rag/RetrievalClassifier.ts`, `src/rag/AgenticRAG.ts`).
+
 The foundation is `KnowledgeGraphStore` in `src/rag/`. The `AgenticRAG` class and `RetrievalClassifier` are implemented at `src/rag/AgenticRAG.ts` and `src/tools/rag/RetrievalClassifier.ts` (shipped in v2.6.0).
 
 ```typescript
@@ -73,7 +75,7 @@ Watch the agent decide its retrieval strategy:
 [act]  graph.query('auth-middleware', 'rate-limiter')
 [see]  auth-middleware calls rate-limiter.check() on line 47
 [think] I have the answer: no need for additional retrieval.
-[done] auth-middleware → rate-limiter.check() at src/middleware/auth.ts:47
+[done] auth-middleware → rate-limiter.check() at src/middleware/auth.ts:47 (example)
        provenance: graph-store, 1 hop, confidence 0.96
 ```
 

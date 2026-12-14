@@ -36,6 +36,8 @@ Production prompt engineering prevents context degradation. It ensures the model
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Prompt template/building -> `PromptBuilder` (`src/prompts/PromptBuilder.ts`) and member `SKILL.md` prompts.
+
 Agenthood implements prompt engineering through the `PromptBuilder` utility and the strict Markdown templates defining its members (`skills/*/SKILL.md`).
 
 The `PromptBuilder` is implemented at `src/prompts/PromptBuilder.ts` (shipped in v2.0.0):

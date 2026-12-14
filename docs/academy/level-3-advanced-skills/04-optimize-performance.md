@@ -32,6 +32,8 @@ Cost visibility is the silent one. A change to a prompt that adds 500 tokens per
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Routing/failover/cost -> `LLMRouter` / `ProviderChain` / eval cost tools (`src/llm/`, `src/evals/`).
+
 The three axes are covered by `LLMRouter` (`src/llm/`), `ProviderChain` (`src/llm/ProviderFailover.ts`, failover + circuit breaker) and cost/trace tooling in `src/evals/`. `EpisodeLearner` (index-backed), `EvalRunner` and the anomaly detector (wired into trace flush) shipped in the same release:
 
 ```typescript

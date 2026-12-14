@@ -37,6 +37,8 @@ Bad chunking is a common cause of RAG failure. A `FixedSizeChunkStrategy` that r
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Document chunking -> `ChunkStrategy` / `FixedSizeChunkStrategy` / `MarkdownHierarchicalChunkStrategy` (`src/rag/ChunkStrategy.ts`).
+
 Agenthood plans to implement chunking via the `ChunkStrategy` interface, using a `FixedSizeChunkStrategy` for code and markdown parsing.
 
 This is implemented in `src/rag/ChunkStrategy.ts` (shipped in Phase 1):

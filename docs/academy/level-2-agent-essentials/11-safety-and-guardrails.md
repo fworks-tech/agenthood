@@ -34,6 +34,8 @@ An agent reads an env file, answers correctly, and includes the secret in the an
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Guardrails/risk checks -> `RiskManager` / `SafetyGuard` (`src/core/RiskManager.ts`, `src/core/SafetyGuard.ts`).
+
 Three components, all in `src/core/` (shipped in v2.0.0):
 
 ```typescript

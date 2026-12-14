@@ -14,9 +14,9 @@
 
 Real-world integration is the layer that lets an agent act outside its own process: post a Slack message, comment on a GitHub PR, update a Linear ticket, file a Sentry alert. Without it, the agent is a function that returns strings. With it, the loop closes from reasoning to delivery.
 
-Agenthood calls its integration layer Portals. It is a set of typed skills, one per external system, each exposing a deliberate subset of the target API. `GitHubSkill` does not wrap the entire GitHub REST API; it exposes the actions an agent should take, such as creating a comment, opening a PR or merging a branch. Each action has typed input, typed output and a logged execution trace.
+A safe pattern is a typed adapter per external system (one adapter per API), each exposing a deliberate subset of actions. For example, a GitHub adapter might expose "create comment", "open PR", or "merge branch", but not the whole REST API. Each action has typed input, typed output, and a logged execution trace.
 
-An agent with raw API access can reach the most destructive endpoint and call it. With a Portal skill it can only do what the skill exposes, and the skill exposes what you decided an agent should do. That makes Portals a security boundary as much as an integration boundary.
+An agent with raw API access can reach the most destructive endpoint and call it. With a typed adapter it can only do what the adapter exposes, and the adapter exposes what you decided an agent should do. That makes the integration layer a security boundary as much as a delivery boundary.
 
 ---
 
@@ -31,6 +31,8 @@ The second concern is auditability. Every external action (Slack post, PR commen
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** External API integration as tool -> planned Portals + `ITool`/tool registry (`src/tools/ITool.ts`, `src/tools/ToolRegistry.ts`).
 
 > **Status in Agenthood:** The Portals layer (`src/portals/`) is planned. The example below shows the intended shape.
 

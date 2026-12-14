@@ -23,7 +23,7 @@ Requirements: Node.js 22+, `git`, and `gh` CLI for PR sync. No API key required 
 
 ---
 
-## Commands you will use
+## Command reference
 
 | Command | What it does |
 |---------|-------------|

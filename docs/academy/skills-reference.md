@@ -248,5 +248,3 @@ npx agenthood run scribe "sync PR #42"
 - [Utility Skills](utility-skills.md): specialist skills beyond the 20 members
 - [Built-in Tools](../architecture/built-in-tools.md): canonical tool registry with scoping
 - [Online docs](https://agenthood.flabs.tech/): hosted documentation site
-
-

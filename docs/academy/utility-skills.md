@@ -278,5 +278,3 @@ The [Skills Reference](skills-reference.md) documents the Society members: the 2
 - [Skills Reference](skills-reference.md): the 20 Society members and their invocation
 - [Built-in Tools](../architecture/built-in-tools.md): canonical tool registry with scoping
 - [Getting Started](getting-started.md): install and first workflow
-
-

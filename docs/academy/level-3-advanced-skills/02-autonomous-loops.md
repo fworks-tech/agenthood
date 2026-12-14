@@ -1,5 +1,15 @@
 # Autonomous Loops
 
+
+## What you'll learn
+
+- The difference between scheduled rituals and goal-driven loops.
+- The controls needed before letting an agent run unattended.
+
+## Prerequisites
+
+- [Agent Workflows](../level-2-agent-essentials/04-agent-workflows.md) and [Safety and Guardrails](../level-2-agent-essentials/11-safety-and-guardrails.md).
+
 ## What it is
 
 An autonomous loop runs an agent on a schedule or a trigger, without a human prompting it each time: the morning briefing at 8am, the watchman that runs when a test fails in CI, the inspection that runs when a dependency is published. These are background processes, not chat interactions.
@@ -83,6 +93,10 @@ npx agenthood ritual run the-inspection
 In CI the same manifests run on their declared cron schedules (`.github/workflows/rituals.yml`): the Morning Briefing arriving at 8am without anyone typing a query is the goal state. A parity test pins the workflow's schedules to the manifest frontmatter so the two cannot drift.
 
 ---
+
+## Next step
+
+- [Custom Toolkits](03-custom-toolkits.md): continue to the next article in this level.
 
 ## Further reading
 

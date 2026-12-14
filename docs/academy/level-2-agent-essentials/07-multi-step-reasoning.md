@@ -1,5 +1,15 @@
 # Multi-Step Reasoning
 
+
+## What you'll learn
+
+- How chain-of-thought/ReAct-style reasoning breaks a task into steps.
+- When more reasoning helps and when it only adds cost/noise.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
+
 ## What it is
 
 Multi-step reasoning breaks a complex problem into intermediate steps before committing to an answer. Rather than asking the model to "fix this bug" and accepting the first reply, you have it reason about the bug, form a hypothesis, test it, and only then propose a fix.
@@ -70,6 +80,10 @@ Watch the loop produce visible reasoning steps:
 Each `[think]` line is a reasoning checkpoint. If the fix were wrong, you would know exactly which step failed.
 
 ---
+
+## Next step
+
+- [Multi-Agent Systems](08-multi-agent-systems.md): continue to the next article in this level.
 
 ## Further reading
 

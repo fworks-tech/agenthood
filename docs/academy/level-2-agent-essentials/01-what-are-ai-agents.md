@@ -1,5 +1,15 @@
 # What Are AI Agents
 
+
+## What you'll learn
+
+- What makes an agent different from a single prompt/response call.
+- The observe-reason-act loop and where it can fail.
+
+## Prerequisites
+
+- [Level 1](../level-1-genai-rag-basics/README.md), especially Tool Integration.
+
 ## What it is
 
 An AI agent is a system that perceives input, reasons about it, takes action and observes the result, then repeats until the problem is solved. The keyword is *repeats*: a single LLM call is one shot, an agent is a loop.
@@ -77,6 +87,10 @@ const result = await agent.run('Summarize src/cli.ts into three bullet points');
 The `run()` call enters the ReAct loop. The agent reads the file, reasons about its structure, writes the summary, and exits. Each step is logged to the console so you can watch the loop in real time.
 
 ---
+
+## Next step
+
+- [Agentic Frameworks](02-agentic-frameworks.md): continue to the next article in this level.
 
 ## Further reading
 

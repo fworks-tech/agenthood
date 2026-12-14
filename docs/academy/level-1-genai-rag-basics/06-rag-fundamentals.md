@@ -1,5 +1,15 @@
 # RAG Fundamentals
 
+
+## What you'll learn
+
+- What Retrieval-Augmented Generation (RAG) is and when to use it.
+- The basic flow: index, retrieve, augment the prompt, generate.
+
+## Prerequisites
+
+- [Chunking Strategies](05-chunking-strategies.md).
+
 ## What it is
 
 Retrieval-Augmented Generation (RAG) is a pattern that gives an LLM access to external knowledge it was not trained on. Instead of relying purely on its internal weights, the system:
@@ -60,6 +70,10 @@ The structural retrieval layer (`KnowledgeGraphStore`) is available now, alongsi
 ```
 
 ---
+
+## Next step
+
+- [Vector Databases](07-vector-databases.md): continue to the next article in this level.
 
 ## Further reading
 

@@ -1,5 +1,15 @@
 # API Wrappers
 
+
+## What you'll learn
+
+- Why a provider interface isolates your code from one LLM vendor.
+- How failover/retries work at a high level.
+
+## Prerequisites
+
+- [Basics of LLMs](02-basics-of-llms.md). Basic TypeScript reading helps.
+
 ## What it is
 
 An API Wrapper is a layer of abstraction between your application code and the external LLM provider's API (like OpenAI, Anthropic, or Google Gemini). Instead of calling `fetch('https://api.openai.com/v1/chat/completions')` directly throughout your codebase, you call a standardized internal method.
@@ -71,6 +81,10 @@ const response = await chain.complete({ messages: [...] })
 ```
 
 ---
+
+## Next step
+
+- [Tool Integration](09-tool-integration.md): continue to the next article in this level.
 
 ## Further reading
 

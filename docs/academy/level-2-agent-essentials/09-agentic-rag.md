@@ -1,5 +1,15 @@
 # Agentic RAG
 
+
+## What you'll learn
+
+- How agentic RAG differs from "retrieve once, then answer".
+- How a classifier/agent decides when retrieval is needed.
+
+## Prerequisites
+
+- [RAG Fundamentals](../level-1-genai-rag-basics/06-rag-fundamentals.md) and [What Are AI Agents](01-what-are-ai-agents.md).
+
 ## What it is
 
 Retrieval-Augmented Generation (RAG) comes in two flavors, and they behave differently enough that mixing them up costs real money.
@@ -70,6 +80,10 @@ Watch the agent decide its retrieval strategy:
 Contrast with passive RAG, which would have embedded the query, hit the vector store, returned 5 loosely-related chunks about "middleware," and produced a vaguer answer at higher cost.
 
 ---
+
+## Next step
+
+- [Action Planning](10-action-planning.md): continue to the next article in this level.
 
 ## Further reading
 

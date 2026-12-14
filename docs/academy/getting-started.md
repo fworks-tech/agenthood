@@ -111,7 +111,7 @@ These run on GitHub Actions. Every check must pass before merge.
 
 ## PR body sync
 
-The Reviewer keeps PR descriptions accurate as new commits land (replaced The Manuscript in v2.0.0). A `<!-- pr-sync: sha=... -->` marker splits the body into two zones: your narrative above, auto-generated content below.
+`npx agenthood pr-sync` keeps PR descriptions accurate as new commits land (replaced The Manuscript in v2.0.0). A `<!-- pr-sync: sha=... -->` marker splits the body into two zones: your narrative above, auto-generated content below.
 
 ```bash
 # Fast path: no API key required, runs in CI
@@ -120,11 +120,11 @@ npx agenthood pr-sync --pr 42
 # Preview changes without publishing
 npx agenthood pr-sync --pr 42 --dry-run
 
-# Context-aware: The Scribe loads your conventions and ADRs first
+# Context-aware: load conventions/ADRs through a member
 npx agenthood run scribe "sync PR #42"
 ```
 
-On each run, The Scribe detects new commits since the last sync, updates the `## What Changed` section, and posts a reviewer comment. Your `## Why` and `## How to Test` sections are never touched.
+On each run, the sync detects new commits since the last marker, updates the `## What Changed` section, and can post a review comment. Your `## Why` and `## How to Test` sections are never touched.
 
 For the full breakdown, see the [Skills Reference](skills-reference.md).
 

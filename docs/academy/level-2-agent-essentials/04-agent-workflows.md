@@ -1,5 +1,15 @@
 # Agent Workflows
 
+
+## What you'll learn
+
+- The difference between a free agent loop and a deterministic workflow.
+- When to use steps/gates instead of letting the model decide everything.
+
+## Prerequisites
+
+- [Build Your First Agent](03-build-your-first-agent.md).
+
 ## What it is
 
 An agent workflow is a structured sequence of agent invocations (sequential, parallel, or both) that produces a complete artifact. One agent writes the spec. Another writes the tests. A third implements the code. A fourth reviews it. The workflow chains them so the output of one step becomes the input of the next.
@@ -69,6 +79,10 @@ The Steward routes the task through the appropriate members: Architect plans, Te
 ```
 
 ---
+
+## Next step
+
+- [Agent Memory](05-agent-memory.md): continue to the next article in this level.
 
 ## Further reading
 

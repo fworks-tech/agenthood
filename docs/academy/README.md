@@ -61,7 +61,7 @@ Where most developers stop learning: the concepts behind agents that actually wo
 9. [Agentic RAG](level-2-agent-essentials/09-agentic-rag.md)
 10. [Action Planning](level-2-agent-essentials/10-action-planning.md)
 11. [Safety and Guardrails](level-2-agent-essentials/11-safety-and-guardrails.md)
-12. [M6: Intelligence](level-2-agent-essentials/12-m6-intelligence.md)
+12. [Intelligent Retrieval and Routing](level-2-agent-essentials/12-m6-intelligence.md)
 
 ---
 

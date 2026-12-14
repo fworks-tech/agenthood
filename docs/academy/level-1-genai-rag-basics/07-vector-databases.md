@@ -1,5 +1,15 @@
 # Vector Databases
 
+
+## What you'll learn
+
+- What embeddings and vector search are in plain terms.
+- When a vector database is needed and what it stores.
+
+## Prerequisites
+
+- [RAG Fundamentals](06-rag-fundamentals.md).
+
 ## What it is
 
 A Vector Database is a specialized storage system designed to hold high-dimensional mathematical representations of data (vectors or embeddings). When text is converted into an embedding, words with similar semantic meanings are placed closer together in mathematical space.
@@ -59,6 +69,10 @@ await db.add(chunks);
 ```
 
 ---
+
+## Next step
+
+- [API Wrappers](08-api-wrappers.md): continue to the next article in this level.
 
 ## Further reading
 

@@ -1,5 +1,15 @@
 # Generative AI Introduction
 
+
+## What you'll learn
+
+- What generative AI is and how it differs from search or rule-based software.
+- Where LLMs fit in a real product and where they fail.
+
+## Prerequisites
+
+- None. This is the starting point.
+
 ## What it is
 
 Generative AI refers to algorithms (such as LLMs, image generators, and audio synthesis models) that can create new content based on training data. In the context of the Agenthood, it specifically means Large Language Models (LLMs) that process text to perform reasoning, code generation, and task execution.
@@ -48,6 +58,10 @@ npx agenthood run scribe "Write a commit message for the staged changes"
 The agent follows the Conventional Commits standard, which is a good example of Generative AI constrained to produce reliable output.
 
 ---
+
+## Next step
+
+- [Basics of LLMs](02-basics-of-llms.md): continue to the next article in this level.
 
 ## Further reading
 

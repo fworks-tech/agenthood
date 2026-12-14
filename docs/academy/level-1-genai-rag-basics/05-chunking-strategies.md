@@ -1,5 +1,15 @@
 # Chunking Strategies
 
+
+## What you'll learn
+
+- Why large documents must be split before retrieval.
+- How chunk size/overlap and structure-aware chunking affect answer quality.
+
+## Prerequisites
+
+- [LLM Parameters](04-llm-parameters.md) (context limits).
+
 ## What it is
 
 Chunking is the process of breaking a large document into smaller, manageable pieces before embedding and storing them in a vector database. Because LLMs have context window limits and embedding models have maximum token constraints, you cannot process a 1,000-page manual all at once.
@@ -67,6 +77,10 @@ const text = "export class Agent { ... }";
 ```
 
 ---
+
+## Next step
+
+- [RAG Fundamentals](06-rag-fundamentals.md): continue to the next article in this level.
 
 ## Further reading
 

@@ -1,5 +1,15 @@
 # Custom Toolkits
 
+
+## What you'll learn
+
+- How to package a reusable capability as a skill/toolkit.
+- How Agenthood discovers skills and enforces a contract.
+
+## Prerequisites
+
+- [Tool Integration](../level-1-genai-rag-basics/09-tool-integration.md).
+
 ## What it is
 
 A custom skill is a tool you write that implements the Society's `ISkill` contract, so the agent can use it like a built-in one. The Society covers general software engineering: commits, reviews, tests, security. Your domain has knowledge it has not encoded, such as the query behind your status dashboard, the script that validates your data pipeline, or the API that files a ticket in your issue tracker. A custom skill turns that knowledge into a first-class tool.
@@ -151,6 +161,10 @@ checks both. The full walkthrough, including a complete worked example, is
 default) or a code skill as above. Prefer instructions; reach for code only when the work needs it.
 
 ---
+
+## Next step
+
+- [Optimize Performance](04-optimize-performance.md): continue to the next article in this level.
 
 ## Further reading
 

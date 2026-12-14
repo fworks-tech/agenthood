@@ -1,5 +1,15 @@
 # Tool Integration
 
+
+## What you'll learn
+
+- How an LLM can call tools/functions instead of only generating text.
+- What a tool contract (name, input, output) needs to be safe and useful.
+
+## Prerequisites
+
+- [Prompt Engineering](03-prompt-engineering.md) and [API Wrappers](08-api-wrappers.md).
+
 ## What it is
 
 Tool Integration (also known as Function Calling) is the mechanism that allows an LLM to interact with the outside world. Instead of just returning text, the model can return a structured request to execute a specific function, such as reading a file, querying a database, or triggering a CI pipeline.
@@ -71,6 +81,10 @@ await loop.run("Read the package.json and summarize dependencies.");
 ```
 
 ---
+
+## Next step
+
+- [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md): continue to the next level.
 
 ## Further reading
 

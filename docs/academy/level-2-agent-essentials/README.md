@@ -2,6 +2,17 @@
 
 Twelve articles on the concepts where most people give up on agents: memory, planning, evaluation, coordination, and safety.
 
+## What you'll learn
+
+- How an agent loop works (reason, act, observe) and when to use workflows.
+- How to give agents memory, evaluation, planning, and safety guardrails.
+- How Agenthood implements these patterns, with notes where a component is still planned.
+
+## Prerequisites
+
+- [Level 1: GenAI & RAG Basics](../level-1-genai-rag-basics/README.md).
+- Comfort reading small TypeScript examples.
+
 ---
 
 ## Articles
@@ -19,7 +30,7 @@ Twelve articles on the concepts where most people give up on agents: memory, pla
 | 9 | [Agentic RAG](09-agentic-rag.md) | `AgenticRAG`, `RetrievalClassifier` |
 | 10 | [Action Planning](10-action-planning.md) | `PlanSkill` (planned), `ArchitectAgent` |
 | 11 | [Safety and Guardrails](11-safety-and-guardrails.md) | `RiskManager`, `ThinkingBudget`, `SafetyGuard` |
-| 12 | [M6: Intelligence](12-m6-intelligence.md) | `MarkdownHierarchicalChunkStrategy`, `AgenticRAG`, `MemberOrchestrator`, Governance docs |
+| 12 | [Intelligent Retrieval and Routing](12-m6-intelligence.md) | `MarkdownHierarchicalChunkStrategy`, `AgenticRAG`, `MemberOrchestrator` (M6) |
 
 ---
 

@@ -1,5 +1,15 @@
 # Authoring a Skill
 
+
+## What you'll learn
+
+- How to write a valid `SKILL.md` (frontmatter + instructions).
+- How to verify a skill and keep its permissions narrow.
+
+## Prerequisites
+
+- [Quickstart](../quickstart.md).
+
 ## What it is
 
 A skill in Agenthood is one Markdown file: YAML frontmatter on top (the machine-readable
@@ -144,6 +154,10 @@ trust boundary.* The SKILL.md contract is small: a trigger-phrase description, a
 A skill that cannot be parsed is a skill that never runs.
 
 ---
+
+## Next step
+
+- [Academy Home](../README.md): continue to the next level.
 
 ## Further reading
 

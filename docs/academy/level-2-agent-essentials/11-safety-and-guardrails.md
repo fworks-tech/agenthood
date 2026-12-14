@@ -1,5 +1,15 @@
 # Safety and Guardrails
 
+
+## What you'll learn
+
+- Common agent safety failures (bad actions, loops, leaks, prompt injection).
+- Practical guardrails: limits, approvals, validation, and risk checks.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md) and [Tool Integration](../level-1-genai-rag-basics/09-tool-integration.md).
+
 ## What it is
 
 Agent safety is the set of controls that stop an autonomous agent from taking an action it should not take, producing an output it should not produce, or consuming resources it should not consume. Without those controls, autonomy is a liability.
@@ -83,6 +93,10 @@ Watch the safety layers fire:
 The `rm -rf` was blocked before it ran, the agent picked a safe alternative, and the output was scanned before delivery. The user saw only the verified result.
 
 ---
+
+## Next step
+
+- [Intelligent Retrieval and Routing](12-m6-intelligence.md): continue to the next article in this level.
 
 ## Further reading
 

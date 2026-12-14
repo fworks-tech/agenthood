@@ -1,5 +1,15 @@
 # Agent Evaluation
 
+
+## What you'll learn
+
+- How to measure agent quality with repeatable cases instead of vibes.
+- What to track: pass rate, regressions, cost, and baseline comparisons.
+
+## Prerequisites
+
+- [Build Your First Agent](03-build-your-first-agent.md).
+
 ## What it is
 
 Agent evaluation is the discipline of measuring how well an agent performs, not once, but continuously, across every task it runs. It is the feedback loop that turns "it seems to work" into "it scored 0.87 on faithfulness and 0.92 on answer correctness, up from 0.71 and 0.78 last week."
@@ -71,6 +81,10 @@ Eval Report: reviewer (review-pr)
 The regression flag is the point. A green test suite tells you nothing about answer quality. The eval command tells you exactly which metric dropped and on which case, and a later run exits non-zero when quality regresses against the stored baseline.
 
 ---
+
+## Next step
+
+- [Multi-Step Reasoning](07-multi-step-reasoning.md): continue to the next article in this level.
 
 ## Further reading
 

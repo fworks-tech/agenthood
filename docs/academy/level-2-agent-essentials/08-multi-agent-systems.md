@@ -1,5 +1,15 @@
 # Multi-Agent Systems
 
+
+## What you'll learn
+
+- When to split work across multiple agents/members.
+- The coordination risks: handoff loss, conflicts, and unclear ownership.
+
+## Prerequisites
+
+- [Agent Workflows](04-agent-workflows.md).
+
 ## What it is
 
 A multi-agent system is a setup where more than one agent works on the same problem. Real tasks need specialists, so the question is how the agents coordinate. The two patterns below produce very different systems.
@@ -72,6 +82,10 @@ done   → 5 members, 0 failures, 1 human approval gate
 ```
 
 ---
+
+## Next step
+
+- [Agentic RAG](09-agentic-rag.md): continue to the next article in this level.
 
 ## Further reading
 

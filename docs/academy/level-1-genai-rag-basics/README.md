@@ -1,6 +1,17 @@
 # Level 1: GenAI & RAG Basics
 
-Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them.
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. No Agenthood setup required.
+
+## What you'll learn
+
+- What LLMs do, what they fail at, and how to control their output.
+- How prompts, parameters, chunking, retrieval (RAG), and vector search fit together.
+- How to read an Agenthood implementation as a concrete example of each concept.
+
+## Prerequisites
+
+- Basic programming knowledge (TypeScript examples appear, but the concepts are language-agnostic).
+- No prior AI agent experience.
 
 ---
 

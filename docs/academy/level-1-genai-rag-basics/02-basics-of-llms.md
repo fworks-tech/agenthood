@@ -1,5 +1,15 @@
 # Basics of LLMs
 
+
+## What you'll learn
+
+- What an LLM does at inference time (tokens, context, prediction).
+- Why the same prompt can produce different outputs and why hallucinations happen.
+
+## Prerequisites
+
+- [Generative AI Introduction](01-generative-ai-introduction.md).
+
 ## What it is
 
 A Large Language Model (LLM) is a neural network trained on vast amounts of text data to predict the next word (or "token") in a sequence. When you give it a prompt, it calculates the highest-probability continuation based on the patterns it learned during training.
@@ -63,6 +73,10 @@ const response = await provider.complete({ prompt: 'Explain the Society.' });
 ```
 
 ---
+
+## Next step
+
+- [Prompt Engineering](03-prompt-engineering.md): continue to the next article in this level.
 
 ## Further reading
 

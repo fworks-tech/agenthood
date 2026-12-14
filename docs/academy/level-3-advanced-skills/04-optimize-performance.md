@@ -1,5 +1,15 @@
 # Optimize Performance
 
+
+## What you'll learn
+
+- The three levers: model routing, failover, and cost visibility.
+- How to reduce cost/latency without hiding failures.
+
+## Prerequisites
+
+- [API Wrappers](../level-1-genai-rag-basics/08-api-wrappers.md) and [Agent Evaluation](../level-2-agent-essentials/06-agent-evaluation.md).
+
 ## What it is
 
 Agent performance has three axes, and optimizing one usually costs you another. **Speed** is latency, from the first action to completion. **Cost** is tokens, measured in provider fees per run. **Reliability** is uptime: what happens when a provider rate-limits you, goes down or returns a degraded response. The three pull against each other: the fastest model is not always the cheapest, and the cheapest is not always the most reliable.
@@ -102,6 +112,10 @@ When a provider fails, the failover chain fires:
 The agent stayed running. The user saw a result, not an error.
 
 ---
+
+## Next step
+
+- [Deploy to Production](05-deploy-to-production.md): continue to the next article in this level.
 
 ## Further reading
 

@@ -2,6 +2,17 @@
 
 Six articles for engineers who have finished Level 2 and are ready to move from working agents to production-grade ones.
 
+## What you'll learn
+
+- How to connect agents to real systems, run them autonomously, and package reusable skills.
+- How to control cost/latency/reliability and ship with observability and guardrails.
+- How to author an Agenthood skill as a reusable reference implementation.
+
+## Prerequisites
+
+- [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).
+- You can run local Node.js/TypeScript commands and read small code examples.
+
 ---
 
 ## Articles

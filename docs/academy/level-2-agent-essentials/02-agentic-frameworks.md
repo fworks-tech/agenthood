@@ -1,5 +1,15 @@
 # Agentic Frameworks
 
+
+## What you'll learn
+
+- What agent frameworks provide and what they cost.
+- How to evaluate a framework against your own constraints.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
+
 ## What it is
 
 An agentic framework is the scaffolding that holds an agent together: the loop, the tool registry, the memory store, the prompt assembly, the error recovery. You can build all of this from scratch on top of a raw LLM API, or you can adopt a framework that has already made the architectural decisions for you.
@@ -57,6 +67,10 @@ npx agenthood run scribe "write a commit message for the current diff"
 The Society member produces a Conventional Commit message with no hidden prompt assembly. The skill file (`skills/scribe/SKILL.md`) is the prompt: readable, versioned, and editable.
 
 ---
+
+## Next step
+
+- [Build Your First Agent](03-build-your-first-agent.md): continue to the next article in this level.
 
 ## Further reading
 

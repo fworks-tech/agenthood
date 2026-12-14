@@ -1,5 +1,15 @@
 # Action Planning
 
+
+## What you'll learn
+
+- Why plans make multi-step agent work safer and easier to debug.
+- How to separate planning from execution.
+
+## Prerequisites
+
+- [Multi-Step Reasoning](07-multi-step-reasoning.md).
+
 ## What it is
 
 Action planning is the step where an agent produces an explicit, reviewable plan before it takes any irreversible action. Instead of jumping straight from "fix the bug" to editing files, the agent first outputs a structured plan: which files it will touch, in what order, with what changes, and what tests it will run to verify each step.
@@ -79,6 +89,10 @@ Approve plan? [y/n/edit]
 The agent does not start editing until you approve. That is what "autonomous but controlled" means.
 
 ---
+
+## Next step
+
+- [Safety and Guardrails](11-safety-and-guardrails.md): continue to the next article in this level.
 
 ## Further reading
 

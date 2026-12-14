@@ -230,13 +230,13 @@ OpenAI-family, `text` for Google); override it with `skills.catalogFormat` or
 
 ### PR body sync
 
-PR body synchronization is handled by The Reviewer (replaced The Manuscript in v2.0.0):
+PR body sync is handled by the `npx agenthood pr-sync` command (replaced The Manuscript in v2.0.0). For a context-aware run, invoke a member with the sync task.
 
 ```bash
-# Fast path (zero LLM, CI-friendly)
+# Fast path (no LLM, CI-friendly)
 npx agenthood pr-sync --pr 42
 
-# Context-aware path (loads full Society context)
+# Context-aware path (loads member context)
 npx agenthood run scribe "sync PR #42"
 ```
 

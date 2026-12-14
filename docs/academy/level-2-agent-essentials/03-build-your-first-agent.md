@@ -1,5 +1,15 @@
 # Build Your First Agent
 
+
+## What you'll learn
+
+- The minimal parts of a working agent (model, tools, loop, stop condition).
+- How to read a small Agenthood agent implementation end to end.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
+
 ## What it is
 
 You will build a `DeveloperAgent` that extends `BaseAgent`, registers skills and runs the ReAct loop on a real coding task. The result is a running agent you can inspect and modify.
@@ -88,6 +98,10 @@ console.log(response);
 Expected output: a step-by-step plan, the specific files to change, and the reasoning behind each edit. The full `BaseAgent` loop automates the iteration; this standalone call shows you what one reasoning step produces.
 
 ---
+
+## Next step
+
+- [Agent Workflows](04-agent-workflows.md): continue to the next article in this level.
 
 ## Further reading
 

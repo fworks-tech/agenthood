@@ -1,5 +1,15 @@
 # Deploy to Production
 
+
+## What you'll learn
+
+- What production agents need beyond a working demo (auth, limits, logs, rollback).
+- How to think about safe rollout and operations.
+
+## Prerequisites
+
+- [Safety and Guardrails](../level-2-agent-essentials/11-safety-and-guardrails.md) and [Agent Evaluation](../level-2-agent-essentials/06-agent-evaluation.md).
+
 ## What it is
 
 Deploying an agent to production is the step that turns a working prototype into a service real users depend on. It is the set of concerns that only exist once multiple users are involved: different permissions, rate limits, and uptime expectations.
@@ -100,6 +110,10 @@ The production runbook for an Agenthood deployment covers the failure modes that
 5. **Memory leak across users**; this should be impossible (isolation is enforced at the memory tier), but if reported, check the `userId` propagation in the API middleware and the memory tier's namespace config.
 
 ---
+
+## Next step
+
+- [Authoring a Skill](06-author-a-skill.md): continue to the next article in this level.
 
 ## Further reading
 

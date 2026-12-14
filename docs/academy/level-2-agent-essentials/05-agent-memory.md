@@ -1,5 +1,15 @@
 # Agent Memory
 
+
+## What you'll learn
+
+- The main memory types (short/long/episodic/project) and what each is for.
+- Common memory failures: stale context, overflow, and missing provenance.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
+
 ## What it is
 
 Agent memory carries information forward, both across the iterations of one task and across separate tasks. Without it, every step starts from zero. With it, the agent remembers what it tried, what worked, what the codebase looks like and what it learned last time.
@@ -88,6 +98,10 @@ const prior = await episodic.query({ topic: 'billing-service-bug', limit: 3 });
 ```
 
 ---
+
+## Next step
+
+- [Agent Evaluation](06-agent-evaluation.md): continue to the next article in this level.
 
 ## Further reading
 

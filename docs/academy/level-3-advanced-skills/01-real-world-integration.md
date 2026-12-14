@@ -1,5 +1,15 @@
 # Real-World Integration
 
+
+## What you'll learn
+
+- What makes real system integrations risky for agents.
+- How to wrap external APIs as explicit tools with safe boundaries.
+
+## Prerequisites
+
+- [Tool Integration](../level-1-genai-rag-basics/09-tool-integration.md) and [Safety and Guardrails](../level-2-agent-essentials/11-safety-and-guardrails.md).
+
 ## What it is
 
 Real-world integration is the layer that lets an agent act outside its own process: post a Slack message, comment on a GitHub PR, update a Linear ticket, file a Sentry alert. Without it, the agent is a function that returns strings. With it, the loop closes from reasoning to delivery.
@@ -77,6 +87,10 @@ The Herald orchestrates across portals: one agent, multiple integrations, one au
 Each `portal:*` line is the audit entry, written before the action. If any call fails, the log shows exactly which one and why.
 
 ---
+
+## Next step
+
+- [Autonomous Loops](02-autonomous-loops.md): continue to the next article in this level.
 
 ## Further reading
 

@@ -1,19 +1,26 @@
 # [Concept Name]
 
 <!-- Opening: one plain sentence about what this article covers and who it is for.
-     Write like an engineer explaining it to a colleague: concrete, specific,
-     contractions welcome, sentence length varied. Avoid slogans, "not X but Y",
-     three-item lists used for rhythm, and bold on every other phrase. -->
+     Keep it concrete. No slogans, no "not X but Y", no rhythm triads. -->
 
 [One plain sentence about what this covers.]
+
+## What you'll learn
+
+- [One concrete outcome]
+- [One concrete outcome]
+
+## Prerequisites
+
+- [What to read/know first, or "None (start here)"]
 
 ---
 
 ## What it is
 
-<!-- Plain-language explanation. No jargon without definition.
-     Target: a TypeScript developer who knows nothing about this concept.
-     Length: 2-4 paragraphs. No bullet lists in this section. -->
+<!-- Concept first, tool-agnostic. Define jargon on first use.
+     Target: a developer who knows little or nothing about this concept.
+     2-4 short paragraphs. -->
 
 [Explanation here.]
 
@@ -21,9 +28,7 @@
 
 ## Why it matters in production
 
-<!-- The failure mode this concept prevents. Real consequences.
-     Not hypothetical: what actually breaks when you skip this.
-     Length: 1-3 paragraphs or a short list of specific failure scenarios. -->
+<!-- Real failure mode this prevents. -->
 
 [Failure modes and consequences here.]
 
@@ -31,14 +36,17 @@
 
 ## How Agenthood implements it
 
-<!-- Link to the actual class or interface in the source.
-     Include a concise code snippet (10-20 lines max) showing the API.
-     If the component is planned for a future milestone, say so clearly with the milestone number. -->
+<!-- Agenthood is the reference implementation/example, not the concept itself.
+     Link to the actual class or interface in the source.
+     Include a concise code snippet (10-20 lines max) showing the real API.
+     If the component is planned, put that in a Status box, not in the main flow. -->
+
+> **Status in Agenthood:** Available now / Planned (milestone).
 
 Agenthood implements this in `src/path/to/File.ts`:
 
 ```typescript
-// Code snippet showing the key API
+// Code snippet showing the real API
 ```
 
 [Brief explanation of the implementation.]
@@ -47,32 +55,31 @@ Agenthood implements this in `src/path/to/File.ts`:
 
 ## Hands-on example
 
-<!-- Something the reader can run immediately.
-     Prefer `npx agenthood run` commands. Fall back to copy-paste TypeScript.
-     If this requires a future milestone, provide a minimal standalone example instead. -->
+<!-- Runnable as written, or clearly labeled Concept (no CLI).
+     Prefer a real `npx agenthood ...` command or a copy-paste TypeScript/Node snippet with expected output.
+     Do not use "No dedicated CLI subcommand" without an alternative exercise. -->
 
 ```bash
-# What to run
-npx agenthood run --example
+# Real command
+npx agenthood <command>
 ```
 
 Or in TypeScript:
 
 ```typescript
-// Minimal runnable example
+// Minimal runnable example (label as pseudocode if not runnable)
 ```
 
 [Expected output or result.]
 
 ---
 
-## Further reading
+## Next step
 
-<!-- Three links:
-     1. The relevant ADR (docs/adr/)
-     2. The source file this article covers
-     3. One high-quality external reference (paper, RFC, well-known blog post) -->
+- [Link to the next article in the track]: [one-line reason]
+
+## Further reading
 
 - `docs/adr/ADR-XXX-description.md`: the decision this component implements
 - `src/path/to/File.ts`: source implementation
-- [External reference title](https://example.com): brief note on why this source
+- [External reference title](https://example.com): why this source is useful

@@ -1,5 +1,15 @@
 # LLM Parameters
 
+
+## What you'll learn
+
+- What temperature, top-p, max tokens, and stop sequences control.
+- How to pick safe defaults for deterministic vs creative tasks.
+
+## Prerequisites
+
+- [Basics of LLMs](02-basics-of-llms.md).
+
 ## What it is
 
 LLM parameters are the configuration knobs you pass to the API to alter how the model selects the next token. The most critical parameters are:
@@ -55,6 +65,10 @@ const strictRequest: LLMRequest = {
 ```
 
 ---
+
+## Next step
+
+- [Chunking Strategies](05-chunking-strategies.md): continue to the next article in this level.
 
 ## Further reading
 

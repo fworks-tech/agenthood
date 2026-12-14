@@ -1,5 +1,15 @@
 # Prompt Engineering
 
+
+## What you'll learn
+
+- How to write prompts with clear role, task, context, and output format.
+- How to reduce ambiguous answers and make outputs easier to verify.
+
+## Prerequisites
+
+- [Basics of LLMs](02-basics-of-llms.md).
+
 ## What it is
 
 Prompt engineering is the discipline of structuring text so an LLM understands exactly what you want, how to format it, and what constraints to follow. It is the UI of the generative AI world.
@@ -61,6 +71,10 @@ const p = new PromptBuilder().setInstruction('Do not hallucinate.').build();
 ```
 
 ---
+
+## Next step
+
+- [LLM Parameters](04-llm-parameters.md): continue to the next article in this level.
 
 ## Further reading
 

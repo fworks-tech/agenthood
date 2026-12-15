@@ -1,3 +1,25 @@
+# [4.6.0](https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.6.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* **npm:** declare @opencode/plugin as optional peer ([#1191](https://github.com/fworks-tech/agenthood/issues/1191)) ([3e2e53d](https://github.com/fworks-tech/agenthood/commit/3e2e53db7356197267b4642e9c28fca1db2ac5d4))
+
+
+### Features
+
+* **llm:** remove built-in provider preference ([#1205](https://github.com/fworks-tech/agenthood/issues/1205)) ([83186c5](https://github.com/fworks-tech/agenthood/commit/83186c5f7b3aa1b06535e11e8e900509b68b753d))
+
+### Dependencies
+
+* bump @anthropic-ai/sdk from 1.17.0 to 1.18.0 (#1198) (a06cd99)
+* bump the minor-patch group with 7 updates (#1197) (690ef5d)
+* sync OpenCode model catalog (#1199) (30bd7b0)
+* bump the minor-patch group across 1 directory with 11 updates (#1194) (253b302)
+* bump @anthropic-ai/sdk from 1.14.0 to 1.17.0 (#1195) (9570d99)
+* bump actions/setup-node from 7.1.0 to 7.2.0 (#1193) (57aa143)
+* sync OpenCode model catalog (#1196) (d780d59)
+
 ## [4.5.1](https://github.com/fworks-tech/agenthood/compare/v4.5.0...v4.5.1) (2026-12-04)
 
 

@@ -364,6 +364,11 @@ export class ProviderChain implements ILLMProvider {
     return this.providers[0]?.getContextWindow() ?? 8192
   }
 
+  /** The provider that serves the next request (first initialized in the chain). */
+  getProviderName(): string | undefined {
+    return this.providerNames[0]
+  }
+
   getModel(): string {
     return this.providers[0]?.getModel?.() ?? ''
   }

@@ -267,7 +267,9 @@ export class MemberRunner {
       spec.model ?? config.model,
     )
     const activateTool = registerActivateTool(sReg, this.ctx.skillManifests, llm, config, {
-      provider: memberProvider,
+      // Routing keeps the operator order (memberProvider undefined), but the
+      // gate needs the provider that will actually serve the run.
+      provider: memberProvider ?? llm.getProviderName?.(),
       model: spec.model ?? llm.getModel?.() ?? config.model,
       // Declared grants are what this member may call; the gate refuses a skill
       // whose required tool is not among them (#552, #554).

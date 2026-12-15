@@ -339,6 +339,34 @@ describe('MemberRunner explicit skill activation (#530, #585)', () => {
     expect(taskMessage).not.toContain('/scribe')
     expect((request.tools ?? []).map((tool: { name: string }) => tool.name)).toContain('activate_skill')
   })
+
+  it('gates a skill on the provider the chain will actually use', async () => {
+    const provider = { ...fakeCompletingProvider(), getProviderName: () => 'groq' }
+    vi.mocked(LLMRouter.createForMember).mockResolvedValue(provider as never)
+    const runner = makeRunner()
+    runner.ctx.skillManifests = new Map([
+      [
+        'anthropic-only',
+        {
+          name: 'anthropic-only',
+          description: 'Needs Anthropic.',
+          tier: 'community' as const,
+          location: join(process.cwd(), 'skills', 'demo', 'SKILL.md'),
+          directory: join(process.cwd(), 'skills', 'demo'),
+          body: 'ANTHROPIC BODY',
+          resources: [],
+          modelTargets: { provider: ['anthropic'] },
+        },
+      ],
+    ])
+
+    // No pin and no explicit provider: routing keeps the operator order, but
+    // the gate must still see the chain's primary provider (groq here).
+    await runner.runMemberTask('builder', '/anthropic-only do it', { providers: [{ name: 'groq' }] } as never)
+
+    const request = provider.complete.mock.calls[0][0]
+    expect(request.messages[0].content).not.toContain('ANTHROPIC BODY')
+  })
 })
 
 describe('MemberRunner trajectory persistence', () => {

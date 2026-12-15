@@ -31,6 +31,16 @@ function sortProvidersByPriority(a: ProviderEntry, b: ProviderEntry) {
   return (a.priority ?? PROVIDER_DEFAULT_PRIORITY) - (b.priority ?? PROVIDER_DEFAULT_PRIORITY)
 }
 
+/**
+ * Model override keeps the configured models as fallbacks. The overridden
+ * model must stay first so ProviderFailover restores it (not models[0])
+ * after a fallback attempt.
+ */
+function withModelOverride(entry: ProviderEntry, model: string): ProviderEntry {
+  if (!entry.models?.length) return { ...entry, model }
+  return { ...entry, model, models: [model, ...entry.models.filter((m) => m !== model)] }
+}
+
 type ProviderFactory = (config: LLMConfig) => Promise<ILLMProvider>
 
 /** Heuristic set of chain-of-thought triggers in system prompts.
@@ -232,11 +242,11 @@ export class LLMRouter {
         // an explicit member ask overrides operator order
         const prefEntry = sorted.find((e) => e.name === preferredProvider)
         const base: ProviderEntry = prefEntry ?? { name: preferredProvider }
-        const preferred: ProviderEntry = modelOverride ? { ...base, model: modelOverride } : base
+        const preferred: ProviderEntry = modelOverride ? withModelOverride(base, modelOverride) : base
         orderedEntries = [preferred, ...sorted.filter((e) => e.name !== preferredProvider)]
       } else {
         orderedEntries = sorted.map((entry, i) =>
-          i === 0 && modelOverride ? { ...entry, model: modelOverride } : entry,
+          i === 0 && modelOverride ? withModelOverride(entry, modelOverride) : entry,
         )
       }
       const { instances, names, modelMap } = await LLMRouter.buildChainFromEntries(

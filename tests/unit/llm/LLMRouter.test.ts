@@ -237,6 +237,31 @@ describe('createForMember model override (#1040)', () => {
     await expect(chain.complete(makeRequest())).resolves.toMatchObject({ model: 'entry-model' })
   })
 
+  it('keeps the overridden model first and the configured models as fallbacks', async () => {
+    const chain = (await LLMRouter.createForMember(
+      undefined,
+      { providers: [{ name: 'stub', model: 'entry-model', models: ['entry-model', 'fallback-model'] }] },
+      'member-model',
+    )) as ProviderChain
+    // ProviderFailover restores models[0] after a fallback attempt, so the
+    // override must stay first or the next step silently runs the old model.
+    expect(chain.modelMap.get('stub')).toEqual(['member-model', 'entry-model', 'fallback-model'])
+  })
+
+  it('does the same when the host pins the provider', async () => {
+    const chain = (await LLMRouter.createForMember(
+      'stub' as ProviderName,
+      { providers: [{ name: 'stub', model: 'entry-model', models: ['entry-model', 'fallback-model'] }] },
+      'member-model',
+    )) as ProviderChain
+    expect(chain.modelMap.get('stub')).toEqual(['member-model', 'entry-model', 'fallback-model'])
+  })
+
+  it('exposes the primary provider name for the skill gate', async () => {
+    const chain = await stubChain()
+    expect((chain as ProviderChain).getProviderName()).toBe('stub')
+  })
+
   it('caches per model so a later member does not inherit the first model', async () => {
     const first = await LLMRouter.create({ provider: 'ollama', model: 'model-a' })
     const second = await LLMRouter.create({ provider: 'ollama', model: 'model-b' })

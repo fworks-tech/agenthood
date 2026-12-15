@@ -451,7 +451,7 @@ The source is [agenthood-site](https://github.com/fworks-tech/agenthood-site).
 - [Patterns](docs/patterns/README.md): four workflow patterns mapped from deepagents onto the Society
 - [Runtime Guide](docs/runtime-guide.md): configuration, providers, and operations
 - [Architecture](docs/architecture/README.md): agent system, queues, operating modes, failover, tools, decisions, skills
-- [ADRs](docs/adr/): 50 records of the decisions behind the design
+- [ADRs](docs/adr/): 51 records of the decisions behind the design
 - [Academy](docs/academy/): a learning path from "what is a prompt" to shipping agents, across three levels
 - [Troubleshooting](docs/guides/troubleshooting.md): the failures people hit first
 

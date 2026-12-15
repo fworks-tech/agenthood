@@ -48,7 +48,7 @@ to explain the gap in the numbering.
 | 039 | [ADR-039: Member Naming and Identity](ADR-039-member-naming-and-identity.md) | 2026-11-16 | Superseded by ADR-044 | Defines the role naming rules; its prefixed directory rule is superseded. |
 | 040 | [ADR-040: SKILL.md Body Structure](ADR-040-skill-body-structure.md) | 2026-11-16 | Accepted | A member body has six ordered sections that the Sentinel checks. |
 | 041 | [ADR-041: Member Tool Permission Model](ADR-041-member-tool-permission-model.md) | 2026-11-16 | Accepted | Effective tools are the intersection of `allowed-tools` and the profile grant. |
-| 042 | [ADR-042: Provider Routing for Member Runs](ADR-042-provider-routing-for-member-runs.md) | 2026-11-16 | Accepted | Static routing is the default; the shipped policy prefers `opencode-go` for every member. |
+| 042 | [ADR-042: Provider Routing for Member Runs](ADR-042-provider-routing-for-member-runs.md) | 2026-11-16 | Amended by ADR-053 | Static routing is the default; member provider preference was later removed. |
 | 043 | [ADR-043: Dependency Audit Exception Policy](ADR-043-dependency-audit-exception-policy.md) | 2026-11-17 | Accepted | Dated, scoped allowlist entries in the audit gate, with a dev-only waiver. |
 | 044 | [ADR-044: Member Naming Uses the Shipped Unprefixed Layout](ADR-044-member-naming-shipped-layout.md) | 2026-11-17 | Accepted | The unprefixed skill directory and `name` are authoritative; `the-*` stays an alias. |
 | 045 | [ADR-045: Evaluation Tooling Scope](ADR-045-eval-tooling-scope.md) | 2026-11-17 | Accepted | Eval, history, A/B and description optimization are one pipeline; dashboards, multi-judge and auto-stop stay out. |
@@ -59,6 +59,7 @@ to explain the gap in the numbering.
 | 050 | [ADR-050: Tool-List Cache for Host-Declared MCP Servers](ADR-050-tool-list-cache.md) | 2026-11-20 | Accepted | Cached `tools/list` for stdio and http, keyed on config + protocol version. |
 | 051 | [ADR-051: Per-Server readOnly Grants for Restricted Members](ADR-051-readonly-server-grants.md) | 2026-11-20 | Accepted | Amends ADR-047: a `readOnly` server's tools reach `restricted` members. |
 | 052 | [ADR-052: Per-Server Environment with Secret-Reference Rule](ADR-052-per-server-env.md) | 2026-11-20 | Accepted | Amends ADR-047: `env` block with `${env:VAR}` and a secret-reference rule. |
+| 053 | [ADR-053: No Built-in LLM Provider Preference](ADR-053-no-built-in-provider-preference.md) | 2026-12-15 | Accepted | Members carry no provider preference; the operator config (or a sole env key) decides. |
 
 ## How the index is maintained
 

@@ -31,14 +31,17 @@ function sortProviders(a: ProviderEntry, b: ProviderEntry) {
   return (a.priority ?? 999) - (b.priority ?? 999)
 }
 
-function primaryProvider(config: LLMConfig): string {
+function primaryProvider(config: LLMConfig): string | undefined {
   if (config.provider) return config.provider
   // No explicit provider block: validate the first entry of the failover
   // chain (ascending priority), not a hardcoded groq default
   if (config.providers?.length) {
     return [...config.providers].sort(sortProviders)[0].name
   }
-  return 'groq'
+  // Nothing configured: the same neutral resolution as the run path. Zero keys
+  // returns undefined (validation defers to the run path's guidance); several
+  // keys, or one shared by several providers, throws with a choice message.
+  return detectSoleProvider()
 }
 
 export function validateApiKeys(config: LLMConfig): void {
@@ -46,6 +49,7 @@ export function validateApiKeys(config: LLMConfig): void {
     ? [...config.providers].sort(sortProviders).map((p) => p.name)
     : []
   const primary = primaryProvider(config)
+  if (!primary) return
   const providers = sorted.length ? (sorted.includes(primary) ? sorted : [primary, ...sorted]) : [primary]
   const seen = new Set<string>()
   for (const provider of providers) {

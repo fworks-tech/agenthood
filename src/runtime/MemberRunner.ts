@@ -77,6 +77,27 @@ export function applySandboxProfile(config: LLMConfig): void {
 }
 
 /**
+ * Provider precedence for a member run: explicit config provider, then an
+ * opt-in host pin, then the operator's provider list order, then the sole
+ * environment key. No provider is preferred.
+ */
+export function resolveMemberProvider(
+  config: LLMConfig,
+  pinned?: ProviderName,
+): ProviderName | undefined {
+  const provider = (config.provider
+    ?? pinned
+    ?? (config.providers?.length ? undefined : detectSoleProvider())) as ProviderName | undefined
+  if (!provider && !config.providers?.length) {
+    throw new Error(
+      'No LLM provider configured. Set one in .agenthood/config.json (see docs/runtime-guide.md), ' +
+        'export exactly one provider API key, or pass --provider.',
+    )
+  }
+  return provider
+}
+
+/**
  * Runs members and core agents, flushes traces, and scores anomalies. The
  * shared ExecutionContext is assigned by the composition root after it is
  * fully built, so member runs observe the same context as the rest of the
@@ -230,15 +251,7 @@ export class MemberRunner {
     const spec = await mcp.resolve(this.deps.members.get(memberName))
     // No built-in provider preference: config (or --provider) decides. With no
     // provider list, a sole environment key is used; otherwise fail with guidance.
-    const memberProvider = (config.provider
-      ?? spec.preferredProvider
-      ?? (config.providers?.length ? undefined : detectSoleProvider())) as ProviderName | undefined
-    if (!memberProvider && !config.providers?.length) {
-      throw new Error(
-        'No LLM provider configured. Set one in .agenthood/config.json (see docs/runtime-guide.md), ' +
-          'export exactly one provider API key, or pass --provider.',
-      )
-    }
+    const memberProvider = resolveMemberProvider(config, spec.preferredProvider)
     // A member may pin its own model (Atlaslink custom agents); it wins over
     // the shared config model but never overrides the provider preference.
     const llm = await LLMRouter.createForMember(memberProvider, config, spec.model)

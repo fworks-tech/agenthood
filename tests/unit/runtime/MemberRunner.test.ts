@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -17,7 +17,7 @@ vi.mock('node:child_process', () => ({
   execFileSync: vi.fn(),
 }))
 
-import { MemberRunner, applySandboxProfile } from '../../../src/runtime/MemberRunner.ts'
+import { MemberRunner, applySandboxProfile, resolveMemberProvider } from '../../../src/runtime/MemberRunner.ts'
 import { execFileSync } from 'node:child_process'
 import { LLMRouter } from '../../../src/llm/LLMRouter.ts'
 import type { LLMConfig } from '../../../src/llm/types.ts'
@@ -491,5 +491,45 @@ describe('MemberRunner resume restores activated skills (#618)', () => {
       log.mockRestore()
       rmSync(projectDir, { recursive: true, force: true })
     }
+  })
+})
+
+describe('resolveMemberProvider', () => {
+  const ENV_VARS = ['GROQ_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENCODE_API_KEY', 'OPENROUTER_API_KEY']
+
+  afterEach(() => vi.unstubAllEnvs())
+
+  function env(values: Record<string, string>): void {
+    for (const v of ENV_VARS) vi.stubEnv(v, values[v] ?? '')
+  }
+
+  it('config provider wins over host pin and environment', () => {
+    env({ GROQ_API_KEY: 'k' })
+    expect(resolveMemberProvider({ provider: 'anthropic' } as never, 'openai')).toBe('anthropic')
+  })
+
+  it('host pin wins over environment', () => {
+    env({ GROQ_API_KEY: 'k' })
+    expect(resolveMemberProvider({} as never, 'openai')).toBe('openai')
+  })
+
+  it('keeps the operator provider order with no pin', () => {
+    env({ GROQ_API_KEY: 'k' })
+    expect(resolveMemberProvider({ providers: [{ name: 'anthropic' }] } as never)).toBeUndefined()
+  })
+
+  it('uses the sole environment key when nothing is configured', () => {
+    env({ ANTHROPIC_API_KEY: 'k' })
+    expect(resolveMemberProvider({} as never)).toBe('anthropic')
+  })
+
+  it('throws when no provider is configured and no key is set', () => {
+    env({})
+    expect(() => resolveMemberProvider({} as never)).toThrow(/No LLM provider configured/)
+  })
+
+  it('throws when several provider keys are set', () => {
+    env({ GROQ_API_KEY: 'k', ANTHROPIC_API_KEY: 'k' })
+    expect(() => resolveMemberProvider({} as never)).toThrow(/Several provider API keys/)
   })
 })

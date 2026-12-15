@@ -137,7 +137,7 @@ from environment variables.
 
 The Society ships no provider preference. No member declares
 `MemberSpec.preferredProvider`, so `LLMRouter.createForMember` uses the operator's
-configured `provider` or `providers` order unchanged. When nothing is configured,
+configured `provider` or `providers` priority order unchanged. When nothing is configured,
 exactly one provider key in the environment selects that provider; zero or several
 keys fail with guidance.
 

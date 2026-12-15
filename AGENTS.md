@@ -114,6 +114,8 @@ npm run build
 # tier at console.groq.com), ANTHROPIC_API_KEY, OPENAI_API_KEY and others.
 # With exactly one key set, the runtime uses that provider; with several,
 # choose one in .agenthood/config.json or pass --provider.
+# One key must identify one provider: OPENCODE_API_KEY serves both
+# "opencode" and "opencode-go", so pick one explicitly in config or --provider.
 # Ollama needs no key for fully offline execution.
 
 # List available members

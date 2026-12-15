@@ -164,7 +164,7 @@ The runtime automatically loads variables from a `.env` file in your project roo
 | `OPENAI_API_KEY` | Runtime mode, OpenAI provider | - |
 | `GITHUB_TOKEN` | PR sync (auto-set in CI) | - |
 
-There is no default provider: list the ones you use in `.agenthood/config.json`, or set exactly one key and the runtime uses it. No API key is needed for skill-file mode or for `pr-sync` in CI.
+There is no default provider: list the ones you use in `.agenthood/config.json`, or set exactly one key and the runtime uses it. One key must identify one provider: `OPENCODE_API_KEY` serves both `opencode` and `opencode-go`, so choose one explicitly. No API key is needed for skill-file mode or for `pr-sync` in CI.
 
 ---
 

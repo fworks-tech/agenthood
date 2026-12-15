@@ -41,7 +41,7 @@
     "commitlintConfig": "docs/conventions/commitlint.config.ts"
   },
 
-  "_comment_provider": "Optional: pin one LLM provider for every run, e.g. { \"name\": \"anthropic\", \"model\": \"claude-sonnet-5\" }. Members do not carry a built-in provider preference; without this, the providers list below (or a sole API key in the environment) decides. `--provider` overrides per run.",
+  "_comment_provider": "Optional: pin one LLM provider for every run, e.g. { \"name\": \"anthropic\", \"model\": \"claude-sonnet-5\" }. Members do not carry a built-in provider preference; without this, the providers list below (or a sole API key in the environment) decides. One key must identify one provider: OPENCODE_API_KEY serves both opencode and opencode-go, so select one explicitly. `--provider` overrides per run.",
 
   "_comment_providers": "Optional: ordered list of LLM providers for failover. First = primary, subsequent = fallbacks. There is no built-in default: add the providers you have keys for, in the order you want them tried, e.g. { \"name\": \"groq\", \"model\": \"llama-3.3-70b-versatile\", \"priority\": 1 }. Each provider can specify fallback models for model downgrade on failure. See docs/runtime-guide.md.",
   "providers": [],

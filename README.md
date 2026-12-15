@@ -63,8 +63,9 @@ npx agenthood run architect "plan the implementation for issue #42"
 ```
 
 With exactly one provider key set, the runtime uses that provider; with
-several, choose one in `.agenthood/config.json` or pass `--provider`. A free
-Groq key is enough to start. See
+several, choose one in `.agenthood/config.json` or pass `--provider`. One key
+must identify one provider: `OPENCODE_API_KEY` serves both `opencode` and
+`opencode-go`, so pick one explicitly. A free Groq key is enough to start. See
 [Groq zero-cost setup](docs/guides/groq-zero-cost-setup.md) or
 `npx agenthood doctor` when a provider is not answering.
 

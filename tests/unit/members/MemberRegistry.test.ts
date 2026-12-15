@@ -50,7 +50,6 @@ describe('MemberRegistry', () => {
       expect(spec.tagline).toBeTruthy()
       expect(spec.category).toBeTruthy()
       expect(['restricted', 'standard', 'trusted']).toContain(spec.permissionProfile)
-      expect(['opencode-go', 'opencode', 'anthropic', 'groq', 'openai', 'ollama']).toContain(spec.preferredProvider)
       expect(Array.isArray(spec.tools)).toBe(true)
       expect(spec.tools.length).toBeGreaterThan(0)
     }
@@ -93,9 +92,9 @@ describe('MemberRegistry', () => {
     }
   })
 
-  it('every member prefers opencode-go', () => {
+  it('ships no built-in provider preference', () => {
     for (const spec of registry.list()) {
-      expect(spec.preferredProvider).toBe('opencode-go')
+      expect(spec.preferredProvider).toBeUndefined()
     }
   })
 

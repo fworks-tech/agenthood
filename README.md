@@ -62,7 +62,10 @@ npx agenthood run reviewer "review the changes in the last commit"
 npx agenthood run architect "plan the implementation for issue #42"
 ```
 
-The runtime defaults to OpenCode Go and works with a free Groq key. See
+With exactly one provider key set, the runtime uses that provider; with
+several, choose one in `.agenthood/config.json` or pass `--provider`. One key
+must identify one provider: `OPENCODE_API_KEY` serves both `opencode` and
+`opencode-go`, so pick one explicitly. A free Groq key is enough to start. See
 [Groq zero-cost setup](docs/guides/groq-zero-cost-setup.md) or
 `npx agenthood doctor` when a provider is not answering.
 
@@ -341,10 +344,10 @@ The skill files load into:
 - [OpenCode](https://opencode.ai): via the plugin below, or as skill files
 - Any runtime that reads skill files or `AGENTS.md`
 
-The runtime ships seven providers: OpenCode Go (default), OpenCode Zen, Anthropic,
+The runtime ships seven providers: OpenCode Go, OpenCode Zen, Anthropic,
 OpenAI, Groq ([free tier](https://console.groq.com)), OpenRouter, and
-Ollama for fully offline execution. Configure them in `.agenthood/config.json`,
-or override per run with `--provider`.
+Ollama for fully offline execution. None is the default: configure them in
+`.agenthood/config.json`, or override per run with `--provider`.
 
 ### opencode plugin
 
@@ -449,7 +452,7 @@ The source is [agenthood-site](https://github.com/fworks-tech/agenthood-site).
 - [Patterns](docs/patterns/README.md): four workflow patterns mapped from deepagents onto the Society
 - [Runtime Guide](docs/runtime-guide.md): configuration, providers, and operations
 - [Architecture](docs/architecture/README.md): agent system, queues, operating modes, failover, tools, decisions, skills
-- [ADRs](docs/adr/): 52 records of the decisions behind the design
+- [ADRs](docs/adr/): 51 records of the decisions behind the design
 - [Academy](docs/academy/): a learning path from "what is a prompt" to shipping agents, across three levels
 - [Troubleshooting](docs/guides/troubleshooting.md): the failures people hit first
 

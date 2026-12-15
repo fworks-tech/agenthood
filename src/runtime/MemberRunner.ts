@@ -3,11 +3,12 @@ import type { ExecutionContext } from '../core/ExecutionContext.ts'
 import type { AnomalyDetector } from '../core/AnomalyDetector.ts'
 import { appendAnomalies } from '../core/AnomalyDetector.ts'
 import { LLMRouter } from '../llm/LLMRouter.ts'
+import { detectSoleProvider } from '../llm/validateApiKeys.ts'
 import type { ILLMProvider } from '../llm/ILLMProvider.ts'
 import type { LLMConfig, Message, TokenUsage } from '../llm/types.ts'
 import { MemberAgent } from '../members/index.ts'
 import type { MemberRegistry } from '../members/MemberRegistry.ts'
-import type { ProviderName, MemberSpec } from '../members/types.ts'
+import type { MemberSpec, ProviderName } from '../members/types.ts'
 import { MetricsCollector } from '../memory/MetricsCollector.ts'
 import type { MemberRunResult } from '../evals/EvalRunner.ts'
 import type { AgentRegistry } from '../core/AgentRegistry.ts'
@@ -73,6 +74,27 @@ export function applySandboxProfile(config: LLMConfig): void {
   console.warn('  Docker not available, falling back to local sandbox profile (strict integrity + confirmation).')
   config.security = { ...config.security, strictSkillIntegrity: true }
   config.interactive = true
+}
+
+/**
+ * Provider precedence for a member run: explicit config provider, then an
+ * opt-in host pin, then the operator's provider list order, then the sole
+ * environment key. No provider is preferred.
+ */
+export function resolveMemberProvider(
+  config: LLMConfig,
+  pinned?: ProviderName,
+): ProviderName | undefined {
+  const provider = (config.provider
+    ?? pinned
+    ?? (config.providers?.length ? undefined : detectSoleProvider())) as ProviderName | undefined
+  if (!provider && !config.providers?.length) {
+    throw new Error(
+      'No LLM provider configured. Set one in .agenthood/config.json (see docs/runtime-guide.md), ' +
+        'export exactly one provider API key, or pass --provider.',
+    )
+  }
+  return provider
 }
 
 /**
@@ -227,7 +249,9 @@ export class MemberRunner {
     if (!this.deps.members.has(memberName)) throw new Error(`unknown member "${memberName}"`)
 
     const spec = await mcp.resolve(this.deps.members.get(memberName))
-    const memberProvider = (config.provider ?? spec.preferredProvider) as ProviderName
+    // No built-in provider preference: config (or --provider) decides. With no
+    // provider list, a sole environment key is used; otherwise fail with guidance.
+    const memberProvider = resolveMemberProvider(config, spec.preferredProvider)
     // A member may pin its own model (Atlaslink custom agents); it wins over
     // the shared config model but never overrides the provider preference.
     const llm = await LLMRouter.createForMember(memberProvider, config, spec.model)
@@ -243,7 +267,9 @@ export class MemberRunner {
       spec.model ?? config.model,
     )
     const activateTool = registerActivateTool(sReg, this.ctx.skillManifests, llm, config, {
-      provider: memberProvider,
+      // Routing keeps the operator order (memberProvider undefined), but the
+      // gate needs the provider that will actually serve the run.
+      provider: memberProvider ?? llm.getProviderName?.(),
       model: spec.model ?? llm.getModel?.() ?? config.model,
       // Declared grants are what this member may call; the gate refuses a skill
       // whose required tool is not among them (#552, #554).

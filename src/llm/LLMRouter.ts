@@ -31,6 +31,16 @@ function sortProvidersByPriority(a: ProviderEntry, b: ProviderEntry) {
   return (a.priority ?? PROVIDER_DEFAULT_PRIORITY) - (b.priority ?? PROVIDER_DEFAULT_PRIORITY)
 }
 
+/**
+ * Model override keeps the configured models as fallbacks. The overridden
+ * model must stay first so ProviderFailover restores it (not models[0])
+ * after a fallback attempt.
+ */
+function withModelOverride(entry: ProviderEntry, model: string): ProviderEntry {
+  if (!entry.models?.length) return { ...entry, model }
+  return { ...entry, model, models: [model, ...entry.models.filter((m) => m !== model)] }
+}
+
 type ProviderFactory = (config: LLMConfig) => Promise<ILLMProvider>
 
 /** Heuristic set of chain-of-thought triggers in system prompts.
@@ -88,7 +98,7 @@ export class ComplexityScorer {
  *
  * Supports three modes:
  * - **create**: single provider or default provider chain
- * - **createForMember**: per-member provider chain with preferred + fallback
+ * - **createForMember**: per-member provider chain (host pin first, else config order)
  * - **route**: complexity-based dynamic provider selection
  *
  * Provider modules are lazy-loaded (dynamic import on first use),
@@ -179,8 +189,8 @@ export class LLMRouter {
   /**
    * Instantiate providers for pre-ordered entries, skipping unknown names
    * and failed inits. Shared by fromConfig (priority order) and
-   * createForMember (member-preference order): the only difference between
-   * the two paths is the entry ordering, decided by the caller.
+   * createForMember (host pin first, else priority order): the only
+   * difference between the two paths is the entry ordering, decided by the caller.
    */
   private static async buildChainFromEntries(
     entries: ProviderEntry[],
@@ -214,23 +224,31 @@ export class LLMRouter {
   }
 
   /**
-   * Create a per-member provider chain with the member's preferred provider first,
-   * then fallback providers (groq, openai, ollama) in order.
+   * Create a per-member provider chain. When the host pins a member provider,
+   * it goes first, then fallback providers (groq, openai, ollama); otherwise
+   * the operator's configured provider order is used unchanged.
    * Used when running individual Society members via `agenthood run <member>`.
    */
   static async createForMember(
-    preferredProvider: ProviderName,
+    preferredProvider: ProviderName | undefined,
     config: LLMConfig,
     modelOverride?: string,
   ): Promise<ILLMProvider> {
     LLMRouter.config = config
     if (config.providers?.length) {
-      // preference beats priority: member ask overrides operator order
       const sorted = [...config.providers].sort(sortProvidersByPriority)
-      const prefEntry = sorted.find((e) => e.name === preferredProvider)
-      const base: ProviderEntry = prefEntry ?? { name: preferredProvider }
-      const preferred: ProviderEntry = modelOverride ? { ...base, model: modelOverride } : base
-      const orderedEntries: ProviderEntry[] = [preferred, ...sorted.filter((e) => e.name !== preferredProvider)]
+      let orderedEntries: ProviderEntry[]
+      if (preferredProvider) {
+        // an explicit member ask overrides operator order
+        const prefEntry = sorted.find((e) => e.name === preferredProvider)
+        const base: ProviderEntry = prefEntry ?? { name: preferredProvider }
+        const preferred: ProviderEntry = modelOverride ? withModelOverride(base, modelOverride) : base
+        orderedEntries = [preferred, ...sorted.filter((e) => e.name !== preferredProvider)]
+      } else {
+        orderedEntries = sorted.map((entry, i) =>
+          i === 0 && modelOverride ? withModelOverride(entry, modelOverride) : entry,
+        )
+      }
       const { instances, names, modelMap } = await LLMRouter.buildChainFromEntries(
         orderedEntries,
         config,
@@ -244,7 +262,9 @@ export class LLMRouter {
         )
       }
     }
-    const order: ProviderName[] = [preferredProvider, 'groq', 'openai', 'ollama']
+    const order: ProviderName[] = preferredProvider
+      ? [preferredProvider, 'groq', 'openai', 'ollama']
+      : ['groq', 'openai', 'ollama']
     const effective = modelOverride ? { ...config, model: modelOverride } : config
     return LLMRouter.buildProviderChain(order, effective)
   }

@@ -31,14 +31,17 @@ function sortProviders(a: ProviderEntry, b: ProviderEntry) {
   return (a.priority ?? 999) - (b.priority ?? 999)
 }
 
-function primaryProvider(config: LLMConfig): string {
+function primaryProvider(config: LLMConfig): string | undefined {
   if (config.provider) return config.provider
   // No explicit provider block: validate the first entry of the failover
   // chain (ascending priority), not a hardcoded groq default
   if (config.providers?.length) {
     return [...config.providers].sort(sortProviders)[0].name
   }
-  return 'groq'
+  // Nothing configured: the same neutral resolution as the run path. Zero keys
+  // returns undefined (validation defers to the run path's guidance); several
+  // keys, or one shared by several providers, throws with a choice message.
+  return detectSoleProvider()
 }
 
 export function validateApiKeys(config: LLMConfig): void {
@@ -46,6 +49,7 @@ export function validateApiKeys(config: LLMConfig): void {
     ? [...config.providers].sort(sortProviders).map((p) => p.name)
     : []
   const primary = primaryProvider(config)
+  if (!primary) return
   const providers = sorted.length ? (sorted.includes(primary) ? sorted : [primary, ...sorted]) : [primary]
   const seen = new Set<string>()
   for (const provider of providers) {
@@ -64,4 +68,33 @@ export function validateApiKeys(config: LLMConfig): void {
       )
     }
   }
+}
+
+/**
+ * No built-in provider preference: with nothing configured, use the provider
+ * whose API key is the only one set in the environment. Zero keys returns
+ * undefined (the caller explains how to configure one); several keys, or one
+ * key shared by several providers, throws instead of silently picking one.
+ */
+export function detectSoleProvider(): string | undefined {
+  const providersByEnv = new Map<string, string[]>()
+  for (const [name, { envVar }] of Object.entries(PROVIDER_KEYS)) {
+    if (!process.env[envVar]) continue
+    providersByEnv.set(envVar, [...(providersByEnv.get(envVar) ?? []), name])
+  }
+  if (providersByEnv.size === 0) return undefined
+  if (providersByEnv.size > 1) {
+    throw new Error(
+      `Several provider API keys are set (${[...providersByEnv.keys()].join(', ')}). ` +
+        'Choose one in .agenthood/config.json or pass --provider.',
+    )
+  }
+  const [envVar, names] = [...providersByEnv.entries()][0]
+  if (names.length > 1) {
+    throw new Error(
+      `${envVar} works for both "${names.join('" and "')}". ` +
+        'Choose one in .agenthood/config.json or pass --provider.',
+    )
+  }
+  return names[0]
 }

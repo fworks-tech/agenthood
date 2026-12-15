@@ -7,5 +7,7 @@ export interface ILLMProvider {
   getContextWindow(): number
   /** The model this provider currently sends requests to (#551, #555). Optional for test doubles. */
   getModel?(): string
+  /** Name of the provider serving requests (provider chains). Optional for test doubles. */
+  getProviderName?(): string | undefined
   setModel(model: string): void
 }

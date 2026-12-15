@@ -103,19 +103,39 @@ export async function compute(pkgVersion = readVersion()) {
 export async function pendingNotes(version = readVersion()) {
   const prevTag = latestTag()
   const commits = commitsSince(prevTag ?? undefined)
-  return generateNotes({ parserOpts: PARSER_OPTS }, {
-    options: { repositoryUrl: `${REPO_URL}.git` },
-    lastRelease: { version: prevTag ? prevTag.slice(1) : '', gitTag: prevTag ?? '' },
-    nextRelease: { version, gitTag: `v${version}`, type: 'release' },
-    commits,
-    logger,
-  })
+  return generateNotesFor(version, prevTag, commits)
 }
 
 export function changelogSection({ notes }) {
   // release-notes-generator already emits the `# [X.Y.Z](compare) (date)` H1,
   // matching what @semantic-release/changelog historically wrote to the file.
   return `${notes.trim()}\n\n`
+}
+
+// The default preset hides chore commits, so dependency bumps never reach the
+// notes. Surface them under their own section; other chores stay hidden.
+const DEPENDENCY_SCOPES = new Set(['deps', 'llm'])
+
+export function dependencySection(commits) {
+  const entries = commits.flatMap((commit) => {
+    const [header] = commit.message.split('\n')
+    const match = header.match(/^chore\(([^)]+)\): (.+)$/)
+    if (!match || !DEPENDENCY_SCOPES.has(match[1])) return []
+    return [`* ${match[2]} (${commit.hash.slice(0, 7)})`]
+  })
+  return entries.length ? `### Dependencies\n\n${entries.join('\n')}\n` : ''
+}
+
+async function generateNotesFor(version, prevTag, commits) {
+  const notes = await generateNotes({ parserOpts: PARSER_OPTS }, {
+    options: { repositoryUrl: `${REPO_URL}.git` },
+    lastRelease: { version: prevTag ? prevTag.slice(1) : '', gitTag: prevTag ?? '' },
+    nextRelease: { version, gitTag: `v${version}`, type: 'release' },
+    commits,
+    logger,
+  })
+  const deps = dependencySection(commits)
+  return deps ? `${notes.trimEnd()}\n\n${deps}` : notes
 }
 
 export function prependChangelog(computed) {
@@ -131,13 +151,7 @@ export function prependChangelog(computed) {
 export async function applyVersion(version) {
   const prevTag = latestTag()
   const commits = commitsSince(prevTag ?? undefined)
-  const notes = await generateNotes({ parserOpts: PARSER_OPTS }, {
-    options: { repositoryUrl: `${REPO_URL}.git` },
-    lastRelease: { version: prevTag ? prevTag.slice(1) : '', gitTag: prevTag ?? '' },
-    nextRelease: { version, gitTag: `v${version}`, type: 'release' },
-    commits,
-    logger,
-  })
+  const notes = await generateNotesFor(version, prevTag, commits)
   applyRelease({ version, notes })
   return { version, prevTag }
 }

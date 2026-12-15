@@ -30,7 +30,7 @@ The setting is also accepted as `repoInstructions` on `ApplicationContext.create
 
 ## Provider Failover Configuration
 
-The runtime supports automatic provider failover when a provider fails (rate limit, outage, auth error). Configure an ordered list of providers in `.agenthood/config.json`:
+The runtime supports automatic provider failover when a provider fails (rate limit, outage, auth error). There is no built-in default provider: configure an ordered list of providers in `.agenthood/config.json` (entries are tried in ascending `priority`, default 999; equal priorities keep list order, so the first listed entry is primary by default). With no list, the runtime uses the sole API key set in the environment and otherwise fails with guidance.
 
 ```json
 {
@@ -78,8 +78,9 @@ The runtime supports automatic provider failover when a provider fails (rate lim
 }
 ```
 
-- **`providers[]`**: Ordered list of LLM providers. First entry is primary, subsequent entries are fallbacks tried in order. Each entry supports `models[]` for model downgrade on failure.
-- **Provider choice**: Prefer `opencode-go` (Go) over `opencode` (Zen).
+- **`providers[]`**: Ordered list of LLM providers, sorted by `priority` (ascending, default 999) before use. With equal priorities the first listed entry is primary and the rest are fallbacks tried in order. Each entry supports `models[]` for model downgrade on failure.
+- **Provider choice**: The order is yours; no provider is preferred. Only list providers you have keys for (Ollama needs none).
+- **With no provider configured**: exactly one provider key in the environment selects that provider; zero or several keys fail with a message telling you how to choose.
 - **`failover`** (optional): Circuit breaker tuning: `failureThreshold` (consecutive failures before skipping), `cooldownMs` (override cooldown), `probeEnabled` (enable/disable probe recovery), `requestTimeoutMs` (per-request LLM call timeout, default 60000, a hung provider can no longer stall a run).
 
 See `.agenthood/config.example.json` for the complete reference.
@@ -87,6 +88,8 @@ See `.agenthood/config.example.json` for the complete reference.
 ## API Key Validation
 
 The runtime validates LLM API keys at startup before making any provider calls. Only the configured provider's key is checked, if you set `provider` to `"ollama"`, no key validation is performed.
+
+With nothing configured, the runtime uses the sole provider key in the environment. `OPENCODE_API_KEY` alone is ambiguous because it serves both `opencode` and `opencode-go`; in that case pass `--provider opencode` or `--provider opencode-go` (or list one in `.agenthood/config.json`).
 
 The runtime automatically loads environment variables from a `.env` file in the project root (via `dotenv`).
 

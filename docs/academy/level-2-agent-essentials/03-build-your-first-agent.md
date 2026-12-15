@@ -33,26 +33,44 @@ A working first agent teaches you every integration point at once. You see how t
 `BaseAgent` lives in `src/agents/base/BaseAgent.ts` (shipped in v2.0.0). It defines the contract every Society member follows. Here is a complete, runnable `DeveloperAgent` that extends it:
 
 ```typescript
-import { BaseAgent, Skill, AgentResult } from 'agenthood';
+import { BaseAgent } from '../../../src/agents/base/BaseAgent.ts';
+import type { ITool, ToolResult } from '../../../src/tools/ITool.ts';
+import type { ILLMProvider } from '../../../src/llm/ILLMProvider.ts';
+import type { ReActLoop } from '../../../src/reasoning/ReActLoop.ts';
+import { ToolRegistry } from '../../../src/tools/ToolRegistry.ts';
+import type { ExecutionContext } from '../../../src/core/ExecutionContext.ts';
 
-class ReadFileSkill implements Skill {
+class ReadFileSkill implements ITool {
   name = 'read_file';
   description = 'Read the contents of a file at a given path.';
+  inputSchema = {
+    type: 'object',
+    properties: { path: { type: 'string' } },
+    required: ['path'],
+  } as const;
 
-  async execute(args: { path: string }): Promise<string> {
+  async execute(input: unknown): Promise<ToolResult> {
+    const { path } = input as { path: string };
     const { readFile } = await import('node:fs/promises');
-    return readFile(args.path, 'utf-8');
+    const output = await readFile(path, 'utf-8');
+    return { success: true, output };
   }
 }
 
-class WriteFileSkill implements Skill {
+class WriteFileSkill implements ITool {
   name = 'write_file';
   description = 'Write content to a file at a given path.';
+  inputSchema = {
+    type: 'object',
+    properties: { path: { type: 'string' }, content: { type: 'string' } },
+    required: ['path', 'content'],
+  } as const;
 
-  async execute(args: { path: string; content: string }): Promise<string> {
+  async execute(input: unknown): Promise<ToolResult> {
+    const { path, content } = input as { path: string; content: string };
     const { writeFile } = await import('node:fs/promises');
-    await writeFile(args.path, args.content, 'utf-8');
-    return `Wrote ${args.content.length} chars to ${args.path}`;
+    await writeFile(path, content, 'utf-8');
+    return { success: true, output: `Wrote ${content.length} chars to ${path}` };
   }
 }
 
@@ -64,18 +82,19 @@ class DeveloperAgent extends BaseAgent {
     super(llm, reasoningLoop, toolRegistry);
   }
 
-  protected async getSystemPrompt(_context: ExecutionContext): Promise<string> {
+  protected async getSystemPrompt(): Promise<string> {
     return 'You are a builder agent. Read files, propose changes, verify them.';
   }
 }
 
-const agent = new DeveloperAgent();
-const result: AgentResult = await agent.run(
-  'Read src/utils.ts, find the deprecated function, and replace it with the modern signature.'
+// llm, reasoningLoop, and executionContext come from your runtime setup.
+const agent = new DeveloperAgent(llm, reasoningLoop, new ToolRegistry());
+const result = await agent.run(
+  'Read src/utils.ts, find the deprecated function, and replace it with the modern signature.',
+  executionContext,
 );
 
 console.log(result.output);
-console.log(`Completed in ${result.steps} reasoning steps.`);
 ```
 
 This example shows the shape of a `BaseAgent` subclass. A working subclass must implement the abstract `tools` field as `ITool[]`, implement `getSystemPrompt()`, and pass the required constructor dependencies (`llm`, `reasoningLoop`, `toolRegistry`) to `super()`. `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.

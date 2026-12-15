@@ -25,7 +25,7 @@ The key architectural property is persistence. A context window does not persist
 
 The agents that deliver value in production are the ones that run at 8am without anyone typing a query.
 
-The watchman ritual is a good example. In the shipped workflow, it collects idle-file and branch facts and writes the member's report to the GitHub Actions step summary every two hours. A planned extension could also run tests and post a summary to Slack; that would catch regressions before standup. Without a scheduled check, a problem can sit unnoticed until someone looks.
+The watchman ritual is a good example. In the shipped workflow, it collects idle-file and branch facts in a fresh GitHub Actions checkout and writes the member's report to the GitHub Actions step summary every two hours. Because it runs in that fresh checkout, it cannot detect uncommitted work on contributors' machines; do not rely on it for that. A planned extension could also run tests and post a summary to Slack. Without a scheduled check, a problem can sit unnoticed until someone looks.
 
 Goal chains solve the other production problem: long tasks that do not fit in one session. "Migrate the auth system from session tokens to OAuth2" is not a one-prompt task. It is a multi-day objective with dozens of steps. A goal chain persists the objective, tracks completed steps and resumes on the next run, which turns a project that would need a human project manager into a self-tracking workflow.
 

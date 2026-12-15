@@ -38,17 +38,17 @@ The orchestrator pattern solves both. Each agent receives only the context the o
 
 > **Status in Agenthood:** `MemberOrchestrator` Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. A dedicated `src/orchestrator/` layer is planned (see ADR-005).
 
-Agents never invoke each other directly. `MemberOrchestrator` detects which members are relevant; `WorkflowEngine` executes a workflow definition. Agents do the work, and results return:
+Agents never invoke each other directly. `MemberOrchestrator` detects which members are relevant; `WorkflowEngine` executes a workflow definition.
 
 ```typescript
 import { WorkflowEngine } from 'agenthood';
 
 // The engine executes a workflow definition (see src/workflows/types.ts)
-const engine = new WorkflowEngine(registry);
+const engine = new WorkflowEngine();
 const result = await engine.execute(workflowDefinition, executionContext);
 ```
 
-This example is a conceptual sketch of the shipped API shape. The full workflow definition includes steps, dependencies, and retries (`WorkflowDefinition` in `src/workflows/types.ts`). `MemberOrchestrator` (Phase 1) detects members from keywords, files, and stage; it does not route or invoke them. A dedicated `src/orchestrator/` layer with approval gates is planned (ADR-005).
+This example is a conceptual sketch of the shipped API shape. `WorkflowDefinition` contains `name`, `description`, and `steps` (`src/workflows/types.ts`). Retry settings come from each protocol's config, not from `WorkflowDefinition`. The default `agent-protocol` returns a `Delegated to <agent>` placeholder and does not invoke the agent; running a real agent requires a protocol implementation beyond the default. `MemberOrchestrator` (Phase 1) detects members from keywords, files, and stage; it does not route or invoke them. A dedicated `src/orchestrator/` layer with approval gates is planned (ADR-005).
 
 ---
 

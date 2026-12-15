@@ -38,7 +38,7 @@ for (const file of files) {
   const hasSrc =
     /(?:\]\()(?:(?:\.\.\/)+|\.\/)?src\//.test(block) ||
     /`(?:(?:\.\.\/)+|\.\/)?src\/[A-Za-z0-9._/-]+`/.test(block) ||
-    /github\.com\/fworks-tech\/agenthood\/(?:blob|tree)\/[^\s)]*\/src\//.test(block)
+    /https?:\/\/github\.com\/fworks-tech\/agenthood\/(?:blob|tree)\/[^\s)]*\/src\//.test(block)
   const urls = [...block.matchAll(/https?:\/\/[^\s)>\]]+/g)].map((x) => x[0])
   const hasExt = urls.some((u) => !REPO_URL.test(u))
   const missing = [!hasAdr && 'adr', !hasSrc && 'src', !hasExt && 'external'].filter(Boolean)

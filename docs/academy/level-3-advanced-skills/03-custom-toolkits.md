@@ -83,7 +83,7 @@ SKILL
 ls .agenthood/skills/deploy-status/SKILL.md
 ```
 
-Expected result: the directory contains `SKILL.md`, so `SkillDiscovery` can pick it up when it scans `.agenthood/skills/`. If the file is named differently or placed outside a skill directory, it will not be discovered.
+Expected result: the directory contains `SKILL.md` (lowercase `skill.md` is also accepted), so `SkillDiscovery` can pick it up when it scans `.agenthood/skills/`. If the file is named differently or placed outside a skill directory, it will not be discovered.
 
 ---
 

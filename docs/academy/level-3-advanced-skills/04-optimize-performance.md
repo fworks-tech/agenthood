@@ -63,7 +63,7 @@ const cost = estimateCost(response.model, response.usage.promptTokens, response.
 console.log(cost.estimatedCost);
 ```
 
-The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderChain` wraps every call: when the primary provider returns a 5xx or times out, the chain retries on the next provider. `ProviderChain.complete()` returns an `LLMResponse` with usage and provider information; the reasoning loop calculates cost separately with `estimateCost` and records it in trace/output.
+The `LLMRouter` inspects each request and routes it to the model whose capability matches the task. `ProviderChain` wraps every call: when the primary provider returns a 5xx or times out, the chain retries on the next provider. Failover happens only when a `ProviderChain` is configured; when `config.provider` names an available provider, `LLMRouter.create()` returns that provider directly and callers on that path do not get chain failover. `ProviderChain.complete()` returns an `LLMResponse` with usage and provider information; the reasoning loop calculates cost separately with `estimateCost` and records it in trace/output.
 
 ---
 

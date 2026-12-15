@@ -57,7 +57,7 @@ export class ToolRegistry {
 }
 ```
 
-Every tool call is bounded by a JSON Schema input contract and a typed result.
+`ReActLoop` validates tool arguments against the tool's JSON Schema before execution. Workflow tool steps pass input to `ITool.execute()` after risk checks, without JSON Schema validation, so the tool still needs to validate its own input.
 
 ---
 

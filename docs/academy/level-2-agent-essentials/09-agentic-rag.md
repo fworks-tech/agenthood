@@ -67,24 +67,41 @@ The `RetrievalClassifier` is what makes it agentic. It inspects the query, the c
 
 ## Hands-on example
 
-Repository-local example (calls Agentic RAG retrieval):
+Repository-local example (calls Agentic RAG retrieval). For a runnable setup that builds the mocks and context, see [`tests/unit/rag/AgenticRAG.test.ts`](../../../tests/unit/rag/AgenticRAG.test.ts).
 
 ```typescript
 import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+import type { ILLMProvider } from '../../../src/llm/ILLMProvider.ts';
+import type { IVectorStore } from '../../../src/memory/VectorStore.ts';
+import type { IGraphStore } from '../../../src/rag/KnowledgeGraphStore.ts';
+import type { ExecutionContext } from '../../../src/core/ExecutionContext.ts';
 
-const rag = new AgenticRAG({ embedder, vectorStore, knowledgeGraphStore: graphStore });
-const results = await rag.retrieve('How does the auth middleware connect to the rate limiter?', executionContext);
+// embedder: ILLMProvider (provides embed())
+// vectorStore: IVectorStore (e.g. LanceDBStore)
+// graphStore: IGraphStore (e.g. KnowledgeGraphStore)
+// executionContext: ExecutionContext for the current run
+const rag = new AgenticRAG({
+  embedder,
+  vectorStore,
+  knowledgeGraphStore: graphStore,
+});
+const results = await rag.retrieve(
+  'How does the auth middleware connect to the rate limiter?',
+  executionContext,
+);
 
 for (const r of results) {
   console.log({ strategy: r.strategy, source: r.source, graphHops: r.graphHops });
 }
 ```
 
-Illustrative output shape (not observed):
+Illustrative output shape for a standalone graph result (not observed):
 
 ```
-{ strategy: 'graph', source: 'graph:path:...', graphHops: 1 }
+{ strategy: 'graph', source: 'knowledge-graph', graphHops: 2 }
 ```
+
+`graphHops` defaults to 2. When the query selects `both`, you also get vector results with their original vector source (for example, the chunk's source metadata).
 
 The point is the call path: `retrieve()` asks the classifier for a strategy, then runs the selected retrieval path(s) instead of always doing vector search.
 

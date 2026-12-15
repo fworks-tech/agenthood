@@ -58,10 +58,15 @@ class WriteFileSkill implements Skill {
 
 class DeveloperAgent extends BaseAgent {
   role = 'builder';
-  skills = [new ReadFileSkill(), new WriteFileSkill()];
+  protected tools: ITool[] = [new ReadFileSkill(), new WriteFileSkill()];
 
-  // BaseAgent.run() enters the ReAct loop automatically.
-  // The loop calls reason() -> act() -> observe() until complete.
+  constructor(llm: ILLMProvider, reasoningLoop: ReActLoop, toolRegistry: ToolRegistry) {
+    super(llm, reasoningLoop, toolRegistry);
+  }
+
+  protected async getSystemPrompt(_context: ExecutionContext): Promise<string> {
+    return 'You are a builder agent. Read files, propose changes, verify them.';
+  }
 }
 
 const agent = new DeveloperAgent();
@@ -73,7 +78,7 @@ console.log(result.output);
 console.log(`Completed in ${result.steps} reasoning steps.`);
 ```
 
-This example shows the shape of a `BaseAgent` subclass (role + tools). A working subclass also provides `getSystemPrompt()` and receives the required constructor dependencies (`llm`, `reasoningLoop`, `toolRegistry`). `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.
+This example shows the shape of a `BaseAgent` subclass. A working subclass must implement the abstract `tools` field as `ITool[]`, implement `getSystemPrompt()`, and pass the required constructor dependencies (`llm`, `reasoningLoop`, `toolRegistry`) to `super()`. `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.
 
 ---
 

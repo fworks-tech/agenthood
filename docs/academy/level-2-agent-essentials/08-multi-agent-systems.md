@@ -38,26 +38,17 @@ The orchestrator pattern solves both. Each agent receives only the context the o
 
 > **Status in Agenthood:** `MemberOrchestrator` Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. A dedicated `src/orchestrator/` layer is planned (see ADR-005).
 
-Agents never invoke each other directly. The orchestrator routes, agents execute, results return:
+Agents never invoke each other directly. `MemberOrchestrator` detects which members are relevant; `WorkflowEngine` executes a workflow definition. Agents do the work, and results return:
 
 ```typescript
-import { WorkflowEngine, AgentStep, ParallelStep } from 'agenthood';
+import { WorkflowEngine } from 'agenthood';
 
-// The orchestrator, not the agents, decides the execution graph
-const pipeline = new WorkflowEngine()
-  .step(new AgentStep('architect', { task: 'plan the feature' }))
-  .step(new AgentStep('tester',    { task: 'write tests from the plan' }))
-  .step(new AgentStep('builder', { task: 'implement against the tests' }))
-  .step(new ParallelStep([
-      new AgentStep('reviewer',  { task: 'review the diff' }),
-      new AgentStep('auditor',   { task: 'audit dependencies' }),
-  ]))
-  .step(new AgentStep('scribe', { task: 'write the commit message' }));
-
-const result = await pipeline.run();
+// The engine executes a workflow definition (see src/workflows/types.ts)
+const engine = new WorkflowEngine(registry);
+const result = await engine.execute(workflowDefinition, executionContext);
 ```
 
-Each `AgentStep` receives exactly the inputs the orchestrator provides: no agent sees another agent's internal context. `ParallelStep` runs independent agents concurrently and merges their outputs. The orchestrator design (ADR-005) specifies a state graph with `interrupt_on` approval gates, but `src/orchestrator/` is not yet implemented.
+This example is a conceptual sketch of the shipped API shape. The full workflow definition includes steps, dependencies, and retries (`WorkflowDefinition` in `src/workflows/types.ts`). `MemberOrchestrator` (Phase 1) detects members from keywords, files, and stage; it does not route or invoke them. A dedicated `src/orchestrator/` layer with approval gates is planned (ADR-005).
 
 ---
 

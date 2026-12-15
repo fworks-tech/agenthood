@@ -22,7 +22,7 @@ Unlike deterministic software, generative output is probabilistic. You do not wr
 
 If you treat a Generative AI model like a deterministic function, your system will fail. You will encounter hallucinations, non-deterministic output, and silent failures where the model returns confident but incorrect results.
 
-Generative AI cannot be deployed naked. It must be wrapped in guardrails, verification loops, and strict contracts. Without these, your agent will confidently corrupt data, break builds, or leak context. The Society prevents this by putting every model call behind a strict contract.
+Generative AI cannot be deployed naked. It needs guardrails, verification loops, and clear contracts around it. Without these, your agent can confidently corrupt data, break builds, or leak context. The Society puts every model call behind the `ILLMProvider` interface so the rest of the system can handle the result in one place.
 
 ---
 
@@ -57,7 +57,7 @@ The `ILLMProvider` interface is shipped in v2.0.0. You can invoke the Society's 
 npx agenthood run scribe "Write a commit message for the staged changes"
 ```
 
-The agent follows the Conventional Commits standard, which is a good example of Generative AI constrained to produce reliable output.
+The agent is asked to follow the Conventional Commits standard. That shows how a prompt and an interface shape the task, but you still need to validate the output yourself. Plain-text responses without tool calls may bypass format validation.
 
 ---
 

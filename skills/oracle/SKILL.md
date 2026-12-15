@@ -168,7 +168,7 @@ When a new member is added, update all of these:
 | `README.md` (root) | Add row to member table; update member count in prose |
 | `STRUCTURE.md` | Add `the-<name>/` to the `docs/members/` tree |
 | `docs/members/registry.json` | Add member entry with `stage` and `priority` |
-| `src/members/member-specs.ts` | Add `RawSpec` (name, description, tagline, category, permission profile, preferred provider) |
+| `src/members/member-specs.ts` | Add `RawSpec` (name, description, tagline, category, permission profile) |
 | `src/reasoning/MemberTriggers.ts` | Add trigger entry (keywords, file patterns, stages) for detection and routing |
 | `tests/unit/members/MemberRegistry.test.ts` | Update member count and category expectations |
 | `~/.claude/CLAUDE.md` (user-local, optional) | Add trigger row to Active Member Skills table if the member should be globally active |

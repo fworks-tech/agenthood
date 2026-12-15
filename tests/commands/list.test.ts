@@ -61,8 +61,9 @@ describe('list command', () => {
     await list()
     expect(output).toContain('Permission')
     expect(output).toContain('Provider')
-    expect(output).toMatch(/scribe[^\n]*opencode-go/)
-    expect(output).toMatch(/doorman[^\n]*opencode-go/)
+    // No built-in provider preference: the column is empty for shipped members
+    expect(output).toMatch(/scribe[^\n]*\s-\s/)
+    expect(output).toMatch(/doorman[^\n]*\s-\s/)
     expect(output).toContain('standard')
     expect(output).toContain('restricted')
   })

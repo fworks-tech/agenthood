@@ -126,7 +126,7 @@ describe('ApplicationContext run pipeline', () => {
   })
 
   it('runs a core agent end-to-end, emitting and flushing a trace', async () => {
-    const app = await ApplicationContext.create(projectDir, {} as never)
+    const app = await ApplicationContext.create(projectDir, { provider: 'ollama' } as never)
 
     await app.runner.runAgent('developer', 'implement login')
 
@@ -146,9 +146,9 @@ describe('ApplicationContext run pipeline', () => {
         complete: vi.fn().mockRejectedValue(new Error('provider exploded')),
       }) as never,
     )
-    const app = await ApplicationContext.create(projectDir, {} as never)
+    const app = await ApplicationContext.create(projectDir, { provider: 'ollama' } as never)
 
-    await expect(app.runner.runMemberTask('builder', 'write a test', {} as never)).rejects.toThrow('provider exploded')
+    await expect(app.runner.runMemberTask('builder', 'write a test', { provider: 'ollama' } as never)).rejects.toThrow('provider exploded')
 
     const env = app.ctx.tracer.getRecent(1)[0]
     expect(env.member).toBe('builder')
@@ -156,7 +156,7 @@ describe('ApplicationContext run pipeline', () => {
   })
 
   it('registers customMembers alongside the built-in Society', async () => {
-    const app = await ApplicationContext.create(projectDir, {} as never, {
+    const app = await ApplicationContext.create(projectDir, { provider: 'ollama' } as never, {
       customMembers: [
         { name: 'release-captain', description: 'Owns release readiness', systemPrompt: 'Verify the checklist.' },
       ],
@@ -169,7 +169,7 @@ describe('ApplicationContext run pipeline', () => {
   it('injects repo instructions by default and leaves them out when config opts out (#1071)', async () => {
     writeFileSync(join(projectDir, 'AGENTS.md'), '# House rules\nUse tabs.\n')
     try {
-      const injected = await ApplicationContext.create(projectDir, {} as never)
+      const injected = await ApplicationContext.create(projectDir, { provider: 'ollama' } as never)
       expect(injected.ctx.repoInstructions).toContain('Use tabs.')
       expect(injected.ctx.repoInstructionsOptOut).toBeUndefined()
 
@@ -184,10 +184,10 @@ describe('ApplicationContext run pipeline', () => {
   it('succeeds when the LLM reports usage and stamps source from the context', async () => {
     vi.mocked(LLMRouter.create).mockResolvedValue(fakeProvider() as never)
     vi.mocked(LLMRouter.createForMember).mockResolvedValue(fakeProvider() as never)
-    const app = await ApplicationContext.create(projectDir, {} as never)
+    const app = await ApplicationContext.create(projectDir, { provider: 'ollama' } as never)
     app.ctx.source = 'cli'
 
-    await app.runner.runMemberTask('builder', 'write a test', {} as never)
+    await app.runner.runMemberTask('builder', 'write a test', { provider: 'ollama' } as never)
 
     const env = app.ctx.tracer.getRecent(1)[0]
     expect(env.source).toBe('cli')

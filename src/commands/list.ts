@@ -79,7 +79,7 @@ function formatMemberRow(m: RegistryMember, skillsBase: string): { line: string;
   const badge = TIER_BADGES[readTier(join(skillsBase, m.name, 'SKILL.md'))]
   const tokens = active ? countActiveTokens(installedPath) : 0
   const tokensCol = (`~${formatTokens(tokens)}`).padEnd(8)
-  const line = `    ${status}  ${badge} ${m.name.padEnd(16)} ${m.tagline.padEnd(34)} ${m.permissionProfile.padEnd(12)} ${m.preferredProvider.padEnd(10)}${tokensCol}`
+  const line = `    ${status}  ${badge} ${m.name.padEnd(16)} ${m.tagline.padEnd(34)} ${m.permissionProfile.padEnd(12)} ${(m.preferredProvider ?? '-').padEnd(10)}${tokensCol}`
   return { line, tokens }
 }
 
@@ -104,7 +104,7 @@ export async function list(): Promise<void> {
   }
 
   const pct = DEFAULT_CONTEXT_WINDOW > 0 ? Math.min((totalTokens / DEFAULT_CONTEXT_WINDOW) * 100, 100) : 0;
-  console.log('  Columns: Status · Tier · Member · Tagline · Permission · Preferred Provider · Tokens');
+  console.log('  Columns: Status · Tier · Member · Tagline · Permission · Provider · Tokens');
   console.log('  Tiers: ⬡ official  ○ community  ◌ experimental');
   console.log(`  Context budget: ~${formatTokens(totalTokens)} tokens across active skills (${pct.toFixed(1)}% of the ${formatTokens(DEFAULT_CONTEXT_WINDOW)}-token default context window)\n`);
 }

@@ -214,7 +214,7 @@ this repo (`src/`), per [ADR-008](../adr/ADR-008-typescript-runtime-over-python.
 | Member subagent specs (tools, permissions) | `src/members/MemberRegistry.ts` | ✅ v2.0.0 |
 | Tool scoping per member | `MemberSpec.tools` in `MemberRegistry` | ✅ v2.0.0 |
 | Permission profiles | `MemberSpec.permissions` in `MemberRegistry` | ✅ v2.0.0 |
-| Per-member preferred LLM provider | `MemberSpec.preferredProvider` | ✅ v2.0.0 |
+| Per-member provider pin (host opt-in) | `MemberSpec.preferredProvider` | ✅ v2.0.0 |
 | ReAct loop | `src/reasoning/ReActLoop.ts` | ✅ Shipped |
 | BaseAgent | `src/agents/base/BaseAgent.ts` | ✅ Shipped |
 | Concurrency queue | `src/core/ConcurrencyQueue.ts` | ✅ v2.0.0 |

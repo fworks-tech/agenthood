@@ -30,7 +30,8 @@ export interface MemberSpec {
   category: MemberCategory
   tagline: string
   permissionProfile: PermissionProfile
-  preferredProvider: ProviderName
+  /** Opt-in host pinning; the Society ships no preference (provider comes from config). */
+  preferredProvider?: ProviderName
   tools: string[]
   /** The raw declaration; MCP tools resolve against it per run, since servers are unknown here (ADR-047) */
   declaredTools?: string[]

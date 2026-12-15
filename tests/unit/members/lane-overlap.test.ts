@@ -10,7 +10,6 @@ function spec(name: string, ownedDecisions: string[]): RawSpec {
     tagline: '',
     category: 'engineering',
     permissionProfile: 'standard',
-    preferredProvider: 'anthropic',
     ownedDecisions,
   }
 }

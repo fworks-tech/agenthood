@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { validateApiKeys, MissingApiKeyError } from '../../../src/llm/validateApiKeys.ts'
+import { validateApiKeys, MissingApiKeyError, detectSoleProvider } from '../../../src/llm/validateApiKeys.ts'
 import type { LLMConfig } from '../../../src/llm/types.ts'
 
 const ENV_VARS = ['GROQ_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENCODE_API_KEY'] as const
@@ -134,5 +134,26 @@ describe('validateApiKeys', () => {
     }
     expect(spy).not.toHaveBeenCalled()
     spy.mockRestore()
+  })
+})
+describe('detectSoleProvider', () => {
+  it('returns undefined when no provider key is set', () => {
+    expect(detectSoleProvider()).toBeUndefined()
+  })
+
+  it('returns the provider whose key is the only one set', () => {
+    process.env.GROQ_API_KEY = 'test-key'
+    expect(detectSoleProvider()).toBe('groq')
+  })
+
+  it('throws when several provider keys are set instead of picking one', () => {
+    process.env.GROQ_API_KEY = 'test-key'
+    process.env.ANTHROPIC_API_KEY = 'test-key'
+    expect(() => detectSoleProvider()).toThrow(/Several provider API keys/)
+  })
+
+  it('throws when one key maps to several providers', () => {
+    process.env.OPENCODE_API_KEY = 'test-key'
+    expect(() => detectSoleProvider()).toThrow(/works for both/)
   })
 })

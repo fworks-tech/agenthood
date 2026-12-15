@@ -145,9 +145,8 @@ The Society reads from `.agenthood/config.json`, scaffolded by `init`:
     "commitlintConfig": "commitlint.config.ts"
   },
   "providers": [
-    { "name": "opencode-go", "model": "qwen3.8-flash", "priority": 1 },
-    { "name": "opencode", "model": "qwen3.8-flash", "priority": 2 },
-    { "name": "anthropic", "model": "claude-sonnet-5", "priority": 3 }
+    { "name": "anthropic", "model": "claude-sonnet-5", "priority": 1 },
+    { "name": "groq", "model": "llama-3.3-70b-versatile", "priority": 2 }
   ],
   "qualityGates": { "typescript": true, "tests": true, "lint": true }
 }
@@ -159,13 +158,13 @@ The runtime automatically loads variables from a `.env` file in your project roo
 
 | Variable | Required for | Default |
 |----------|-------------|---------|
-| `GROQ_API_KEY` | Runtime mode fallback (free at console.groq.com) | - |
-| `OPENCODE_API_KEY` | Runtime mode default provider (opencode-go, free tier at opencode.ai) | - |
-| `ANTHROPIC_API_KEY` | Runtime mode, high-complexity tasks | - |
-| `OPENAI_API_KEY` | Runtime mode (fallback provider) | - |
+| `GROQ_API_KEY` | Runtime mode, Groq provider (free at console.groq.com) | - |
+| `OPENCODE_API_KEY` | Runtime mode, OpenCode Go or Zen provider (free tier at opencode.ai) | - |
+| `ANTHROPIC_API_KEY` | Runtime mode, Anthropic provider | - |
+| `OPENAI_API_KEY` | Runtime mode, OpenAI provider | - |
 | `GITHUB_TOKEN` | PR sync (auto-set in CI) | - |
 
-No API key is needed for skill-file mode or for `pr-sync` in CI.
+There is no default provider: list the ones you use in `.agenthood/config.json`, or set exactly one key and the runtime uses it. No API key is needed for skill-file mode or for `pr-sync` in CI.
 
 ---
 

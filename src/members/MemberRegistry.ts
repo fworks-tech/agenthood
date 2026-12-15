@@ -96,7 +96,6 @@ export class MemberRegistry {
         category: raw.category,
         tagline: raw.tagline,
         permissionProfile: raw.permissionProfile,
-        preferredProvider: raw.preferredProvider,
         tools: allowedTools
           ? MemberRegistry.intersectDeclaredTools(allowedTools, raw.permissionProfile)
           : this.defaultTools(raw.permissionProfile),
@@ -167,7 +166,7 @@ export class MemberRegistry {
       category: def.category ?? 'engineering',
       tagline: def.tagline ?? description,
       permissionProfile,
-      preferredProvider: def.preferredProvider ?? 'opencode-go',
+      preferredProvider: def.preferredProvider,
       tools: def.tools
         ? MemberRegistry.intersectDeclaredTools(def.tools.join(' '), permissionProfile)
         : this.defaultTools(permissionProfile),

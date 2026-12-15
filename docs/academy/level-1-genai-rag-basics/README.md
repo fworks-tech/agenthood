@@ -1,6 +1,6 @@
 # Level 1: GenAI & RAG Basics
 
-Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider. `scribe` and `architect` try `opencode-go` first when `OPENCODE_API_KEY` is set, with Groq as fallback; you can also pass `--provider groq` to use Groq explicitly. Groq needs `GROQ_API_KEY`. Lesson 08's `--provider anthropic` example also requires `ANTHROPIC_API_KEY` (or an Anthropic key in configuration).
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider. No provider is preferred: if exactly one API key is set in the environment the runtime uses it, otherwise choose one in `.agenthood/config.json` or pass `--provider <name>` (for example `--provider groq`, which needs `GROQ_API_KEY`). Lesson 08's `--provider anthropic` example requires `ANTHROPIC_API_KEY` (or an Anthropic key in configuration).
 
 ## What you'll learn
 

@@ -41,43 +41,10 @@
     "commitlintConfig": "docs/conventions/commitlint.config.ts"
   },
 
-  "_comment_provider": "Optional: preferred LLM provider and model. Members use this when they can select their own model.",
-  "provider": {
-    "name": "opencode-go",
-    "model": "qwen3.8-flash"
-  },
+  "_comment_provider": "Optional: pin one LLM provider for every run, e.g. { \"name\": \"anthropic\", \"model\": \"claude-sonnet-5\" }. Members do not carry a built-in provider preference; without this, the providers list below (or a sole API key in the environment) decides. `--provider` overrides per run.",
 
-  "_comment_providers": "Optional: Ordered list of LLM providers for failover. First = primary, subsequent = fallbacks. Each provider can specify fallback models for model downgrade on failure.",
-  "providers": [
-    {
-      "name": "opencode-go",
-      "model": "qwen3.8-flash",
-      "priority": 1
-    },
-    {
-      "name": "opencode",
-      "model": "qwen3.8-flash",
-      "priority": 2
-    },
-    {
-      "name": "anthropic",
-      "model": "claude-sonnet-5",
-      "models": ["claude-sonnet-5", "claude-haiku-4-5"],
-      "priority": 3
-    },
-    {
-      "name": "groq",
-      "model": "llama-3.3-70b-versatile",
-      "priority": 4
-    },
-    {
-      "name": "ollama",
-      "model": "llama3.2",
-      "baseUrl": "http://localhost:11434",
-      "_comment": "No API key needed for local Ollama",
-      "priority": 5
-    }
-  ],
+  "_comment_providers": "Optional: ordered list of LLM providers for failover. First = primary, subsequent = fallbacks. There is no built-in default: add the providers you have keys for, in the order you want them tried, e.g. { \"name\": \"groq\", \"model\": \"llama-3.3-70b-versatile\", \"priority\": 1 }. Each provider can specify fallback models for model downgrade on failure. See docs/runtime-guide.md.",
+  "providers": [],
 
   "_comment_failover": "Optional: Circuit breaker and probe recovery settings.",
   "failover": {

@@ -52,7 +52,7 @@ The failover chain is user-configured or auto-detected from available API keys:
 Primary → Fallback 1 → Fallback 2 → ... → Error (all exhausted)
 ```
 
-**Example chain (the one the shipped config uses):**
+**Example chain (the order in this repository's own config):**
 ```
 opencode-go → opencode → anthropic → groq → ollama
 ```
@@ -135,15 +135,16 @@ from environment variables.
 
 ## Member-Level Provider Preferences
 
-Every member prefers the same provider. The preference is encoded in
-`MemberSpec.preferredProvider` in [`src/members/member-specs.ts`](../../src/members/member-specs.ts)
-and respected by `LLMRouter.createForMember`, which ranks it ahead of the operator's
-config order.
+The Society ships no provider preference. No member declares
+`MemberSpec.preferredProvider`, so `LLMRouter.createForMember` uses the operator's
+configured `provider` or `providers` order unchanged. When nothing is configured,
+exactly one provider key in the environment selects that provider; zero or several
+keys fail with guidance.
+
+The field remains available as an opt-in for hosts that embed Agenthood:
+a custom member can declare `preferredProvider` in `CustomMemberDefinition`, and
+`--provider` still overrides it for a single run.
 
 | Members | Preferred Provider | Reason |
 |---------|-------------------|--------|
-| All shipped members | OpenCode Go | The Society runs on one provider; the config order governs failover |
-
-`MemberRegistry` uses the same value as the default for custom members. The per-member
-preference mechanism is unchanged: a member that genuinely needs a different provider can
-still declare one, and `--provider` still overrides it for a single run.
+| All shipped members | none | The operator's config order decides; no vendor is favored |

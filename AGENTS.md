@@ -110,9 +110,11 @@ This is optional and additive: the prompt-driven workflow above continues to wor
 npm run build
 
 # Set the LLM provider key in your environment (do NOT commit it)
-# Set OPENCODE_API_KEY for the default provider (opencode-go),
-# GROQ_API_KEY for the free fallback (console.groq.com), or use Ollama
-# for fully offline execution: no key required
+# Any provider works: OPENCODE_API_KEY (opencode.ai), GROQ_API_KEY (free
+# tier at console.groq.com), ANTHROPIC_API_KEY, OPENAI_API_KEY and others.
+# With exactly one key set, the runtime uses that provider; with several,
+# choose one in .agenthood/config.json or pass --provider.
+# Ollama needs no key for fully offline execution.
 
 # List available members
 npx agenthood list
@@ -124,9 +126,10 @@ npx agenthood run architect "plan the implementation for issue #42"
 ```
 
 The runtime reads `.agenthood/config.json` (written by `npx agenthood init`) and respects
-the same `members` configuration. The default LLM provider follows the `providers` list
-in the config, which ships with `opencode-go` first and `opencode` second; every member
-declares `opencode-go` as its preferred provider. See
+the same `members` configuration. There is no built-in provider preference: the runtime
+uses `provider` or the ordered `providers` list from the config, falls back to the sole
+API key set in the environment, and otherwise fails with guidance. Members carry no
+preferred provider. See
 [ADR-008](docs/adr/ADR-008-typescript-runtime-over-python.md)
 and [ADR-042](docs/adr/ADR-042-provider-routing-for-member-runs.md) for design decisions.
 

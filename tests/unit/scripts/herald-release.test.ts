@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 // @ts-expect-error untyped plugin
 import { analyzeCommits } from '@semantic-release/commit-analyzer'
 // @ts-expect-error untyped mjs module
-import { changelogSection, parseCommits, latestTag, PARSER_OPTS } from '../../../scripts/herald-release.mjs'
+import { changelogSection, parseCommits, latestTag, PARSER_OPTS, dependencySection } from '../../../scripts/herald-release.mjs'
 
 describe('herald-release, latestTag', () => {
   it('picks the highest valid semver tag', () => {
@@ -53,8 +53,7 @@ describe('herald-release, breaking headers', () => {
   })
 })
 
-describe('herald-release, parseCommits', () => {
-  const raw = [
+describe('herald-release, parseCommits', () => {  const raw = [
     'abc1234\nfeat(cli): add helpers↯',
     'def5678\nfix(cli): handle windows paths\n\nbody continues\n↯',
   ].join('')
@@ -69,5 +68,29 @@ describe('herald-release, parseCommits', () => {
 
   it('drops empty blocks', () => {
     expect(parseCommits('')).toEqual([])
+  })
+})
+
+describe('herald-release, dependencySection', () => {
+  const commit = (hash: string, message: string) => ({ hash, message, gitTags: '' })
+
+  it('surfaces deps and llm catalog chores the preset hides', () => {
+    const section = dependencySection([
+      commit('a06cd99', 'chore(deps): bump @anthropic-ai/sdk from 1.17.0 to 1.18.0 (#1198)'),
+      commit('30bd7b0', 'chore(llm): sync OpenCode model catalog (#1199)'),
+    ])
+    expect(section).toContain('### Dependencies')
+    expect(section).toContain('bump @anthropic-ai/sdk from 1.17.0 to 1.18.0 (#1198) (a06cd99)')
+    expect(section).toContain('sync OpenCode model catalog (#1199) (30bd7b0)')
+  })
+
+  it('leaves other chores and release-worthy commits out', () => {
+    expect(
+      dependencySection([
+        commit('1', 'chore(release): v4.5.1 (#1188)'),
+        commit('2', 'feat(cli): add something'),
+        commit('3', 'docs(academy): rewrite prose'),
+      ]),
+    ).toBe('')
   })
 })

@@ -37,26 +37,25 @@ Bad chunking is a common cause of RAG failure. A `FixedSizeChunkStrategy` that r
 
 ## How Agenthood implements it
 
-> **Agenthood mapping (concept -> reference):** Document chunking -> `ChunkStrategy` / `FixedSizeChunkStrategy` / `MarkdownHierarchicalChunkStrategy` (`src/rag/ChunkStrategy.ts`).
+> **Agenthood mapping (concept -> reference):** Document chunking -> `HierarchicalChunkStrategy` / `FixedSizeChunkStrategy` / `MarkdownHierarchicalChunkStrategy` (`src/rag/ChunkStrategy.ts`).
 
-Agenthood plans to implement chunking via the `ChunkStrategy` interface, using a `FixedSizeChunkStrategy` for code and markdown parsing.
-
-This is implemented in `src/rag/ChunkStrategy.ts` (shipped in Phase 1):
+`src/rag/ChunkStrategy.ts` exports the `HierarchicalChunkStrategy` interface and concrete strategies (`FixedSizeChunkStrategy`, `MarkdownHierarchicalChunkStrategy`, `CodeHierarchicalChunkStrategy`).
 
 ```typescript
-export interface ChunkStrategy {
-  chunk(text: string, metadata: FileMetadata): DocumentChunk[];
+export class FixedSizeChunkStrategy {
+  chunk(text: string, options?: ChunkOptions): Chunk[] { /* ... */ }
 }
 
-export class FixedSizeChunkStrategy implements ChunkStrategy {
-  chunk(text: string, metadata: FileMetadata): DocumentChunk[] {
-    const size = metadata.type === 'code' ? 250 : 500;
-    return splitByTokens(text, size, metadata);
-  }
+export class MarkdownHierarchicalChunkStrategy implements HierarchicalChunkStrategy {
+  chunk(
+    text: string,
+    metadata: { filePath: string; startLine: number; endLine: number },
+    options?: ChunkOptions,
+  ): { parents: ParentChunk[]; children: ChildChunk[] } { /* ... */ }
 }
 ```
 
-Code cannot be split at an arbitrary offset, because a function has to stay whole.
+`FixedSizeChunkStrategy` splits by character offsets (an approximate token window) and does not preserve semantic units such as complete sentences or code blocks. The hierarchical strategies keep structure (markdown sections / code entities) and then split into smaller child chunks.
 
 ---
 

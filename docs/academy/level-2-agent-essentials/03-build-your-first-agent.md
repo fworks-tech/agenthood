@@ -73,7 +73,7 @@ console.log(result.output);
 console.log(`Completed in ${result.steps} reasoning steps.`);
 ```
 
-This example shows the shape of a `BaseAgent` subclass (role + tools). A working subclass also provides `getSystemPrompt()` and receives the required constructor dependencies (`llm`, `config`, `toolRegistry`). `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.
+This example shows the shape of a `BaseAgent` subclass (role + tools). A working subclass also provides `getSystemPrompt()` and receives the required constructor dependencies (`llm`, `reasoningLoop`, `toolRegistry`). `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.
 
 ---
 

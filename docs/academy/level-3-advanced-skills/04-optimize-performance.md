@@ -38,7 +38,8 @@ The three axes are covered by `LLMRouter` (`src/llm/`), `ProviderChain` (`src/ll
 
 ```typescript
 // Illustrative shape (see src/llm/ and src/evals/ for the real APIs).
-import { LLMRouter, ProviderChain } from 'agenthood';
+import { LLMRouter, ProviderChain } from 'agenthood/dist/llm';
+import { estimateCost } from 'agenthood/dist/core';
 
 // 1. Dynamic routing: match model capability to query complexity
 const router = new LLMRouter({
@@ -53,7 +54,6 @@ const router = new LLMRouter({
 const failover = new ProviderChain([groqProvider, openaiProvider, ollamaProvider], ['groq', 'openai', 'ollama']);
 
 // 3. Cost visibility: calculate cost from token usage
-import { estimateCost } from 'agenthood';
 
 // Composed into the agent's LLM layer
 const llm = router.withFailover(failover);

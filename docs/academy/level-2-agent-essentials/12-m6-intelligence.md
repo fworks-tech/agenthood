@@ -54,6 +54,7 @@ The retrieval components form a pipeline:
 ```typescript
 // Repository-local example (not exported from the package root)
 import { MarkdownHierarchicalChunkStrategy } from '../../../src/rag/ChunkStrategy.ts';
+import { Indexer } from '../../../src/rag/Indexer.ts';
 import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
 import { MemberOrchestrator } from '../../../src/reasoning/MemberOrchestrator.ts';
 
@@ -64,7 +65,21 @@ const { parents, children } = strategy.chunk(markdownContent, {
   endLine: 200,
 });
 
-const rag = new AgenticRAG({ embedder: llmProvider, vectorStore: lanceVectorStore, knowledgeGraphStore: graphStore });
+const parentStorePath = '.agenthood/chunks';
+const indexer = new Indexer({
+  embedder: llmProvider,
+  vectorStore: lanceVectorStore,
+  hierarchicalChunkStrategy: strategy,
+  parentStorePath,
+});
+await indexer.indexDocument('docs/api/reference.md', markdownContent);
+
+const rag = new AgenticRAG({
+  embedder: llmProvider,
+  vectorStore: lanceVectorStore,
+  knowledgeGraphStore: graphStore,
+  parentStorePath, // same path used during indexing
+});
 const results = await rag.retrieve('How does BaseAgent relate to ReActLoop?', executionContext);
 
 const orchestrator = new MemberOrchestrator();

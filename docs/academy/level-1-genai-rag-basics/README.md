@@ -1,6 +1,6 @@
 # Level 1: GenAI & RAG Basics
 
-Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider (the default is Groq, which needs `GROQ_API_KEY`).
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider (the default is Groq, which needs `GROQ_API_KEY`). Lesson 08's `--provider anthropic` example also requires `ANTHROPIC_API_KEY` (or an Anthropic key in configuration), even when Groq is the default.
 
 ## What you'll learn
 

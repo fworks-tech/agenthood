@@ -51,14 +51,14 @@ It needs no cloud infrastructure and no external service. Semantic search runs l
 
 ## Hands-on example
 
-> **Status in Agenthood:** `LanceDBStore` exists in `src/memory/VectorStore.ts`. There is no dedicated `agenthood` CLI command for vector setup; the store initializes on first use.
+> **Status in Agenthood:** `LanceDBStore` exists in `src/memory/VectorStore.ts`. Direct API users must call `connect()` before `add()`; the store does not initialize on its first `add()`. The runtime connects the store during startup in `ApplicationContext`. There is no dedicated `agenthood` CLI command for vector setup.
 
 Inspect the real API shape:
 
 ```typescript
 // Conceptual shape (see src/memory/VectorStore.ts for the real interface)
 const db = new LanceDBStore(1536);
-await db.connect('.agenthood/memory');
+await db.connect('.agenthood/memory'); // required before add()
 await db.add(chunks);
 ```
 

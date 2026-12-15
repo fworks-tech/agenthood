@@ -16,7 +16,7 @@ A custom skill is a reusable capability packaged so an agent (or a runtime) can 
 
 Discovery is file-based: `SkillDiscovery` scans a skills directory and loads only subdirectories that contain `SKILL.md` (or `skill.md`). Each parsed file becomes an `ISkillManifest` (the metadata contract). There is no `SkillRegistry.discover()` step and no TypeScript class to register for this path.
 
-The contract is what makes it safe. The manifest's `name` and `description` tell the runtime when the skill applies; fields like `allowed-tools` and `tier` bound what it can do. Discovery can still load a skill that has a manifest issue (for example, a name/directory mismatch) and emit a warning; spec validation is a separate step. Keep the manifest valid so activation and tooling behave predictably.
+The contract is what makes it safe. The manifest's `name` and `description` tell the runtime when the skill applies. `allowed-tools` limits which tools the skill can call; omitting it means no skill-specific tool restriction. `tier` controls script sandbox selection, not tool access. Discovery can still load a skill that has a manifest issue (for example, a name/directory mismatch) and emit a warning; spec validation is a separate step. Keep the manifest valid so activation and tooling behave predictably.
 
 ---
 
@@ -89,8 +89,7 @@ Expected result: the directory contains `SKILL.md`, so `SkillDiscovery` can pick
 
 ## Building Your Own Society Member
 
-The margin above shows the code path: a TypeScript class implementing a contract. Since 3.0 the
-normal path is a document: a `SKILL.md` with instructions a model follows. Same idea, no build step.
+Since 3.0 the normal path is a document: a `SKILL.md` with instructions a model follows. No build step.
 
 A member is a directory with one file:
 
@@ -123,7 +122,7 @@ checks both. The full walkthrough, including a complete worked example, is
 
 **When to write code instead.** A document cannot call an API. If the member's job is to *fetch* or
 *compute* rather than to *decide how*, write a bundled script under `scripts/` (it runs in Docker by
-default) or a code skill as above. Prefer instructions; reach for code only when the work needs it.
+default). Prefer instructions; reach for code only when the work needs it.
 
 ---
 

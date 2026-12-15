@@ -39,22 +39,26 @@ Agentic RAG handles both. It skips retrieval when the answer is in context, rout
 The foundation is `KnowledgeGraphStore` in `src/rag/`. The `AgenticRAG` class and `RetrievalClassifier` are implemented at `src/rag/AgenticRAG.ts` and `src/tools/rag/RetrievalClassifier.ts` (shipped in v2.6.0).
 
 ```typescript
-import { AgenticRAG, RetrievalClassifier } from 'agenthood';
+// Repository-local example (illustrative wiring; see src/rag/AgenticRAG.ts)
+import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+import { RetrievalClassifier } from '../../../src/tools/rag/RetrievalClassifier.ts';
 
 const agenticRag = new AgenticRAG({
-  sources: {
-    vector:   lanceVectorStore,    // semantic similarity
-    graph:    codeGraphStore,      // structural relationships
-    directly: fileSystemReader,    // fresh file reads
-  },
-  decision: new RetrievalClassifier(),
+  embedder,
+  vectorStore: lanceVectorStore,
+  knowledgeGraphStore: codeGraphStore,
+  decisionSkill: new RetrievalClassifier(),
 });
 
-// The agent decides: it does not reflexively retrieve
-const answer = await agenticRag.query('How does BaseAgent relate to ReActLoop?');
-// decision: "relationship question → route to graph store"
-// retrieval: graphStore.query('BaseAgent', 'ReActLoop')
-// answer: "BaseAgent.run() delegates to RunLifecycle.runStage, which executes the ReActLoop: see src/agents/base/BaseAgent.ts"
+const results = await agenticRag.retrieve(
+  'How does BaseAgent relate to ReActLoop?',
+  executionContext,
+);
+
+// Proposed flow (illustrative, not observed output):
+// decision: "relationship question -> route to graph"
+// retrieval: graph store + vector store as selected by RetrievalClassifier
+// answer: use results[].content / source / graphHops to ground the response
 ```
 
 The `RetrievalClassifier` is what makes it agentic. It inspects the query, the current context, and the available sources, and emits a routing decision: `retrieve:vector`, `retrieve:graph`, `retrieve:direct`, or `skip`. The `AgenticRAG` orchestrator executes the decision and attaches provenance to the result.
@@ -63,23 +67,26 @@ The `RetrievalClassifier` is what makes it agentic. It inspects the query, the c
 
 ## Hands-on example
 
-```bash
-npx agenthood run builder "how does the auth middleware connect to the rate limiter?"
+Repository-local example (calls Agentic RAG retrieval):
+
+```typescript
+import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+
+const rag = new AgenticRAG({ embedder, vectorStore, knowledgeGraphStore: graphStore });
+const results = await rag.retrieve('How does the auth middleware connect to the rate limiter?', executionContext);
+
+for (const r of results) {
+  console.log({ strategy: r.strategy, source: r.source, graphHops: r.graphHops });
+}
 ```
 
-Watch the agent decide its retrieval strategy:
+Illustrative output shape (not observed):
 
 ```
-[think] This is a relationship question between two components.
-[decide] route: graph store (not vector: relationships are structural)
-[act]  graph.query('auth-middleware', 'rate-limiter')
-[see]  auth-middleware calls rate-limiter.check() on line 47
-[think] I have the answer: no need for additional retrieval.
-[done] auth-middleware → rate-limiter.check() at src/middleware/auth.ts:47 (example)
-       provenance: graph-store, 1 hop, confidence 0.96
+{ strategy: 'graph', source: 'graph:path:...', graphHops: 1 }
 ```
 
-Contrast with passive RAG, which would have embedded the query, hit the vector store, returned 5 loosely-related chunks about "middleware," and produced a vaguer answer at higher cost.
+The point is the call path: `retrieve()` asks the classifier for a strategy, then runs the selected retrieval path(s) instead of always doing vector search.
 
 ---
 

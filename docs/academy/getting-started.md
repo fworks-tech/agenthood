@@ -124,7 +124,7 @@ npx agenthood pr-sync --pr 42 --dry-run
 npx agenthood run scribe "sync PR #42"
 ```
 
-On each run, the sync detects new commits since the last marker, updates the `## What Changed` section, and can post a review comment. Each sync replaces the generated commit list with the latest commit, so `## What Changed` may omit earlier PR changes and should not be treated as a complete PR description. Your `## Why` and `## How to Test` sections are never touched.
+On each run, the sync detects new commits since the last marker, updates the `## What Changed` section, and can post a review comment. Each sync replaces the generated list with all commits added since the previous sync (not just the latest commit), so `## What Changed` may still omit earlier PR changes from before that baseline and should not be treated as a complete PR description. Your `## Why` and `## How to Test` sections are never touched.
 
 For the full breakdown, see the [Skills Reference](skills-reference.md).
 

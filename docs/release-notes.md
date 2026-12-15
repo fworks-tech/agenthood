@@ -5,6 +5,28 @@
 
 ---
 
+## v4.6.0: December 15, 2026
+
+### 🐛 Bug Fixes
+
+- **Npm:** declare @opencode/plugin as optional peer (#1191)
+
+### ✨ Features
+
+- **Llm:** remove built-in provider preference (#1205)
+
+### 🔹 Dependencies
+
+- bump @anthropic-ai/sdk from 1.17.0 to 1.18.0 (#1198) (a06cd99)
+- bump the minor-patch group with 7 updates (#1197) (690ef5d)
+- sync OpenCode model catalog (#1199) (30bd7b0)
+- bump the minor-patch group across 1 directory with 11 updates (#1194) (253b302)
+- bump @anthropic-ai/sdk from 1.14.0 to 1.17.0 (#1195) (9570d99)
+- bump actions/setup-node from 7.1.0 to 7.2.0 (#1193) (57aa143)
+- sync OpenCode model catalog (#1196) (d780d59)
+
+---
+
 ## v4.5.1: December 4, 2026
 
 ### 🐛 Bug Fixes

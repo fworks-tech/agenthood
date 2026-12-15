@@ -1,8 +1,17 @@
 # Level 1: GenAI & RAG Basics
 
-> *Most agents that fail in production skipped this level.*
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider. `scribe` and `architect` try `opencode-go` first when `OPENCODE_API_KEY` is set, with Groq as fallback; you can also pass `--provider groq` to use Groq explicitly. Groq needs `GROQ_API_KEY`. Lesson 08's `--provider anthropic` example also requires `ANTHROPIC_API_KEY` (or an Anthropic key in configuration).
 
-Nine articles on the foundation. Start here.
+## What you'll learn
+
+- What LLMs do, what they fail at, and how to control their output.
+- How prompts, parameters, chunking, retrieval (RAG), and vector search fit together.
+- How to read an Agenthood implementation as a concrete example of each concept.
+
+## Prerequisites
+
+- Basic programming knowledge (TypeScript examples appear, but the concepts are language-agnostic).
+- No prior AI agent experience.
 
 ---
 
@@ -24,6 +33,6 @@ Nine articles on the foundation. Start here.
 
 ## What Level 1 covers
 
-The nine concepts every developer must understand before building agents. These are not theory: each one maps to a component in Agenthood that implements it, enforces it, or fails loudly when it's missing.
+These nine concepts matter before you build agents. Each one maps to an Agenthood component that implements it, enforces it, or fails loudly when it is missing.
 
-Finish Level 1, then go to [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).
+When you finish Level 1, go to [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md).

@@ -1,8 +1,6 @@
 # Skill Creation Quickstart
 
-> *One Markdown file. Five minutes. A skill that runs.*
-
----
+> This is the hands-on Agenthood track. For the AI concepts behind skills and agents, start at [Level 1](level-1-genai-rag-basics/README.md).
 
 ## What it is
 
@@ -31,7 +29,7 @@ Format the file the user points you at to project style.
 Preserve behavior. Never invent logic. Ask before reformatting more than one file.
 ```
 
-That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what **and** when (`Use when …`), `allowed-tools` declares the minimum.
+That is the whole file. Three rules: `name` matches the directory (lowercase-hyphen), `description` says what the skill does **and** when to use it (`Use when ...`), and `allowed-tools` declares the minimum.
 
 ---
 
@@ -41,7 +39,7 @@ That is 10 lines. Three rules: `name` matches the directory (lowercase-hyphen), 
 npx agenthood verify
 ```
 
-Expected: the skill parses cleanly. If you typo `name: code-formatters` (directory mismatch), `verify` fails before anything loads. That is the gate doing its job.
+Expected: the skill file is ready to copy. `npx agenthood verify` checks Society members, not `skills/code-formatter/SKILL.md`, so a `name` that does not match the directory can still pass this step. Before copying, confirm `name: code-formatter` matches the directory name.
 
 ---
 
@@ -55,7 +53,7 @@ cp -r skills/code-formatter .agents/skills/code-formatter
 cp -r skills/code-formatter .claude/skills/code-formatter
 ```
 
-`agenthood run` executes registered members, not arbitrary skill files, so the
+`npx agenthood run` executes registered members, not arbitrary skill files, so the
 command below hands the new skill's *format* to a member that is registered. To
 use it as a standalone prompt, invoke it in your provider's skill path instead:
 

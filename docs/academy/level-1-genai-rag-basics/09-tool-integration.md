@@ -1,8 +1,14 @@
 # Tool Integration
 
-> An agent becomes useful when it can act, and tools are how it acts.
 
----
+## What you'll learn
+
+- How an LLM can call tools/functions instead of only generating text.
+- What a tool contract (name, input, output) needs to be safe and useful.
+
+## Prerequisites
+
+- [Prompt Engineering](03-prompt-engineering.md) and [API Wrappers](08-api-wrappers.md).
 
 ## What it is
 
@@ -26,60 +32,64 @@ graph TD
 
 Without tools, an LLM is cut off from the world. It cannot check whether code compiles, read a Slack message or commit to a repository.
 
-In production, agents have to act, and letting an LLM run arbitrary code is a serious security risk. A tool is a typed boundary where the application validates the model's request, limits its scope and runs it.
+Agents have to act, and letting an LLM run arbitrary code is a serious security risk. A tool is a typed boundary where the application validates the model's request, limits its scope and runs it.
 
 ---
 
 ## How Agenthood implements it
 
-Agenthood implements this via the `ISkillManifest` interface, managed by the `SkillDiscovery`, and executed within a `ReActLoop`.
+> **Agenthood mapping (concept -> reference):** Tool/function calling contract -> `ITool` / `ToolRegistry` / `ReActLoop` (`src/tools/`, `src/reasoning/ReActLoop.ts`). Discovered skill metadata uses `ISkillManifest` / `SkillDiscovery` (`src/skills/discovery/`).
 
-This allows members of the Society to use tools directly. The interface is in `src/skills/discovery/ISkillManifest.ts` (shipped in v2.0.0):
+Agenthood separates discovery metadata from execution. `ISkillManifest`/`SkillDiscovery` describe discovered skills. The execution contract is `ITool`, and `ToolRegistry` holds the tools a run can use. `ReActLoop` executes `ITool` instances obtained from `ToolRegistry`.
 
 ```typescript
-export interface ISkillManifest {
+export interface ITool {
   name: string;
   description: string;
-  schema: JSONSchema;
-  execute(args: any): Promise<string>;
+  inputSchema: Record<string, unknown>; // JSON Schema
+  execute(input: unknown, context: ExecutionContext): Promise<ToolResult>;
 }
 
-export class SkillDiscovery {
-  discover(projectDir: string): ISkillManifest[];
-  get(name: string): ISkillManifest | undefined;
-  list(): ISkillManifest[];
+export class ToolRegistry {
+  register(tool: ITool): void;
+  get(name: string): ITool | undefined;
+  list(): ITool[];
 }
 ```
 
-Every action is defined by a strict `JSONSchema` contract.
+`ReActLoop` validates tool arguments against the tool's JSON Schema before execution. Workflow tool steps pass input to `ITool.execute()` after risk checks, without JSON Schema validation, so the tool still needs to validate its own input.
 
 ---
 
 ## Hands-on example
 
-When the runtime is active, you can provide tools directly to an agent:
+> **Status in Agenthood:** The runtime/skill APIs evolve; treat the snippets below as conceptual shapes and check `src/skills/discovery/` and `src/reasoning/ReActLoop.ts` for the current API.
 
 ```bash
-# Invoke an agent and provide it with filesystem skills
-npx agenthood run architect "Draft an ADR" --tools fs-write,fs-read
+# Invoke a member through the runtime
+npx agenthood run architect "Draft an ADR for a new cache layer"
 ```
 
-Or in TypeScript (future milestone):
+Conceptual TypeScript shape:
 
 ```typescript
-const registry = new SkillRegistry();
-registry.register(new FileReadSkill());
+// Conceptual shape (see ToolRegistry + ReActLoop in src/)
+const registry = new ToolRegistry();
+registry.register(readFileTool); // an ITool
 
-const loop = new ReActLoop(provider, registry);
-await loop.run("Read the package.json and summarize dependencies.");
+const loop = new ReActLoop(provider /* tool registry wiring */);
+await loop.run('Read package.json and summarize dependencies.');
 ```
 
 ---
 
+## Next step
+
+- [Level 2: AI Agent Essentials](../level-2-agent-essentials/README.md): continue to the next level.
+
 ## Further reading
 
-- [`src/skills/discovery/ISkillManifest.ts`](../../../src/skills/discovery/ISkillManifest.ts): the skill contract (shipped in v2.0.0)
-- [`src/skills/discovery/SkillDiscovery.ts`](../../../src/skills/discovery/SkillDiscovery.ts): dynamic skill discovery
+- [ADR-025: ReAct Tool Loop](../../adr/ADR-025-react-loop.md): tool invocation and permission gating in the ReAct loop
+- [`src/tools/ITool.ts`](../../../src/tools/ITool.ts): the tool execution contract (v2.0.0)
+- [`src/tools/ToolRegistry.ts`](../../../src/tools/ToolRegistry.ts): tool registration and lookup
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the foundational paper on tool use
-
-

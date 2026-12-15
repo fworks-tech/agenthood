@@ -1,8 +1,14 @@
 # Action Planning
 
-> *The plan is what a human can review before the agent touches anything.*
 
----
+## What you'll learn
+
+- Why plans make multi-step agent work safer and easier to debug.
+- How to separate planning from execution.
+
+## Prerequisites
+
+- [Multi-Step Reasoning](07-multi-step-reasoning.md).
 
 ## What it is
 
@@ -18,7 +24,7 @@ The reason planning is a distinct step from reasoning is reviewability. A plan c
 
 An agent that starts editing files after its first reasoning step has committed to a path before considering the alternatives. If the path is wrong, you find out after the damage: a half-edited file, a broken test suite, a dependency removed that should have stayed.
 
-A plan is an audit trail before the fact. You can review it, reject it, or edit it before anything happens. This is the difference between "the agent did something I now have to undo" and "the agent proposed something I prevented." The first costs an hour of cleanup. The second costs five seconds of reading.
+A plan is an audit trail before the fact. You can review it, reject it, or edit it before anything happens. The difference: "the agent did something I now have to undo" costs an hour of cleanup; "the agent proposed something I prevented" costs five seconds of reading.
 
 Human-in-the-loop checkpoints are only useful if there is a plan to checkpoint. An approval gate on an agent with no planning step is a rubber stamp: the human is approving an action that has already begun. ADR-005's approval model presumes that the orchestrator emits a plan before execution, and the `interrupt_on` gates exist to pause at that boundary.
 
@@ -26,7 +32,11 @@ Human-in-the-loop checkpoints are only useful if there is a plan to checkpoint. 
 
 ## How Agenthood implements it
 
-Two components handle planning: `ArchitectAgent` (shipped in v2.0.0) and `PlanSkill` (planned: `src/skills/reasoning/` does not exist yet):
+> **Agenthood mapping (concept -> reference):** Plan before action -> `ArchitectAgent` (shipped) + planned planning skill (`src/skills/reasoning/`).
+
+> **Status in Agenthood:** `ArchitectAgent` exists. `PlanSkill` is planned (`src/skills/reasoning/` does not exist yet). The paths below are example targets for a planning scenario, not files in this lesson.
+
+Two components handle planning: `ArchitectAgent` and `PlanSkill` (planned):
 
 ```typescript
 import { ArchitectAgent } from 'agenthood';
@@ -80,14 +90,16 @@ APPROVAL GATE: before step 1
 Approve plan? [y/n/edit]
 ```
 
-The agent does not start editing until you approve. This is what "autonomous but controlled" means.
+The agent does not start editing until you approve. That is what "autonomous but controlled" means.
 
 ---
+
+## Next step
+
+- [Safety and Guardrails](11-safety-and-guardrails.md): continue to the next article in this level.
 
 ## Further reading
 
 - [ADR-005: Orchestrator pattern](../../adr/ADR-005-orchestrator-pattern.md): how plans flow through the orchestrator with approval gates
 - [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop that alternates planning and action steps
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601): the planning paper this model draws from
-
-

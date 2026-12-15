@@ -1,12 +1,18 @@
 # Multi-Agent Systems
 
-> *Peer-to-peer coordination looks elegant on a diagram. In production, it becomes a deadlock.*
 
----
+## What you'll learn
+
+- When to split work across multiple agents/members.
+- The coordination risks: handoff loss, conflicts, and unclear ownership.
+
+## Prerequisites
+
+- [Agent Workflows](04-agent-workflows.md).
 
 ## What it is
 
-A multi-agent system is a setup where more than one agent works on the same problem. The question is not whether to use several agents; real tasks need specialists. It is how they coordinate, and the two patterns below produce very different systems.
+A multi-agent system is a setup where more than one agent works on the same problem. Real tasks need specialists, so the question is how the agents coordinate. The two patterns below produce very different systems.
 
 **Peer-to-peer**: agents invoke each other directly. The Architect calls the Tester, the Tester calls the Developer, the Developer calls the Reviewer. Each agent decides on its own when to hand off. There is no central coordinator; the agents self-organize.
 
@@ -28,26 +34,21 @@ The orchestrator pattern solves both. Each agent receives only the context the o
 
 ## How Agenthood implements it
 
-The orchestrator (planned: `src/orchestrator/` does not exist yet) will live in `WorkflowEngine` and is documented in ADR-005. MemberOrchestrator Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. Agents never invoke each other directly. The orchestrator routes, agents execute, results return:
+> **Agenthood mapping (concept -> reference):** Multi-agent coordination -> `WorkflowEngine` + `MemberOrchestrator` (Phase 1) (`src/workflows/WorkflowEngine.ts`, `src/reasoning/MemberOrchestrator.ts`).
+
+> **Status in Agenthood:** `MemberOrchestrator` Phase 1 (member detection) is shipped at `src/reasoning/MemberOrchestrator.ts`. A dedicated `src/orchestrator/` layer is planned (see ADR-005).
+
+Agents never invoke each other directly. `MemberOrchestrator` detects which members are relevant; `WorkflowEngine` executes a workflow definition.
 
 ```typescript
-import { WorkflowEngine, AgentStep, ParallelStep } from 'agenthood';
+import { WorkflowEngine } from 'agenthood';
 
-// The orchestrator, not the agents, decides the execution graph
-const pipeline = new WorkflowEngine()
-  .step(new AgentStep('architect', { task: 'plan the feature' }))
-  .step(new AgentStep('tester',    { task: 'write tests from the plan' }))
-  .step(new AgentStep('builder', { task: 'implement against the tests' }))
-  .step(new ParallelStep([
-      new AgentStep('reviewer',  { task: 'review the diff' }),
-      new AgentStep('auditor',   { task: 'audit dependencies' }),
-  ]))
-  .step(new AgentStep('scribe', { task: 'write the commit message' }));
-
-const result = await pipeline.run();
+// The engine executes a workflow definition (see src/workflows/types.ts)
+const engine = new WorkflowEngine();
+const result = await engine.execute(workflowDefinition, executionContext);
 ```
 
-Each `AgentStep` receives exactly the inputs the orchestrator provides: no agent sees another agent's internal context. `ParallelStep` runs independent agents concurrently and merges their outputs. The orchestrator design (ADR-005) specifies a state graph with `interrupt_on` approval gates, but `src/orchestrator/` is not yet implemented.
+This example is a conceptual sketch of the shipped API shape. `WorkflowDefinition` contains `name`, `description`, and `steps` (`src/workflows/types.ts`). Retry settings come from each protocol's config, not from `WorkflowDefinition`. The default `agent-protocol` returns a `Delegated to <agent>` placeholder and does not invoke the agent; running a real agent requires a protocol implementation beyond the default. `MemberOrchestrator` (Phase 1) detects members from keywords, files, and stage; it does not route or invoke them. A dedicated `src/orchestrator/` layer with approval gates is planned (ADR-005).
 
 ---
 
@@ -77,10 +78,12 @@ done   → 5 members, 0 failures, 1 human approval gate
 
 ---
 
+## Next step
+
+- [Agentic RAG](09-agentic-rag.md): continue to the next article in this level.
+
 ## Further reading
 
 - [ADR-005: Orchestrator pattern over peer-to-peer](../../adr/ADR-005-orchestrator-pattern.md): the decision and its alternatives
 - [`src/workflows/WorkflowEngine.ts`](../../../src/workflows/WorkflowEngine.ts): the workflow engine (shipped; the full orchestrator routing from ADR-005, Phases 2-3, remains roadmap)
 - [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155): the multi-agent paper whose peer-to-peer model ADR-005 rejected
-
-

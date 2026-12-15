@@ -1,8 +1,14 @@
 # Agent Memory
 
-> *An agent with no memory repeats its mistakes. An agent with no memory governance accumulates them.*
 
----
+## What you'll learn
+
+- The main memory types (short/long/episodic/project) and what each is for.
+- Common memory failures: stale context, overflow, and missing provenance.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
 
 ## What it is
 
@@ -25,6 +31,8 @@ Each tier therefore needs an explicit lifecycle. Short-term memory is cheap and 
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Memory tiers -> `IMemoryStore` / `InMemoryStore` / `ResidualMemory` / `IVectorStore` / `LanceDBStore` (`src/memory/`).
 
 Agenthood's memory model is five tiers, each in `src/memory/`. The interface that unifies the key-value tiers is `IMemoryStore`:
 
@@ -76,7 +84,7 @@ society-graph snapshots. The full design is in
 ## Hands-on example
 
 ```bash
-agenthood run builder "fix the same bug we fixed in the billing service last week"
+npx agenthood run builder "fix the same bug we fixed in the billing service last week"
 ```
 
 The agent queries episodic memory for past billing-service fixes, retrieves the relevant trace, and applies the learned pattern. Without episodic memory, it would start from scratch:
@@ -93,6 +101,10 @@ const prior = await episodic.query({ topic: 'billing-service-bug', limit: 3 });
 
 ---
 
+## Next step
+
+- [Agent Evaluation](06-agent-evaluation.md): continue to the next article in this level.
+
 ## Further reading
 
 - [ADR-010: LanceDB for vector storage](../../adr/ADR-010-lancedb-for-vector-storage.md): the embedded store backing long-term and project memory
@@ -101,5 +113,3 @@ const prior = await episodic.query({ topic: 'billing-service-bug', limit: 3 });
 - [`src/memory/stores/InMemoryStore.ts`](../../../src/memory/stores/InMemoryStore.ts): TTL/LRU in-memory store
 - [`src/memory/VectorStore.ts`](../../../src/memory/VectorStore.ts): LanceDB-backed vector store
 - [The Cognitive Architecture for Language Agents (CoALA)](https://arxiv.org/abs/2309.02427): the memory taxonomy paper this model derives from
-
-

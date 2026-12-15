@@ -1,23 +1,22 @@
 # Authoring a Skill
 
-> *A skill that fails to parse never runs, and the contract that prevents that is small.*
 
----
+## What you'll learn
+
+- How to write a valid `SKILL.md` (frontmatter + instructions).
+- How to verify a skill and keep its permissions narrow.
+
+## Prerequisites
+
+- [Quickstart](../quickstart.md).
 
 ## What it is
 
-A skill in Agenthood is one Markdown file: YAML frontmatter on top (the machine-readable
-contract) and a prompt body below (the human-readable protocol). Providers read the file
-as-is; the runtime additionally parses the frontmatter to decide what the skill is called,
-when it should activate, and which tools it is allowed to use.
+A skill is a portable instruction package: a small file (or folder) that tells an AI client what a capability is called, when to use it, and how to behave. The general idea is the same across tools: metadata for routing + instructions for execution.
 
-The frontmatter is where a skill fails first. `name` must match the directory
-and follow the lowercase-hyphen rule, and `description` must say what the skill
-does **and when to use it**. Since [PR #904](https://github.com/fworks-tech/agenthood/pull/904),
-the runtime also enforces `allowed-tools`: a declaration can narrow the tool
-surface below the skill's permission profile, never widen it. A skill that
-declares nothing keeps the profile default, which is permissive but no longer
-invisible.
+In Agenthood, a skill is one Markdown file (`SKILL.md`): YAML frontmatter on top (the machine-readable contract) and a prompt body below (the human-readable protocol). Providers read the file as-is; the runtime also parses the frontmatter to decide what the skill is called, when it should activate, and which tools it is allowed to use.
+
+The frontmatter is where a skill fails first. `name` must match the directory and follow the lowercase-hyphen rule, and `description` must say what the skill does **and when to use it**. The runtime also enforces `allowed-tools`: a declaration can narrow the tool surface, never widen it. A skill that declares nothing keeps the profile default.
 
 ## The frontmatter fields
 
@@ -55,11 +54,13 @@ competes with every other skill in the registry, and the provider's choice is a 
 Undeclared or over-broad tool sets are the inverse problem: the skill runs, but with
 `file.write` in a review-only workflow, and nobody notices until a bot edits a file it
 should never touch. The narrow-only rule means a SKILL.md edit can never escalate
-privileges; drift gets caught by `agenthood verify` and the `agenthood.lock` hash gate.
+privileges; drift gets caught by `npx agenthood verify` and the `agenthood.lock` hash gate.
 
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Skill contract -> `SKILL.md` frontmatter + `SkillParser` / `MemberRegistry` (`src/skills/discovery/SkillParser.ts`, `src/members/MemberRegistry.ts`).
 
 Parsing and validation live in
 [`src/skills/discovery/SkillParser.ts`](../../../src/skills/discovery/SkillParser.ts);
@@ -118,22 +119,21 @@ npx agenthood verify            # frontmatter shape + name↔directory match
 npx agenthood run scribe "summarize meeting.txt using the-notetaker's format"  
 ```
 
-`agenthood run` executes registered members, not arbitrary skill files, so the demo
+`npx agenthood run` executes registered members, not arbitrary skill files, so the demo
 hands the new skill's *format* to a member that is registered. To see it used as a
 standalone prompt, copy `skills/the-notetaker/` into your provider's skill path
-(`.agents/skills/`, `.claude/skills/`, …) and invoke it there. (`agenthood activate`
+(`.agents/skills/`, `.claude/skills/`, ...) and invoke it there. (`agenthood activate`
 covers registered members only.)
 
 Expected: `verify` reports the skill parses cleanly; if you typo `name: the-notetakers`
-(mismatched directory), `verify` fails the run before anything loads, that is the gate
-doing its job.
+(mismatched directory), `verify` fails the run before anything loads.
 
 ---
 
 ## Checklist before you ship
 
 - [ ] `name` matches the directory, lowercase-hyphenated
-- [ ] `description` says what **and** when ("Use when …")
+- [ ] `description` says what **and** when ("Use when ...")
 - [ ] `license` is an SPDX id, `metadata.version` is semver
 - [ ] `allowed-tools` declares the minimum: leave the dangerous ones out
 - [ ] Body reads like onboarding for a careful new hire
@@ -144,11 +144,15 @@ doing its job.
 ## Share what you ship
 
 **LinkedIn post draft:** *I built an agent skill in one Markdown file, and it had a
-trust boundary.* Agenthood's SKILL.md contract: a trigger-phrase description, a narrow-only
-`allowed-tools` list, and a `verify` gate that fails the build, not the production.
+trust boundary.* The SKILL.md contract is small: a trigger-phrase description, a narrow-only
+`allowed-tools` list, and a `verify` gate that fails the build instead of production.
 A skill that cannot be parsed is a skill that never runs.
 
 ---
+
+## Next step
+
+- [Academy Home](../README.md): continue to the next level.
 
 ## Further reading
 

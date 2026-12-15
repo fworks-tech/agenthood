@@ -1,8 +1,14 @@
 # Agent Evaluation
 
-> *You cannot improve an agent you have not measured.*
 
----
+## What you'll learn
+
+- How to measure agent quality with repeatable cases instead of vibes.
+- What to track: pass rate, regressions, cost, and baseline comparisons.
+
+## Prerequisites
+
+- [Build Your First Agent](03-build-your-first-agent.md).
 
 ## What it is
 
@@ -18,13 +24,15 @@ The four metrics the Society tracks are faithfulness (is the answer grounded in 
 
 Answer quality degrades silently. A RAG pipeline that scored well in the demo drifts as the document corpus changes, as the embedding model is updated, as the chunking strategy is tweaked. Without continuous evaluation, you discover the degradation in production, when a user reports a wrong answer and you have no data to explain why.
 
-The same is true for agents, amplified. An agent that loops one extra iteration on 5% of tasks adds cost and latency that you will never notice without measurement. An agent that calls the wrong tool 3% of the time produces failures that look like flaky tests. Evaluation makes the invisible visible: the `EvalRunner` runs the agent against a fixed suite, scores the four metrics, and compares to the baseline.
+The same is true for agents, amplified. An agent that loops one extra iteration on 5% of tasks adds cost and latency that you will never notice without measurement. An agent that calls the wrong tool 3% of the time produces failures that look like flaky tests. Evaluation is how you see it: the `EvalRunner` runs the agent against a fixed suite, scores the four metrics, and compares to the baseline.
 
 The loop closes when eval scores feed back into agent behavior. An agent that scores low on faithfulness needs tighter retrieval grounding. An agent that scores low on answer correctness needs better reasoning or better tools. Agenthood's `EpisodeLearner` consumes the eval trace and adjusts future behavior; this is how agents improve instead of merely persisting.
 
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Eval cases + baseline comparison -> `EvalRunner` / `BaselineComparator` / `EpisodeLearner` (`src/evals/`).
 
 The `EvalRunner` lives in `src/evals/EvalRunner.ts`. It runs an agent against every task in a suite, scores the four metrics through an `EvalJudge`, and returns a structured report. Three of the metrics (faithfulness, relevance, context_recall) are scored by an LLM-as-judge prompt; answer_correctness is scored with embedding cosine similarity so it costs no extra LLM calls. The `EpisodeLearner` (`src/evals/EpisodeLearner.ts`) is also shipped; it writes high-scoring eval results into `LongTermMemory` and reinforces `ResidualMemory` signals:
 
@@ -76,6 +84,10 @@ The regression flag is the point. A green test suite tells you nothing about ans
 
 ---
 
+## Next step
+
+- [Multi-Step Reasoning](07-multi-step-reasoning.md): continue to the next article in this level.
+
 ## Further reading
 
 - [ADR-014: EvalResult in core types](../../adr/ADR-014-evalresult-in-core-types.md): why evaluation results live in the core type layer
@@ -85,5 +97,3 @@ The regression flag is the point. A green test suite tells you nothing about ans
 - [`src/evals/BaselineComparator.ts`](../../../src/evals/BaselineComparator.ts): baseline comparison and regression gating
 - [RAGAS: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217): the framework the four metrics derive from
 - [Evaluating LLM Applications](https://eugeneyan.com/writing/evaluating-llm-applications/): Eugene Yan on eval strategy
-
-

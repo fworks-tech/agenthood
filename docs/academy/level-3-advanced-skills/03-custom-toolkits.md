@@ -1,125 +1,95 @@
 # Custom Toolkits
 
-> *The Society's skills are a starting point. Your domain has skills the Society has not written yet.*
 
----
+## What you'll learn
+
+- How to package a reusable capability as a skill/toolkit.
+- How Agenthood discovers skills and enforces a contract.
+
+## Prerequisites
+
+- [Tool Integration](../level-1-genai-rag-basics/09-tool-integration.md).
 
 ## What it is
 
-A custom skill is a tool you write that implements the Society's `ISkill` contract, so the agent can use it like a built-in one. The Society covers general software engineering: commits, reviews, tests, security. Your domain has knowledge it has not encoded, such as the query behind your status dashboard, the script that validates your data pipeline, or the API that files a ticket in your issue tracker. A custom skill turns that knowledge into a first-class tool.
+A custom skill is a reusable capability packaged so an agent (or a runtime) can discover it and know when to use it. In Agenthood, that package is a directory containing a `SKILL.md` file. The frontmatter describes the skill (name, description, tools/metadata); the body gives the instructions.
 
-Discovery, not registration, is the mechanism. There is no config file to edit and no register function to call. You write a `.ts` file that implements `ISkill`, drop it in the skills directory and restart. `SkillRegistry.discover()` finds it at startup, reads its metadata and adds it to the agent's tools. From there the reasoning loop chooses it the same way it chooses `ReadFileSkill`.
+Discovery is file-based: `SkillDiscovery` scans a skills directory and loads only subdirectories that contain `SKILL.md` (or `skill.md`). Each parsed file becomes an `ISkillManifest` (the metadata contract). There is no `SkillRegistry.discover()` step and no TypeScript class to register for this path.
 
-The contract is what makes it safe. `ISkill` defines a name, a description, an input schema and an `execute` method. The name and description are what the reasoning loop sees when it picks a tool. The input schema validates arguments before `execute` runs. `execute` returns a `SkillResult` (success, failure or needs-more-input) that the loop handles uniformly. A skill that skips the contract is never discovered, and one that implements it badly fails at the schema boundary instead of inside the agent's reasoning.
+The contract is what makes it safe. The manifest's `name` and `description` tell the runtime when the skill applies. `allowed-tools` limits which tools the skill can call; omitting it means no skill-specific tool restriction. `tier` controls script sandbox selection, not tool access. Discovery can still load a skill that has a manifest issue (for example, a name/directory mismatch) and emit a warning; spec validation is a separate step. Keep the manifest valid so activation and tooling behave predictably.
 
 ---
 
 ## Why it matters in production
 
-Hardcoded side effects are the anti-pattern of agent integration. When an agent's "check the deploy status" logic is a buried `fetch()` call inside a prompt template, three things break: the call cannot be tested in isolation, the result cannot be traced, and the logic cannot be reused by another agent. The skill becomes a hidden coupling between the prompt and the network.
+Hardcoded instructions buried inside prompts are hard to review, reuse, and test. When "how to check deploy status" lives as ad-hoc text in one prompt, you cannot version it cleanly, share it across agents, or validate its metadata.
 
-A custom skill fixes all three. It is a unit with a name, a contract and a testable `execute` method. The reasoning loop decides when to call it; the skill decides how to run it. Because the two are separate, the skill can be unit-tested without an LLM, and the reasoning can be evaluated without the skill's network dependency. That separation is what makes it production-grade.
-
-The discovery model scales with the team. A new engineer does not learn a registration framework or edit a shared config; they write a `.ts` file, restart, and every agent has it. Review happens on a self-contained, contract-bound artifact instead of a snippet buried in a prompt.
+A skill package fixes that. It is a named, reviewable artifact with a manifest and instructions. Because discovery is deterministic (a folder with `SKILL.md`), adding a skill means adding a file in the right place and verifying it. Review happens on a small, self-contained document instead of prompt snippets scattered across the codebase.
 
 ---
 
 ## How Agenthood implements it
 
-The `ISkillManifest` interface and `SkillDiscovery` live in `src/skills/discovery/` (shipped in v2.0.0). Here is a complete skill implementation: a custom tool that checks an internal deploy dashboard:
+> **Agenthood mapping (concept -> reference):** Reusable skill package -> `SKILL.md` + `ISkillManifest` / `SkillDiscovery` (`src/skills/discovery/`).
 
-```typescript
-import { ISkillManifest, SkillResult, SkillContext } from 'agenthood';
+`ISkillManifest` and `SkillDiscovery` live in `src/skills/discovery/` (shipped in v2.0.0). A minimal custom skill is a directory with one `SKILL.md`:
 
-interface DeployStatusInput {
-  service: string;
-  environment: 'staging' | 'production';
-}
+```markdown
+---
+name: deploy-status
+description: Check whether a service is healthy in staging or production. Use when the user asks about deploy status, health, or running version.
+allowed-tools: [file.read]
+---
 
-interface DeployStatusOutput {
-  service: string;
-  environment: string;
-  version: string;
-  healthy: boolean;
-  lastDeploy: string;
-}
+# Deploy Status
 
-export class DeployStatusSkill implements ISkillManifest<DeployStatusInput, DeployStatusOutput> {
-  name = 'deploy_status';
-  description = 'Check the deployment status and health of a service in a given environment. Use when the user asks whether a service is deployed, healthy, or running a specific version.';
-  inputSchema = {
-    type: 'object',
-    properties: {
-      service:      { type: 'string', description: 'The service name, e.g. "auth-api".' },
-      environment:  { type: 'string', enum: ['staging', 'production'] },
-    },
-    required: ['service', 'environment'],
-  } as const;
-
-  async execute(input: DeployStatusInput, context: SkillContext): Promise<SkillResult<DeployStatusOutput>> {
-    const url = `${context.config.dashboardUrl}/api/services/${input.service}/${input.environment}`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${context.config.dashboardToken}` } });
-
-    if (!res.ok) {
-      return {
-        status: 'failure',
-        error: `Dashboard returned ${res.status}: ${await res.text()}`,
-      };
-    }
-
-    const data = await res.json() as DeployStatusOutput;
-    return {
-      status: 'success',
-      output: data,
-    };
-  }
-}
+1. Confirm the service name and environment (`staging` or `production`).
+2. Read the project's status file or saved dashboard output.
+3. Report version, health, and last deploy time. If the check fails, report the error.
 ```
 
-Discovery is automatic: drop this file in your project's skills directory and `SkillDiscovery.discover()` finds it on the next startup:
+`SkillDiscovery` finds the skill by scanning for `SKILL.md`:
 
 ```typescript
 import { SkillDiscovery } from 'agenthood';
 
 const discovery = new SkillDiscovery();
-await discovery.discover('./src/skills');   // scans for skill manifests
+const skills = await discovery.discover('.'); // pass the project root
 
-// The custom skill is now available alongside the built-ins
-const skill = registry.get('deploy_status');
-const result = await skill.execute({ service: 'auth-api', environment: 'production' }, context);
+const manifest = skills.find((s) => s.name === 'deploy-status');
+console.log(manifest?.description);
 ```
 
-The agent's reasoning loop sees `deploy_status` in the tool list with its description and schema. When the user asks "is auth-api healthy in prod?", the loop selects the skill, validates the input against `inputSchema`, calls `execute`, and feeds the typed output back into the next reasoning step. No registration boilerplate, no prompt editing, no hardcoded fetch.
+The discovered `ISkillManifest` gives the runtime the skill's name, description, and declared bounds. The agent/runtime decides when to apply it based on that manifest.
 
 ---
 
 ## Hands-on example
 
 ```bash
-# Drop a skill file into the skills directory and restart: that is the entire setup
-mkdir -p .agenthood/skills
-cp deploy-status.ts .agenthood/skills/
-agenthood run builder "is auth-api healthy in production?"
+# Create a skill directory (SkillDiscovery looks for SKILL.md inside subdirectories)
+mkdir -p .agenthood/skills/deploy-status
+cat > .agenthood/skills/deploy-status/SKILL.md << 'SKILL'
+---
+name: deploy-status
+description: Check whether a service is healthy in staging or production. Use when the user asks about deploy status, health, or running version.
+allowed-tools: [file.read]
+---
+# Deploy Status
+Report the service version, health, and last deploy time.
+SKILL
+
+# Confirm the file is in a discoverable location
+ls .agenthood/skills/deploy-status/SKILL.md
 ```
 
-The agent discovers the skill and uses it:
-
-```
-[think] The user is asking about deploy status. I have a deploy_status skill.
-[act]  deploy_status({ service: 'auth-api', environment: 'production' })
-[see]  { service: 'auth-api', version: 'v2.3.1', healthy: true, lastDeploy: '2026-06-17T14:22Z' }
-[think] auth-api is healthy, running v2.3.1, last deployed 6 hours ago.
-[done] auth-api is healthy in production: v2.3.1, deployed 2026-06-17 14:22 UTC.
-```
-
-The skill was not registered. It was discovered. The agent chose to call it based on its description matching the user's intent.
+Expected result: the directory contains `SKILL.md` (lowercase `skill.md` is also accepted), so `SkillDiscovery` can pick it up when it scans `.agenthood/skills/`. If the file is named differently or placed outside a skill directory, it will not be discovered.
 
 ---
 
 ## Building Your Own Society Member
 
-The margin above shows the code path: a TypeScript class implementing a contract. Since 3.0 the
-normal path is a document: a `SKILL.md` with instructions a model follows. Same idea, no build step.
+Since 3.0 the normal path is a document: a `SKILL.md` with instructions a model follows. No build step.
 
 A member is a directory with one file:
 
@@ -135,14 +105,14 @@ Four things make it real:
    Sentinel checks for them; a reader relies on them.
 3. **Location**: `skills/contrib/` is discovered automatically. In v4 there is no registry file to
    edit, no `register()` call, and no restart.
-4. **A lockfile hash**: `agenthood verify --update-lock` records it so drift is detectable.
+4. **A lockfile hash**: `npx agenthood verify --update-lock` records it so drift is detectable.
 
 ```bash
 mkdir -p skills/contrib/the-translator
 $EDITOR skills/contrib/the-translator/SKILL.md
-agenthood verify --contrib          # structure, owner, source
+npx agenthood verify --contrib          # structure, owner, source
 agenthood skills                    # listed and not blocked
-agenthood run builder "/the-translator summarize docs/spec.md for support"
+npx agenthood run builder "/the-translator summarize docs/spec.md for support"
 ```
 
 A community member is listed in the README once it is reviewed and its `SKILL.md` is valid: CI
@@ -152,15 +122,18 @@ checks both. The full walkthrough, including a complete worked example, is
 
 **When to write code instead.** A document cannot call an API. If the member's job is to *fetch* or
 *compute* rather than to *decide how*, write a bundled script under `scripts/` (it runs in Docker by
-default) or a code skill as above. Prefer instructions; reach for code only when the work needs it.
+default). Prefer instructions; reach for code only when the work needs it.
 
 ---
 
+## Next step
+
+- [Optimize Performance](04-optimize-performance.md): continue to the next article in this level.
+
 ## Further reading
 
+- [ADR-001: Markdown skills over code agents](../../adr/ADR-001-markdown-skills-over-code-agents.md): why skills are file-based contracts
 - [`src/skills/discovery/ISkillManifest.ts`](../../../src/skills/discovery/ISkillManifest.ts): the skill contract every custom skill implements (v2.0.0)
 - [`src/skills/discovery/SkillDiscovery.ts`](../../../src/skills/discovery/SkillDiscovery.ts): dynamic discovery via `SkillDiscovery.discover()` (v2.0.0)
 - [JSON Schema](https://json-schema.org/): the input validation standard `inputSchema` uses
 - [Creating a Member](../../guides/creating-a-member.md): the document path, step by step
-
-

@@ -1,8 +1,14 @@
 # Multi-Step Reasoning
 
-> *Asking an LLM to solve a complex problem in one shot is asking a surgeon to operate without prep. The Society preps.*
 
----
+## What you'll learn
+
+- How chain-of-thought/ReAct-style reasoning breaks a task into steps.
+- When more reasoning helps and when it only adds cost/noise.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
 
 ## What it is
 
@@ -26,26 +32,22 @@ The cost is real. Chain-of-thought roughly doubles the tokens per call, and tree
 
 ## How Agenthood implements it
 
-Agenthood implements ReAct as the default loop and CoT as a composable reasoning primitive. Both land in `src/reasoning/` (shipped in v2.0.0):
+> **Agenthood mapping (concept -> reference):** ReAct reasoning loop -> `ReActLoop` (`src/reasoning/ReActLoop.ts`). Chain-of-thought (CoT) is a reasoning pattern (prompt the model to think step by step); no dedicated `ChainOfThought` class exists in `src/` yet.
+
+Agenthood implements ReAct as the default loop in `src/reasoning/` (shipped in v2.0.0):
 
 ```typescript
-import { ReActLoop, ChainOfThought } from 'agenthood';
+import { ReActLoop } from 'agenthood';
 
 // ReAct: the default agent loop
 const reactLoop = new ReActLoop(agent);
 const result = await reactLoop.execute(task);
 // each iteration: reason -> act -> observe -> reason again
-
-// Chain-of-Thought: explicit reasoning before action
-const cot = new ChainOfThought({ steps: 3 });
-const reasoning = await cot.reason({
-  problem: 'Why does the test fail on line 42?',
-  context: testOutput + sourceCode,
-});
-// reasoning = ['Hypothesis: null check missing', 'Verify: line 38 passes null', 'Conclusion: add guard at line 38']
 ```
 
-`ReActLoop` is what `BaseAgent.run()` uses by default. `ChainOfThought` is available as a skill; you compose it into an agent's reasoning pipeline when a task benefits from explicit upfront thinking before actions begin. ToT-style branching (`TreeOfThought`) remains a planned enhancement for a future milestone.
+`ReActLoop` is what `BaseAgent.run()` uses by default. For chain-of-thought, use the same pattern at prompt level: ask the model to write its reasoning steps before taking an action (no separate `ChainOfThought` class is required).
+
+> **Status in Agenthood:** `ReActLoop` is available now. A dedicated `ChainOfThought` implementation and ToT-style branching (`TreeOfThought`) are planned.
 
 ---
 
@@ -53,14 +55,14 @@ const reasoning = await cot.reason({
 
 ```bash
 # The Society's runtime uses ReAct by default
-agenthood run debugger "the test suite is failing on test/auth.test.ts:42"
+npx agenthood run debugger "the test suite is failing on test/auth.test.ts:42"
 ```
 
 Watch the loop produce visible reasoning steps:
 
 ```
 [think] The test expects auth() to reject empty tokens. Let me read the test.
-[act]  read_file src/auth.ts
+[act]  read_file src/auth.ts  # example path
 [see]  auth() returns true for any string, including empty.
 [think] The guard is missing. I'll add a check for empty/falsy tokens.
 [act]  edit_file src/auth.ts: add `if (!token) return false;`
@@ -68,17 +70,20 @@ Watch the loop produce visible reasoning steps:
 [think] Re-run the test to confirm the fix.
 [act]  run_test test/auth.test.ts
 [see]  PASS: 42 tests, 0 failures.
-[done] Fixed: added empty-token guard in src/auth.ts:14
+[done] Fixed: added empty-token guard in src/auth.ts:14 (example)
 ```
 
 Each `[think]` line is a reasoning checkpoint. If the fix were wrong, you would know exactly which step failed.
 
 ---
 
+## Next step
+
+- [Multi-Agent Systems](08-multi-agent-systems.md): continue to the next article in this level.
+
 ## Further reading
 
+- [ADR-025: ReAct Tool Loop](../../adr/ADR-025-react-loop.md): the ReAct loop decision and tool gates
+- [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop (v2.0.0)
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629): the ReAct pattern paper
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903): the CoT paper
-- [`src/reasoning/ReActLoop.ts`](../../../src/reasoning/ReActLoop.ts): the reasoning loop (v2.0.0)
-
-

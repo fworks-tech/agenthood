@@ -1,17 +1,24 @@
 # Getting Started with Agenthood
 
-> *A full AI engineering team: install in five minutes, invoke on demand.*
-
----
+> **New to AI agent concepts?** Start with [Level 1](level-1-genai-rag-basics/README.md) first. This page is the practical setup track for using Agenthood.
 
 ## What is Agenthood
 
-Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. Two modes:
+Agenthood is a suite of specialized AI agents that automate the work around your code: commit messages, PR reviews, security audits, changelogs, and more. It is one practical way to apply the concepts taught in this Academy.
 
-- **Runtime mode** (flagship): agents run autonomously via the TypeScript CLI. They reason, use tools, and produce results without manual prompting.
-- **Skill mode** (alternative): members load as Markdown skill files into Claude Code, Copilot, or any agent runtime that supports skill files.
+Key terms used in this guide:
 
-Both modes use the same member definitions. Choose runtime for automation, skill mode for assisted workflows.
+- **Agent:** an AI system that decides steps, uses tools, and works toward a goal.
+- **Skill:** a folder with a `SKILL.md` file that tells an AI client how to do a specific job.
+- **Member:** an Agenthood persona (for example, The Scribe) with a role, tools, and a skill.
+- **The Society:** the set of Agenthood members and the standards they follow.
+
+There are two ways to use members:
+
+- **Runtime mode**: agents run on their own through the TypeScript CLI. They reason, use tools, and produce results without you prompting each step.
+- **Skill mode**: members load as Markdown skill files into Claude Code, Copilot, or any agent runtime that supports skill files.
+
+Both modes use the same member definitions. Use runtime mode for automation and skill mode for assisted work.
 
 ---
 
@@ -27,7 +34,7 @@ Requirements: Node.js 22+, `git`, and `gh` CLI for PR sync. No API key required 
 
 ---
 
-## Essential commands
+## Command reference
 
 | Command | What it does |
 |---------|-------------|
@@ -48,8 +55,8 @@ Requirements: Node.js 22+, `git`, and `gh` CLI for PR sync. No API key required 
 ## Explicit skill activation
 
 A task can start with one or more `/skill-name` tokens. They load that skill's
-full instructions **before** the model reads the task, so the choice is yours, not
-the model's:
+full instructions **before** the model reads the task, so you decide which
+instructions it gets:
 
 ```bash
 npx agenthood run builder "/scribe write the commit message for this diff"
@@ -64,7 +71,7 @@ npx agenthood run builder "/warden off implement the fix"
 - Activation goes through the same tool as model-driven activation, so the token
   budget, `metadata.conditions`, and `fallback` chains all apply.
 
-The same skills are visible to a client that reads skill files: `agenthood init`
+The same skills are visible to a client that reads skill files: `npx agenthood init`
 installs each member under its runtime's skill directory, where the client
 exposes it as `/skill-name`. See the [activation matrix](skills-reference.md#invoking-a-member).
 
@@ -104,7 +111,7 @@ These run on GitHub Actions. Every check must pass before merge.
 
 ## PR body sync
 
-The Reviewer keeps PR descriptions accurate as new commits land (replaced The Manuscript in v2.0.0). A `<!-- pr-sync: sha=... -->` marker splits the body into two zones: your narrative above, auto-generated content below.
+`npx agenthood pr-sync` keeps PR descriptions accurate as new commits land (replaced The Manuscript in v2.0.0). A `<!-- pr-sync: sha=... -->` marker splits the body into two zones: your narrative above, auto-generated content below.
 
 ```bash
 # Fast path: no API key required, runs in CI
@@ -113,11 +120,11 @@ npx agenthood pr-sync --pr 42
 # Preview changes without publishing
 npx agenthood pr-sync --pr 42 --dry-run
 
-# Context-aware: The Scribe loads your conventions and ADRs first
+# Context-aware: load conventions/ADRs through a member
 npx agenthood run scribe "sync PR #42"
 ```
 
-On each run, The Scribe detects new commits since the last sync, updates the `## What Changed` section, and posts a reviewer comment. Your `## Why` and `## How to Test` sections are never touched.
+On each run, the sync detects new commits since the last marker, updates the `## What Changed` section, and can post a review comment. Each sync replaces the generated list with all commits added since the previous sync (not just the latest commit), so `## What Changed` may still omit earlier PR changes from before that baseline and should not be treated as a complete PR description. Your `## Why` and `## How to Test` sections are never touched.
 
 For the full breakdown, see the [Skills Reference](skills-reference.md).
 
@@ -184,7 +191,3 @@ The assistant loads the member's SKILL.md as context. Ask the Reviewer to check 
 - [Level 3: Advanced Agent Skills](level-3-advanced-skills/): integration, performance, production
 - [Architecture Decision Records](../adr/): why the Society is built the way it is
 - [Online docs](https://agenthood.flabs.tech/getting-started/): hosted version of this guide
-
----
-
-*Install in five minutes. The standards last forever.*

@@ -1,8 +1,14 @@
 # RAG Fundamentals
 
-> Without retrieval, the agent answers from memory, and memory is what it got wrong.
 
----
+## What you'll learn
+
+- What Retrieval-Augmented Generation (RAG) is and when to use it.
+- The basic flow: index, retrieve, augment the prompt, generate.
+
+## Prerequisites
+
+- [Chunking Strategies](05-chunking-strategies.md).
 
 ## What it is
 
@@ -34,6 +40,8 @@ RAG grounds the LLM in your data. In production it reduces hallucinations, lets 
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Retrieve then generate (RAG) -> `KnowledgeGraphStore` / vector retrieval components (`src/rag/`, `src/memory/VectorStore.ts`).
+
 Agenthood's RAG architecture starts with `KnowledgeGraphStore` for structural retrieval. The `Retriever` and `Indexer` components are implemented at `src/rag/` (shipped in Phase 1):
 
 ```typescript
@@ -53,23 +61,32 @@ The agent retrieves the facts before it answers.
 
 ## Hands-on example
 
-The structural retrieval layer (`KnowledgeGraphStore`) is available now, alongside the indexing and embedding pipeline (`Indexer`, `ProjectIngestion`, `ChunkStrategy`). There is no dedicated CLI subcommand: use the API directly:
+> **Status in Agenthood:** `KnowledgeGraphStore`, `Indexer`, and retriever components exist in `src/rag/`, but there is no dedicated `agenthood` CLI command for this flow yet.
 
-```bash
-# Index the current repository
-# No dedicated CLI subcommand: use the API directly (see src/rag/Indexer.ts)
+Local exercise (no Agenthood install needed): simulate the RAG shape with a tiny "retriever".
 
-# Query the codebase
-# No dedicated CLI subcommand: use the API directly (see src/rag/Retriever.ts)
+```js
+const docs = [
+  { id: 'auth', text: 'Auth middleware checks JWT tokens.' },
+  { id: 'rate', text: 'Rate limiter allows 100 req/min.' },
+];
+const query = 'How does auth work?';
+const retrieved = docs.filter(d => query.toLowerCase().includes('auth') ? d.id === 'auth' : true);
+const prompt = `Context:\n${retrieved.map(d => d.text).join('\n')}\n\nQuestion: ${query}`;
+console.log(prompt);
 ```
 
+Expected result: the prompt contains only the auth context, not every doc. Real RAG uses embeddings/vector search instead of `includes()`.
+
 ---
+
+## Next step
+
+- [Vector Databases](07-vector-databases.md): continue to the next article in this level.
 
 ## Further reading
 
 - [ADR-010: LanceDB for Vector Storage](../../adr/ADR-010-lancedb-for-vector-storage.md)
 - [`src/rag/KnowledgeGraphStore.ts`](../../../src/rag/KnowledgeGraphStore.ts): bidirectional graph store (shipped)
 - [`src/memory/VectorStore.ts`](../../../src/memory/VectorStore.ts): LanceDB vector store (shipped)
-- [IBM: What is RAG?](https://research.ibm.com/blog/retrieval-augmented-generation-RAG): foundational overview of the RAG pattern
-
-
+- [IBM: What is RAG?](https://research.ibm.com/blog/retrieval-augmented-generation-RAG): an overview of the RAG pattern

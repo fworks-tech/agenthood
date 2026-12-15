@@ -1,8 +1,15 @@
 # Autonomous Loops
 
-> *Some work should happen without anyone asking.*
 
----
+## What you'll learn
+
+- The difference between scheduled rituals and goal-driven loops.
+- The controls needed before letting an agent run unattended.
+
+## Prerequisites
+
+- [Agent Workflows](../level-2-agent-essentials/04-agent-workflows.md) and [Safety and Guardrails](../level-2-agent-essentials/11-safety-and-guardrails.md).
+- To run the scheduled Rituals workflow in GitHub Actions, set `OPENCODE_API_KEY` as a repository Actions secret. The workflow writes each ritual's report to the GitHub Actions step summary.
 
 ## What it is
 
@@ -16,9 +23,9 @@ The key architectural property is persistence. A context window does not persist
 
 ## Why it matters in production
 
-The agents that deliver value in production are the ones that run at 8am without anyone typing a query. That is the difference between a demo and a deployed agent.
+The agents that deliver value in production are the ones that run at 8am without anyone typing a query.
 
-The watchman ritual is the clearest example. A scheduled agent that runs the test suite, inspects the results, and posts a summary to Slack every morning catches regressions before your standup does. Without it, a broken build sits unnoticed until a human runs the tests, which might be hours or days, depending on the team's cadence. The ritual collapses the detection-to-awareness gap from "whenever someone checks" to "the next morning at 8am."
+The watchman ritual is a good example. In the shipped workflow, it collects idle-file and branch facts in a fresh GitHub Actions checkout and writes the member's report to the GitHub Actions step summary every two hours. Because it runs in that fresh checkout, it cannot detect uncommitted work on contributors' machines; do not rely on it for that. A planned extension could also run tests and post a summary to Slack. Without a scheduled check, a problem can sit unnoticed until someone looks.
 
 Goal chains solve the other production problem: long tasks that do not fit in one session. "Migrate the auth system from session tokens to OAuth2" is not a one-prompt task. It is a multi-day objective with dozens of steps. A goal chain persists the objective, tracks completed steps and resumes on the next run, which turns a project that would need a human project manager into a self-tracking workflow.
 
@@ -26,7 +33,11 @@ Goal chains solve the other production problem: long tasks that do not fit in on
 
 ## How Agenthood implements it
 
-Two components handle autonomy: `GoalChain` (shipped, `src/workflows/GoalChain.ts`) and the Rituals layer (planned, scheduled automation manifests, not yet implemented):
+> **Agenthood mapping (concept -> reference):** Goal-driven autonomy -> `GoalChain` (`src/workflows/GoalChain.ts`). Scheduled autonomy -> the Rituals layer (`.github/workflows/rituals.yml`, `docs/rituals/`).
+
+> **Status in Agenthood:** `GoalChain` is shipped (`src/workflows/GoalChain.ts`). The Rituals layer (scheduled automation manifests) is shipped.
+
+Two components handle autonomy: `GoalChain` and the Rituals layer:
 
 ```typescript
 import { GoalChain } from 'agenthood'
@@ -88,10 +99,13 @@ In CI the same manifests run on their declared cron schedules (`.github/workflow
 
 ---
 
+## Next step
+
+- [Custom Toolkits](03-custom-toolkits.md): continue to the next article in this level.
+
 ## Further reading
 
+- No ADR yet: GoalChain and rituals shipped as implementation/workflow manifests; no dedicated autonomy ADR.
 - [`src/workflows/GoalChain.ts`](../../../src/workflows/GoalChain.ts): persistent multi-session goal tracking (shipped)
 - [Rituals layer](../../rituals/): scheduled automation manifests (with scheduler + `ritual run`)
 - [The Little Manual of API Design](https://web.archive.org/web/20240421073800/https://apisyouwonthate.com/books/the-little-manual-of-api-design): design principles for durable integration surfaces
-
-

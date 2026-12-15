@@ -1,8 +1,14 @@
 # API Wrappers
 
-> Code that calls one provider's API directly becomes expensive to move later.
 
----
+## What you'll learn
+
+- Why a provider interface isolates your code from one LLM vendor.
+- How failover/retries work at a high level.
+
+## Prerequisites
+
+- [Basics of LLMs](02-basics-of-llms.md). Basic TypeScript reading helps.
 
 ## What it is
 
@@ -14,13 +20,15 @@ The wrapper handles provider-specific SDK logic, authentication, error handling,
 
 ## Why it matters in production
 
-The AI landscape changes weekly. Today's best model is tomorrow's legacy fallback. If your agent's logic is tightly coupled to Anthropic's SDK, migrating to a cheaper, faster local model requires a massive rewrite.
+Providers and models change constantly: today's best model is tomorrow's legacy fallback. If your agent's logic is tightly coupled to Anthropic's SDK, migrating to a cheaper, faster local model requires a massive rewrite.
 
-In production, API Wrappers prevent vendor lock-in. They also provide a central chokepoint to implement critical features like retry logic, telemetry logging, and fallback routing (e.g., if OpenAI goes down, automatically route to Gemini).
+API Wrappers prevent vendor lock-in. They also provide a central chokepoint for retry logic, telemetry logging, and fallback routing (e.g., if OpenAI goes down, automatically route to Gemini).
 
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Provider abstraction + failover -> `ILLMProvider` (`src/llm/ILLMProvider.ts`) + `ProviderChain` (`src/llm/ProviderFailover.ts`).
 
 Agenthood achieves this via the `ILLMProvider` interface in `src/llm/ILLMProvider.ts`.
 It defines a strict contract that all seven provider implementations (OpenCode Go,
@@ -76,12 +84,14 @@ const response = await chain.complete({ messages: [...] })
 
 ---
 
+## Next step
+
+- [Tool Integration](09-tool-integration.md): continue to the next article in this level.
+
 ## Further reading
 
 - [ADR-005: Orchestrator pattern](../../adr/ADR-005-orchestrator-pattern.md)
 - [`src/llm/ILLMProvider.ts`](../../../src/llm/ILLMProvider.ts): source implementation
-- [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): failover chain
+- [`src/llm/ProviderFailover.ts`](../../../src/llm/ProviderFailover.ts): failover chain (`ProviderChain`)
 - [architecture/provider-failover.md](../../architecture/provider-failover.md): architecture doc
 - [Martin Fowler: Gateway Pattern](https://martinfowler.com/articles/gateway-pattern.html): the architectural basis for API wrappers
-
-

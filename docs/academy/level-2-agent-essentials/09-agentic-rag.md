@@ -1,8 +1,14 @@
 # Agentic RAG
 
-> *Retrieval is a decision, not a reflex.*
 
----
+## What you'll learn
+
+- How agentic RAG differs from "retrieve once, then answer".
+- How a classifier/agent decides when retrieval is needed.
+
+## Prerequisites
+
+- [RAG Fundamentals](../level-1-genai-rag-basics/06-rag-fundamentals.md) and [What Are AI Agents](01-what-are-ai-agents.md).
 
 ## What it is
 
@@ -28,25 +34,31 @@ Agentic RAG handles both. It skips retrieval when the answer is in context, rout
 
 ## How Agenthood implements it
 
+> **Agenthood mapping (concept -> reference):** Adaptive retrieval decision -> `RetrievalClassifier` + `AgenticRAG` (`src/tools/rag/RetrievalClassifier.ts`, `src/rag/AgenticRAG.ts`).
+
 The foundation is `KnowledgeGraphStore` in `src/rag/`. The `AgenticRAG` class and `RetrievalClassifier` are implemented at `src/rag/AgenticRAG.ts` and `src/tools/rag/RetrievalClassifier.ts` (shipped in v2.6.0).
 
 ```typescript
-import { AgenticRAG, RetrievalClassifier } from 'agenthood';
+// Repository-local example (illustrative wiring; see src/rag/AgenticRAG.ts)
+import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+import { RetrievalClassifier } from '../../../src/tools/rag/RetrievalClassifier.ts';
 
 const agenticRag = new AgenticRAG({
-  sources: {
-    vector:   lanceVectorStore,    // semantic similarity
-    graph:    codeGraphStore,      // structural relationships
-    directly: fileSystemReader,    // fresh file reads
-  },
-  decision: new RetrievalClassifier(),
+  embedder,
+  vectorStore: lanceVectorStore,
+  knowledgeGraphStore: codeGraphStore,
+  decisionSkill: new RetrievalClassifier(),
 });
 
-// The agent decides: it does not reflexively retrieve
-const answer = await agenticRag.query('How does BaseAgent relate to ReActLoop?');
-// decision: "relationship question → route to graph store"
-// retrieval: graphStore.query('BaseAgent', 'ReActLoop')
-// answer: "BaseAgent.run() delegates to RunLifecycle.runStage, which executes the ReActLoop: see src/agents/base/BaseAgent.ts"
+const results = await agenticRag.retrieve(
+  'How does BaseAgent relate to ReActLoop?',
+  executionContext,
+);
+
+// Proposed flow (illustrative, not observed output):
+// decision: "relationship question -> route to graph"
+// retrieval: graph store + vector store as selected by RetrievalClassifier
+// answer: use results[].content / source / graphHops to ground the response
 ```
 
 The `RetrievalClassifier` is what makes it agentic. It inspects the query, the current context, and the available sources, and emits a routing decision: `retrieve:vector`, `retrieve:graph`, `retrieve:direct`, or `skip`. The `AgenticRAG` orchestrator executes the decision and attaches provenance to the result.
@@ -55,30 +67,52 @@ The `RetrievalClassifier` is what makes it agentic. It inspects the query, the c
 
 ## Hands-on example
 
-```bash
-agenthood run builder "how does the auth middleware connect to the rate limiter?"
+Repository-local example (calls Agentic RAG retrieval). For a runnable setup that builds the mocks and context, see [`tests/unit/rag/AgenticRAG.test.ts`](../../../tests/unit/rag/AgenticRAG.test.ts).
+
+```typescript
+import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+import type { ILLMProvider } from '../../../src/llm/ILLMProvider.ts';
+import type { IVectorStore } from '../../../src/memory/VectorStore.ts';
+import type { IGraphStore } from '../../../src/rag/KnowledgeGraphStore.ts';
+import type { ExecutionContext } from '../../../src/core/ExecutionContext.ts';
+
+// embedder: ILLMProvider (provides embed())
+// vectorStore: IVectorStore (e.g. LanceDBStore)
+// graphStore: IGraphStore (e.g. KnowledgeGraphStore)
+// executionContext: ExecutionContext for the current run
+const rag = new AgenticRAG({
+  embedder,
+  vectorStore,
+  knowledgeGraphStore: graphStore,
+});
+const results = await rag.retrieve(
+  'How does the auth middleware connect to the rate limiter?',
+  executionContext,
+);
+
+for (const r of results) {
+  console.log({ strategy: r.strategy, source: r.source, graphHops: r.graphHops });
+}
 ```
 
-Watch the agent decide its retrieval strategy:
+Illustrative output shape for a standalone graph result (not observed):
 
 ```
-[think] This is a relationship question between two components.
-[decide] route: graph store (not vector: relationships are structural)
-[act]  graph.query('auth-middleware', 'rate-limiter')
-[see]  auth-middleware calls rate-limiter.check() on line 47
-[think] I have the answer: no need for additional retrieval.
-[done] auth-middleware → rate-limiter.check() at src/middleware/auth.ts:47
-       provenance: graph-store, 1 hop, confidence 0.96
+{ strategy: 'graph', source: 'knowledge-graph', graphHops: 2 }
 ```
 
-Contrast with passive RAG, which would have embedded the query, hit the vector store, returned 5 loosely-related chunks about "middleware," and produced a vaguer answer at higher cost.
+`graphHops` defaults to 2. When the query selects `both`, you also get vector results with their original vector source (for example, the chunk's source metadata).
+
+The point is the call path: `retrieve()` asks the classifier for a strategy, then runs the selected retrieval path(s) instead of always doing vector search.
 
 ---
+
+## Next step
+
+- [Action Planning](10-action-planning.md): continue to the next article in this level.
 
 ## Further reading
 
 - [`src/rag/KnowledgeGraphStore.ts`](../../../src/rag/KnowledgeGraphStore.ts): bidirectional graph store for structural relationships
 - [`docs/adr/ADR-010-lancedb-for-vector-storage.md`](../../adr/ADR-010-lancedb-for-vector-storage.md): the embedded vector store backing semantic retrieval
 - [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/abs/2310.11511): the foundational Agentic RAG paper
-
-

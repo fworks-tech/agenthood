@@ -1,14 +1,20 @@
 # Agentic Frameworks
 
-> *LangChain wraps the LLM. Agenthood wraps the engineer.*
 
----
+## What you'll learn
+
+- What agent frameworks provide and what they cost.
+- How to evaluate a framework against your own constraints.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md).
 
 ## What it is
 
 An agentic framework is the scaffolding that holds an agent together: the loop, the tool registry, the memory store, the prompt assembly, the error recovery. You can build all of this from scratch on top of a raw LLM API, or you can adopt a framework that has already made the architectural decisions for you.
 
-The landscape splits into two camps. Wrapper frameworks (LangChain, CrewAI, LangGraph) sit on top of an LLM and offer pre-built chains, agents, and graphs. You compose their abstractions and they handle the plumbing. Native runtimes, like the one Agenthood chose, build the agent loop directly in the host language, calling the LLM provider API without an intermediary abstraction layer.
+There are two camps. Wrapper frameworks (LangChain, CrewAI, LangGraph) sit on top of an LLM and offer pre-built chains, agents, and graphs. You compose their abstractions and they handle the plumbing. Native runtimes, like the one Agenthood chose, build the agent loop directly in the host language, calling the LLM provider API without an intermediary abstraction layer.
 
 The tradeoff is control versus speed-to-prototype. Wrapper frameworks get you to a demo fast. Native runtimes give you ownership of every decision that matters in production: how prompts are assembled, how errors are retried, how memory is structured, how the loop terminates.
 
@@ -25,6 +31,8 @@ A TypeScript-native runtime avoids both. The type system catches contract violat
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Framework trade-offs -> Agenthood design choices (ADRs) and local runtime (`src/agents/`, `src/llm/`, `src/memory/`).
 
 Agenthood's v2 runtime is built entirely in TypeScript, in `src/agents/`, `src/llm/` and `src/memory/` inside the existing Node.js package, with no Python sidecar and no external graph library. ADR-008 records the decision and the alternatives that were rejected:
 
@@ -55,16 +63,20 @@ Compare the two approaches on the same task: writing a commit message from a dif
 # result = await chain.ainvoke({ diff })  # what prompt? what params?
 
 # The Agenthood way: explicit, inspectable, typed
-agenthood run scribe "write a commit message for the current diff"
+npx agenthood run scribe "write a commit message for the current diff"
 ```
 
 The Society member produces a Conventional Commit message with no hidden prompt assembly. The skill file (`skills/scribe/SKILL.md`) is the prompt: readable, versioned, and editable.
 
 ---
 
+## Next step
+
+- [Build Your First Agent](03-build-your-first-agent.md): continue to the next article in this level.
+
 ## Further reading
 
-- [ADR-008](../../adr/ADR-008-typescript-runtime-over-python.md): the decision to go TypeScript-native
+- [ADR-008: TypeScript runtime over Python](../../adr/ADR-008-typescript-runtime-over-python.md): the decision to go TypeScript-native
+- [`src/agents/base/BaseAgent.ts`](../../../src/agents/base/BaseAgent.ts): Agenthood's concrete agent base (v2.0.0)
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents): framework-agnostic patterns and trade-offs
 - [architecture/agent-system.md](../../architecture/agent-system.md): system design
-
-

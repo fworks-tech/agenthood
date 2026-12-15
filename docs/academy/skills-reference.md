@@ -1,6 +1,6 @@
 # Skills Reference
 
-> *Each member is a specialist, and no two overlap.*
+Use this page when you need to know which Society member to invoke, what tools it has, or how to run it in runtime/skill mode.
 
 This page documents the 20 Society members. Specialist skills that are not
 members live in [Utility Skills](utility-skills.md).
@@ -13,8 +13,8 @@ Three activation paths, all landing on the same skill:
 
 | Path | Example | Who decides |
 |---|---|---|
-| Agenthood runtime, named | `agenthood run reviewer "review this diff"` | you pick the member |
-| Agenthood runtime, slash | `agenthood run builder "/scribe write the message"` | you force the skill into context |
+| Agenthood runtime, named | `npx agenthood run reviewer "review this diff"` | you pick the member |
+| Agenthood runtime, slash | `npx agenthood run builder "/scribe write the message"` | you force the skill into context |
 | Model-driven | catalog in the system prompt, then `activate_skill` | the model picks from name + description |
 
 A leading `/skill-name` in a task loads that skill before the model sees it;
@@ -27,12 +27,12 @@ after reading the catalog.
 
 ### Compatibility matrix
 
-`agenthood init` writes each member into the runtime you select. How you invoke
+`npx agenthood init` writes each member into the runtime you select. How you invoke
 it there is the client's own syntax:
 
 | Runtime | Skill location | Invocation | Explicit-off |
 |---|---|---|---|
-| Agenthood CLI (`agenthood run`) | `.agents/skills/` (discovered) | `/skill-name` at the start of the task | `/skill-name off` |
+| Agenthood CLI (`npx agenthood run`) | `.agents/skills/` (discovered) | `/skill-name` at the start of the task | `/skill-name off` |
 | Claude Code | `.claude/skills/` | `/skill-name` | not supported by the client |
 | GitHub Copilot | `.github/skills/` | `/skill-name` | not supported by the client |
 | Gemini CLI | `.gemini/skills/` | `/skill-name` | not supported by the client |
@@ -212,7 +212,7 @@ OpenAI-family, `text` for Google); override it with `skills.catalogFormat` or
 
 ### The Operator
 
-> *Health is not a goal; it is a practice.*
+> *Operational health is ongoing work.*
 
 **Specialty:** Runtime health, deployment, incidents, rollback, monitoring
 **Tools:** `file.read`, `file.write`, `file.search`, `explain_code`
@@ -232,13 +232,13 @@ OpenAI-family, `text` for Google); override it with `skills.catalogFormat` or
 
 ### PR body sync
 
-PR body synchronization is handled by The Reviewer (replaced The Manuscript in v2.0.0):
+PR body sync is handled by the `npx agenthood pr-sync` command (replaced The Manuscript in v2.0.0). For a context-aware run, invoke a member with the sync task.
 
 ```bash
-# Fast path (zero LLM, CI-friendly)
+# Fast path (no LLM, CI-friendly)
 npx agenthood pr-sync --pr 42
 
-# Context-aware path (loads full Society context)
+# Context-aware path (loads member context)
 npx agenthood run scribe "sync PR #42"
 ```
 
@@ -250,7 +250,3 @@ npx agenthood run scribe "sync PR #42"
 - [Utility Skills](utility-skills.md): specialist skills beyond the 20 members
 - [Built-in Tools](../architecture/built-in-tools.md): canonical tool registry with scoping
 - [Online docs](https://agenthood.flabs.tech/): hosted documentation site
-
----
-
-*One Society. Each member knows its lane.*

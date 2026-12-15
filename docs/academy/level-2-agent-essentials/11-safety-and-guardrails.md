@@ -1,8 +1,14 @@
 # Safety and Guardrails
 
-> *Autonomous does not mean uncontrolled. The Society is autonomous because it is disciplined, not despite it.*
 
----
+## What you'll learn
+
+- Common agent safety failures (bad actions, loops, leaks, prompt injection).
+- Practical guardrails: limits, approvals, validation, and risk checks.
+
+## Prerequisites
+
+- [What Are AI Agents](01-what-are-ai-agents.md) and [Tool Integration](../level-1-genai-rag-basics/09-tool-integration.md).
 
 ## What it is
 
@@ -16,7 +22,7 @@ Each layer catches a different failure. Risk scoring catches the agent that trie
 
 ## Why it matters in production
 
-The failure modes below are not hypothetical; each one has happened to a team that shipped an agent without a gate.
+Each failure below has happened to a team that shipped an agent without a gate.
 
 An agent with write access deletes a file it judged irrelevant. The file was a migration script that runs in CI. The action was autonomous, fast and irreversible, and the only recourse is a restore from backup. Risk scoring gates destructive actions before they execute, not after.
 
@@ -27,6 +33,8 @@ An agent reads an env file, answers correctly, and includes the secret in the an
 ---
 
 ## How Agenthood implements it
+
+> **Agenthood mapping (concept -> reference):** Guardrails/risk checks -> `RiskManager` / `SafetyGuard` (`src/core/RiskManager.ts`, `src/core/SafetyGuard.ts`).
 
 Three components, all in `src/core/` (shipped in v2.0.0):
 
@@ -88,10 +96,13 @@ The `rm -rf` was blocked before it ran, the agent picked a safe alternative, and
 
 ---
 
+## Next step
+
+- [Intelligent Retrieval and Routing](12-m6-intelligence.md): continue to the next article in this level.
+
 ## Further reading
 
+- No ADR yet: guardrails span related decisions (ADR-011 rate limiting, ADR-012 resilience) but no single guardrails ADR.
 - [`src/core/RiskManager.ts`](../../../src/core/RiskManager.ts): action risk scoring (v2.0.0)
 - [`src/core/SafetyGuard.ts`](../../../src/core/SafetyGuard.ts): output validation before delivery (v2.0.0)
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073): Anthropic's safety framework paper
-
-

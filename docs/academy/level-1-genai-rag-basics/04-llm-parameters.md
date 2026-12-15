@@ -76,6 +76,6 @@ const strictRequest: LLMRequest = {
 
 ## Further reading
 
-- No ADR yet: parameter defaults are defined in `src/llm/types.ts`; no dedicated ADR.
-- [`src/llm/types.ts`](../../../src/llm/types.ts): source implementation (shipped in v2.0.0)
+- No ADR yet: parameter defaults are set by provider implementations (for example `maxTokens` fallback in `AnthropicProvider`), not in `src/llm/types.ts`; no dedicated ADR.
+- [`src/llm/types.ts`](../../../src/llm/types.ts): request/parameter type definitions (v2.0.0)
 - [Cohere: Parameters Guide](https://docs.cohere.com/docs/temperature-top-p-and-top-k): how sampling parameters mathematically work

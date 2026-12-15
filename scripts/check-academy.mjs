@@ -21,6 +21,8 @@ const files = fs.readdirSync(root)
   )
   .sort()
 
+const REPO_URL = /^https?:\/\/github\.com\/fworks-tech\/agenthood(?:\/|$)/
+
 let gaps = 0
 for (const file of files) {
   const t = fs.readFileSync(file, 'utf8')
@@ -32,11 +34,13 @@ for (const file of files) {
     continue
   }
   const block = m[1]
-  const hasAdr = /\bADR-\d+\b/.test(block) || /^- No ADR\b/mi.test(block)
-  const hasSrc = /(\bsrc\/|github\.com\/fworks-tech\/agenthood\/blob\/[^\s)]*src\/)/.test(block)
-  const hasExt = block
-    .split('\n')
-    .some((l) => /https?:\/\//.test(l) && !/github\.com\/fworks-tech\/agenthood\b/.test(l))
+  const hasAdr = /\bADR-\d+\b/.test(block) || /^- No ADR\b[^\n]*:\s*\S+/mi.test(block)
+  const hasSrc =
+    /(?:\]\()(?:(?:\.\.\/)+|\.\/)?src\//.test(block) ||
+    /`(?!https?:\/\/)[^`]*\bsrc\/[^`]*`/.test(block) ||
+    /github\.com\/fworks-tech\/agenthood\/(?:blob|tree)\/[^\s)]*\/src\//.test(block)
+  const urls = [...block.matchAll(/https?:\/\/[^\s)>\]]+/g)].map((x) => x[0])
+  const hasExt = urls.some((u) => !REPO_URL.test(u))
   const missing = [!hasAdr && 'adr', !hasSrc && 'src', !hasExt && 'external'].filter(Boolean)
   if (missing.length) {
     console.log(`GAP\t${rel}\tmissing=${missing.join(',')}`)

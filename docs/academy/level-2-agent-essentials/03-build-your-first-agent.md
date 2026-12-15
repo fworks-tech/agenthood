@@ -28,7 +28,7 @@ A working first agent teaches you every integration point at once. You see how t
 
 ## How Agenthood implements it
 
-> **Agenthood mapping (concept -> reference):** Minimal agent implementation -> extend `BaseAgent` (`src/agents/base/BaseAgent.ts`). `npx agenthood run <member>` runs only registered members (for example `builder`), not a class you define in your project.
+> **Agenthood mapping (concept -> reference):** Minimal agent implementation -> extend `BaseAgent` (`src/agents/base/BaseAgent.ts`). `npx agenthood run <name>` runs registered Society members and can also fall back to registered core agents (for example `developer`) when no member matches; it does not run a project-defined subclass automatically.
 
 `BaseAgent` lives in `src/agents/base/BaseAgent.ts` (shipped in v2.0.0). It defines the contract every Society member follows. Here is a complete, runnable `DeveloperAgent` that extends it:
 
@@ -73,7 +73,7 @@ console.log(result.output);
 console.log(`Completed in ${result.steps} reasoning steps.`);
 ```
 
-The `DeveloperAgent` class is 4 lines of real logic. `BaseAgent` and `ReActLoop` do the rest. The framework does the looping, so you only have to define the role.
+This example shows the shape of a `BaseAgent` subclass (role + tools). A working subclass also provides `getSystemPrompt()` and receives the required constructor dependencies (`llm`, `config`, `toolRegistry`). `BaseAgent` and `ReActLoop` handle the loop; you define the agent's role, prompt, and tools.
 
 ---
 

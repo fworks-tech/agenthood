@@ -16,7 +16,7 @@ A custom skill is a reusable capability packaged so an agent (or a runtime) can 
 
 Discovery is file-based: `SkillDiscovery` scans a skills directory and loads only subdirectories that contain `SKILL.md` (or `skill.md`). Each parsed file becomes an `ISkillManifest` (the metadata contract). There is no `SkillRegistry.discover()` step and no TypeScript class to register for this path.
 
-The contract is what makes it safe. The manifest's `name` and `description` tell the runtime when the skill applies; fields like `allowed-tools` and `tier` bound what it can do. A skill that does not match the manifest rules fails validation instead of behaving unpredictably at runtime.
+The contract is what makes it safe. The manifest's `name` and `description` tell the runtime when the skill applies; fields like `allowed-tools` and `tier` bound what it can do. Discovery can still load a skill that has a manifest issue (for example, a name/directory mismatch) and emit a warning; spec validation is a separate step. Keep the manifest valid so activation and tooling behave predictably.
 
 ---
 
@@ -38,13 +38,13 @@ A skill package fixes that. It is a named, reviewable artifact with a manifest a
 ---
 name: deploy-status
 description: Check whether a service is healthy in staging or production. Use when the user asks about deploy status, health, or running version.
-allowed-tools: [Bash]
+allowed-tools: [file.read]
 ---
 
 # Deploy Status
 
 1. Confirm the service name and environment (`staging` or `production`).
-2. Run the project's status command or dashboard query.
+2. Read the project's status file or saved dashboard output.
 3. Report version, health, and last deploy time. If the check fails, report the error.
 ```
 
@@ -54,7 +54,7 @@ allowed-tools: [Bash]
 import { SkillDiscovery } from 'agenthood';
 
 const discovery = new SkillDiscovery();
-const skills = await discovery.discover('./skills'); // scans subdirs containing SKILL.md
+const skills = await discovery.discover('.'); // pass the project root
 
 const manifest = skills.find((s) => s.name === 'deploy-status');
 console.log(manifest?.description);
@@ -73,7 +73,7 @@ cat > .agenthood/skills/deploy-status/SKILL.md << 'SKILL'
 ---
 name: deploy-status
 description: Check whether a service is healthy in staging or production. Use when the user asks about deploy status, health, or running version.
-allowed-tools: [Bash]
+allowed-tools: [file.read]
 ---
 # Deploy Status
 Report the service version, health, and last deploy time.

@@ -16,7 +16,7 @@ An AI agent is a system that perceives input, reasons about it, takes action and
 
 Every agent shares the same skeleton: observe the user's request, reason about what to do next, execute an action (call a tool, write code, query a database), observe the result of that action, and feed it back into the next reasoning step. This is the ReAct pattern, Reason + Act, and it is the architecture that separates agents from chatbots.
 
-The three components that make the loop useful are tools, memory, and termination. Tools let the agent affect the world outside its context window. Memory lets it carry context across iterations and across sessions. Termination logic decides when the problem is solved and the loop can stop. Strip any of these away and what is left is a stateless function that talks like an agent.
+The three components that make the loop useful are tools, memory, and termination. Tools let the agent affect the world outside its context window; without them it can only talk. Memory lets it carry context across iterations and across sessions; without it the agent repeats work or loses prior results. Termination logic decides when the problem is solved and the loop can stop; without it the loop can run forever.
 
 ---
 

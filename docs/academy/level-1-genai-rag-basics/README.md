@@ -1,6 +1,6 @@
 # Level 1: GenAI & RAG Basics
 
-Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. No Agenthood setup required.
+Nine articles on the foundation: how LLMs work, how retrieval augments them, and how to prompt them. Reading the lessons requires no setup. Running the hands-on `npx agenthood run ...` examples (lessons 01, 08, and 09) requires a configured provider (the default is Groq, which needs `GROQ_API_KEY`).
 
 ## What you'll learn
 

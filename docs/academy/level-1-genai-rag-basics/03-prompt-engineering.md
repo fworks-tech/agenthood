@@ -64,14 +64,12 @@ You can see how the Society structures prompts by reading any member file.
 cat skills/reviewer/SKILL.md
 ```
 
-Or in TypeScript (conceptual shape; see `src/prompts/PromptBuilder.ts`):
+Or in TypeScript (pseudocode; see `src/prompts/PromptBuilder.ts` for the real API, which takes a `PromptRegistry` and builds by template name):
 
 ```typescript
-import { PromptBuilder } from 'agenthood';
-
-const prompt = new PromptBuilder()
-  .setInstruction('Do not hallucinate.')
-  .build();
+// Pseudocode (simplified shape)
+const prompt = builder.build('review', { code: diff, focus: 'security' });
+// Returns a Message with the interpolated system prompt
 ```
 
 ---

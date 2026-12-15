@@ -52,7 +52,10 @@ The retrieval components form a pipeline:
 3. **Retrieve with strategy.** `RetrievalClassifier` picks the strategy; `AgenticRAG` runs vector search, graph search, both, or skips retrieval.
 
 ```typescript
-import { MarkdownHierarchicalChunkStrategy, AgenticRAG, MemberOrchestrator } from 'agenthood';
+// Repository-local example (not exported from the package root)
+import { MarkdownHierarchicalChunkStrategy } from '../../../src/rag/ChunkStrategy.ts';
+import { AgenticRAG } from '../../../src/rag/AgenticRAG.ts';
+import { MemberOrchestrator } from '../../../src/reasoning/MemberOrchestrator.ts';
 
 const strategy = new MarkdownHierarchicalChunkStrategy();
 const { parents, children } = strategy.chunk(markdownContent, {

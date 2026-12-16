@@ -62,8 +62,8 @@
       "skillVersion": "1.0.0"
     },
     "oracle": {
-      "version": "0254b3251396319743a4b6ca60712e8de8b58ec2547f2db667a8db6f69e0cf75",
-      "updatedAt": "2026-11-17T23:29:26.741Z",
+      "version": "cb1c7395de5831ae9664be8041c6c6f055f8a2c506df4b4581fee5b3748491c2",
+      "updatedAt": "2026-12-16T23:15:26.672Z",
       "skillVersion": "1.0.0"
     },
     "reviewer": {

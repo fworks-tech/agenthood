@@ -5,6 +5,14 @@
 
 ---
 
+## v4.6.1: December 16, 2026
+
+### 🐛 Bug Fixes
+
+- **Ci:** repair pr standards workflow and refresh badges (#1208)
+
+---
+
 ## v4.6.0: December 15, 2026
 
 ### 🐛 Bug Fixes

@@ -21,13 +21,13 @@ dependency scanning on every PR:
 4. **CI gates**: Gitleaks secret scanning and `npm audit` (Auditor) fail the
    PR on findings outside npm's own bundled dependencies.
 
-## Results (v3.67.0, 2026-09-25)
+## Results (v4.6.0, 2026-12-16)
 
 | Gate | Result |
 |------|--------|
-| `verify`: 20/20 member skills | ✅ all pass |
-| `diff` vs `agenthood.lock` | ✅ no differences, no drift |
-| `doctor`: skill files + lockfile integrity | ✅ 20/20 installed, 20 locked, no drift |
+| `verify`: 20/20 member skills | ✅ all pass (`npx agenthood@4.6.0 verify`) |
+| `diff` vs `agenthood.lock` | ✅ no differences, no drift (`npx agenthood@4.6.0 diff`) |
+| `doctor`: skill files + lockfile integrity | ✅ 20/20 installed, 20 locked, no drift (`npx agenthood@4.6.0 doctor`) |
 | Trust-boundary tagging (`memberLore.ts`) | ✅ skill content, tool output, and context wrapped |
 
 No untrusted third-party skills ship in this repository. The residual risk is

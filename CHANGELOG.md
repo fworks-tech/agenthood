@@ -1,3 +1,10 @@
+## [4.6.1](https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ci:** repair pr standards workflow and refresh badges ([#1208](https://github.com/fworks-tech/agenthood/issues/1208)) ([98b2261](https://github.com/fworks-tech/agenthood/commit/98b226196a750fa3330173b667a61935f8f67463))
+
 # [4.6.0](https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.6.0) (2026-12-15)
 
 

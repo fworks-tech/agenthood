@@ -59,7 +59,7 @@ runs:
         MAX_FILES: ${{ inputs.max-files }}
         INCLUDE_DIFF: ${{ inputs.include-diff }}
         INLINE_FINDINGS: ${{ inputs.inline-findings }}
-        OPENCODE_API_KEY: ${{ inputs.api-key }}
+        AGENT_ANALYSIS_API_KEY: ${{ inputs.api-key }}
         OPENCODE_MODEL: ${{ inputs.model }}
         AGENTHOOD_WARNING_THRESHOLD: ${{ inputs.warning-threshold }}
         AGENTHOOD_GATE_MODE: ${{ inputs.gate-mode }}

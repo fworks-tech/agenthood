@@ -16,6 +16,10 @@ HEAD_SHA=$(git rev-parse --verify "$HEAD_SHA" 2>/dev/null || echo "$HEAD_SHA")
 export BASE_SHA HEAD_SHA
 
 GATE_MODE="${AGENTHOOD_GATE_MODE:-blocking}"
+# Keep the provider key out of PR-controlled build/install steps; only the
+# analysis CLI invocation receives it.
+SAVED_OPENCODE_API_KEY="${AGENT_ANALYSIS_API_KEY:-${OPENCODE_API_KEY:-}}"
+unset OPENCODE_API_KEY AGENT_ANALYSIS_API_KEY
 
 # Generated and release files add bytes without review value. The exclusion
 # only applies when the diff is part of the prompt, so the other agents keep
@@ -61,7 +65,7 @@ report_skip() {
 }
 
 validate_prerequisites() {
-  if [ -z "$OPENCODE_API_KEY" ]; then
+  if [ -z "$SAVED_OPENCODE_API_KEY" ]; then
     report_skip "OPENCODE_API_KEY not set"
     exit 0
   fi
@@ -291,7 +295,8 @@ fi
 rc=0
 if [ "$build_rc" -eq 0 ]; then
   # Bounded so a stalled provider cannot hold the job until GitHub's 6h limit.
-  timeout --kill-after=30 600 node dist/cli.js run "$AGENT_NAME" "$TASK" --provider "$ANALYSIS_PROVIDER" \
+  # Pass the API key only to the provider call, not to PR-controlled build steps.
+  OPENCODE_API_KEY="$SAVED_OPENCODE_API_KEY" timeout --kill-after=30 600 node dist/cli.js run "$AGENT_NAME" "$TASK" --provider "$ANALYSIS_PROVIDER" \
     1> "$analysis_file" \
     2>> "$error_file" || rc=$?
 
@@ -339,16 +344,21 @@ fi
 if [ "$rc" -ne 0 ]; then
   if [ "$GATE_MODE" = "advisory" ]; then
     echo "::warning::${AGENT_NAME} CLI exited with code $rc; the advisory analysis is incomplete"
-  else
-    echo "::error::${AGENT_NAME} CLI exited with code $rc -- failing closed, analysis incomplete"
-    exit 1
+    exit 0
   fi
+  echo "::error::${AGENT_NAME} CLI exited with code $rc -- failing closed, analysis incomplete"
+  exit 1
 fi
 
 if [ "$build_rc" -eq 0 ]; then
   # Advisory means "does not gate on findings", not "green without one": an
   # empty report and a clean review must not look the same in the checks list.
+  # For advisory runs, degrade to a warning so deterministic checks stay authoritative.
   if [ ! -s "$summary_file" ]; then
+    if [ "$GATE_MODE" = "advisory" ]; then
+      echo "::warning::${AGENT_NAME} produced no report (missing or empty); advisory analysis is incomplete"
+      exit 0
+    fi
     echo "::error::${AGENT_NAME} produced no report (missing or empty) -- failing, an empty analysis is not a pass"
     exit 1
   fi
@@ -356,6 +366,7 @@ if [ "$build_rc" -eq 0 ]; then
   if [ -z "$(verdicts_for "$analysis_file")" ]; then
     if [ "$GATE_MODE" = "advisory" ]; then
       echo "::warning::${AGENT_NAME} produced no decision verdict; posting the analysis without one"
+      exit 0
     else
       echo "::error::${AGENT_NAME} produced no decision verdict -- failing closed"
       exit 1
@@ -368,5 +379,9 @@ if [ "$build_rc" -eq 0 ]; then
 fi
 
 if [ "$build_rc" -ne 0 ]; then
+  if [ "$GATE_MODE" = "advisory" ]; then
+    echo "::warning::${AGENT_NAME} build/install failed (rc=$build_rc); advisory analysis is incomplete"
+    exit 0
+  fi
   exit "$build_rc"
 fi

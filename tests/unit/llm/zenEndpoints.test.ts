@@ -18,7 +18,7 @@ describe("zenProtocolForModel", () => {
     }
   });
   it("routes responses models from the catalog", () => {
-    for (const m of ["gpt-5-nano", "gpt-6-sol", "grok-4.7", "muse-spark-1.3"]) expect(zenProtocolForModel(m)).toBe("responses");
+    for (const m of ["gpt-5.4-nano", "gpt-6-sol", "grok-4.7", "muse-spark-1.3"]) expect(zenProtocolForModel(m)).toBe("responses");
   });
   it("keeps Qwen split: max is chat, flash is messages", () => {
     expect(zenProtocolForModel("qwen3.8-max")).toBe("chat");

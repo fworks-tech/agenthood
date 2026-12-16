@@ -59,6 +59,8 @@ jobs:
   gitleaks:
     name: The Auditor — Secret Scanning
     runs-on: ubuntu-latest
+    env:
+      HAS_OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -102,7 +104,7 @@ jobs:
         run: .github/scripts/resolve-pr-comment.sh ${{ github.event.pull_request.number }} "## The Auditor - Secret Scan"
       - name: The Auditor - agent analysis
         # re-enabled in #1124; opened/reopened only: one audit per PR, not one per push
-        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && secrets.OPENCODE_API_KEY != ''
+        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && env.HAS_OPENCODE_API_KEY == 'true'
         # Sends changed-file names to an external LLM provider.
         # Data handling and opt-out: docs/governance/agent-analysis-data.md
         uses: ./.github/actions/agent-analysis
@@ -137,6 +139,8 @@ jobs:
     name: The Warden — File Size Enforcement
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    env:
+      HAS_OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -149,7 +153,7 @@ jobs:
         run: .github/scripts/filesize-check.sh
       - name: The Warden - agent analysis
         # re-enabled in #1124; opened/reopened only: one scan per PR, not one per push
-        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && secrets.OPENCODE_API_KEY != ''
+        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && env.HAS_OPENCODE_API_KEY == 'true'
         # Sends changed-file names to an external LLM provider.
         # Data handling and opt-out: docs/governance/agent-analysis-data.md
         uses: ./.github/actions/agent-analysis
@@ -212,13 +216,15 @@ jobs:
     name: The Sentinel — Member File Structure
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      HAS_OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: The Sentinel - run all member structure checks
         shell: bash
         run: .github/scripts/sentinel-check.sh
       - name: The Sentinel - agent analysis
-        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && secrets.OPENCODE_API_KEY != ''
+        if: github.event_name == 'pull_request' && github.event.action != 'synchronize' && env.HAS_OPENCODE_API_KEY == 'true'
         # Sends changed-file names to an external LLM provider.
         # Data handling and opt-out: docs/governance/agent-analysis-data.md
         uses: ./.github/actions/agent-analysis

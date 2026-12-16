@@ -18,7 +18,7 @@ describe('estimateCost', () => {
   it('returns correct cost for opencode models from the catalog without warning', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(estimateCost('glm-5.3-flash', 1_000_000, 1_000_000, 'opencode').estimatedCost).toBe(0.65)
-    expect(estimateCost('opencode/gpt-5-nano', 1_000_000, 1_000_000, 'opencode-go').estimatedCost).toBe(0.45)
+    expect(estimateCost('opencode/gpt-5.4-nano', 1_000_000, 1_000_000, 'opencode-go').estimatedCost).toBe(1.45)
     expect(warn).not.toHaveBeenCalled()
   })
 

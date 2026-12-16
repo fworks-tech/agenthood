@@ -16,8 +16,8 @@ describe("bundled OpenCode catalog", () => {
   });
 
   it("looks up models with or without the opencode/ prefix", () => {
-    expect(getCatalogModel("gpt-5-nano")).toMatchObject({ input: 0.05, output: 0.4, apis: ["responses"] });
-    expect(getCatalogModel("opencode/gpt-5-nano")).toMatchObject({ input: 0.05, output: 0.4 });
+    expect(getCatalogModel("gpt-5.4-nano")).toMatchObject({ input: 0.2, output: 1.25, apis: ["responses"] });
+    expect(getCatalogModel("opencode/gpt-5.4-nano")).toMatchObject({ input: 0.2, output: 1.25 });
     expect(getCatalogModel("not-a-real-model")).toBeUndefined();
   });
 });

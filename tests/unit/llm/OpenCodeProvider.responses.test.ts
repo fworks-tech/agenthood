@@ -25,10 +25,10 @@ describe("OpenCodeProvider /v1/responses protocol (GPT, Grok, Muse)", () => {
         { type: "function_call", call_id: "c1", name: "web_fetch", arguments: '{"url":"x"}' },
       ],
       usage: { input_tokens: 3, output_tokens: 2 },
-      model: "gpt-5-nano",
+      model: "gpt-5.4-nano",
     });
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     const res = await p.complete({ messages: [{ role: "user", content: "yo" }] });
     expect(res.content).toBe("hi ");
     expect(res.toolCalls).toEqual([{ id: "c1", name: "web_fetch", args: { url: "x" } }]);
@@ -43,21 +43,21 @@ describe("OpenCodeProvider /v1/responses protocol (GPT, Grok, Muse)", () => {
       usage: {},
     });
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     await expect(p.complete({ messages: [{ role: "user", content: "yo" }] })).rejects.toThrow(/max_output_tokens/);
   });
 
   it("fails when the response has neither text nor tool calls", async () => {
     mockResponsesCreate.mockResolvedValue({ status: "completed", output: [], usage: {} });
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     await expect(p.complete({ messages: [{ role: "user", content: "yo" }] })).rejects.toThrow(/empty response/);
   });
 
   it("allows a larger output budget by default so reasoning does not starve the answer", async () => {
     mockResponsesCreate.mockResolvedValue({ output: [{ type: "message", content: [{ type: "output_text", text: "ok" }] }], usage: {} });
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     await p.complete({ messages: [{ role: "user", content: "yo" }] });
     expect(mockResponsesCreate.mock.calls[0][0].max_output_tokens).toBe(16384);
   });
@@ -65,7 +65,7 @@ describe("OpenCodeProvider /v1/responses protocol (GPT, Grok, Muse)", () => {
   it("hoists the system message into instructions and round-trips tool results", async () => {
     mockResponsesCreate.mockResolvedValue({ output: [{ type: "message", content: [{ type: "output_text", text: "ok" }] }], usage: {} });
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     await p.complete({
       messages: [
         { role: "system", content: "be terse" },
@@ -90,7 +90,7 @@ describe("OpenCodeProvider /v1/responses protocol (GPT, Grok, Muse)", () => {
       yield { type: "response.output_text.delta", delta: "cd" };
     })());
     const p = provider();
-    p.setModel("gpt-5-nano");
+    p.setModel("gpt-5.4-nano");
     const gen = await p.stream({ messages: [{ role: "user", content: "yo" }] });
     let out = "";
     for await (const chunk of gen) out += chunk.delta;

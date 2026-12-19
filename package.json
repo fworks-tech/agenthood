@@ -99,7 +99,7 @@
     "@commitlint/types": "^21.2.0",
     "@eslint/js": "^10.0.1",
     "@opencode/plugin": "^2.3.2",
-    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/commit-analyzer": "^14.0.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
     "@types/node": "^26.5.0",
     "@vitest/coverage-v8": "^5.0.3",

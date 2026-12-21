@@ -1,3 +1,16 @@
+## [4.6.1](https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-21)
+
+### Bug Fixes
+
+* **ci:** repair pr standards workflow and refresh badges ([#1208](https://github.com/fworks-tech/agenthood/issues/1208)) ([98b2261](https://github.com/fworks-tech/agenthood/commit/98b226196a750fa3330173b667a61935f8f67463))
+
+### Dependencies
+
+* bump the minor-patch group across 1 directory with 4 updates (#1233) (ff2b5ab)
+* bump the minor-patch group with 8 updates (#1229) (f3a055c)
+* bump @anthropic-ai/sdk from 1.18.0 to 1.21.0 (#1232) (39b8996)
+* bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1225) (5b981c6)
+
 # [4.6.0](https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.6.0) (2026-12-15)
 
 

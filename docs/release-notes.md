@@ -5,6 +5,21 @@
 
 ---
 
+## v4.6.1: December 21, 2026
+
+### 🐛 Bug Fixes
+
+- **Ci:** repair pr standards workflow and refresh badges (#1208)
+
+### 🔹 Dependencies
+
+- bump the minor-patch group across 1 directory with 4 updates (#1233) (ff2b5ab)
+- bump the minor-patch group with 8 updates (#1229) (f3a055c)
+- bump @anthropic-ai/sdk from 1.18.0 to 1.21.0 (#1232) (39b8996)
+- bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1225) (5b981c6)
+
+---
+
 ## v4.6.0: December 15, 2026
 
 ### 🐛 Bug Fixes
